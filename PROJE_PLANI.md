@@ -9,7 +9,7 @@ Bu dosya yeni projede kalıcı bağlam ve görev kaydıdır. Aktif belge kökü 
 ```yaml
 project_status: SETUP_IN_PROGRESS
 active_task: S01
-next_task: S01
+next_task: S02
 last_completed_task: S00
 unity_project_path: C:/Users/LENOVO/Desktop/Stay Dry/StayDry
 planned_unity_project_path: C:/Users/LENOVO/Desktop/Stay Dry/StayDry
@@ -17,9 +17,9 @@ active_document_root: C:/Users/LENOVO/Desktop/Stay Dry
 last_document_verification: 2026-11-22
 unity_editor_version: 6000.3.28f1
 last_verified_build: NONE
-last_verified_commit: 1f449a8 (ilk Unity kaydi, origin/main push basarili)
+last_verified_commit: f3f03d2 (bu oturum oncesi GitHub ile esit temel kayit)
 active_blocker: NONE
-last_session_summary: Kullanıcı Unity projesini oluşturdu. 6000.3.28f1 ve URP 17.3.0 doğrulandı; mevcut özel GitHub reposuna ilk commit gönderildi. Konsol hatası yok; Android build/cihaz testi yapılmadığından S01 devam ediyor.
+last_session_summary: Unity Codex eklentisi 0.1.10-beta kuruldu. PC Play Mode kare ilerlemesi ve hatasız konsol doğrulandı. Kullanıcı iOS telefon kullandığı için Android cihaz işi ertelendi; S01 açık kalır, bağımsız S02 ile devam edilebilir.
 ```
 
 REA'nın bu bilgisayardaki kurulum durumu 16. bölümde yer alır. Kurulum yapılmış olması, bu üç oyunun analiz edildiği veya oyunun kodlandığı anlamına gelmez.
@@ -260,8 +260,8 @@ Başlangıç durumu kasıtlı olarak bütün üretim görevlerinde TODO'dur. Bu 
 | Kimlik | Görev | Durum | Kanıt veya kısa not |
 |---|---|---|---|
 | S00 | Referans tersine mühendisliği ve geri dönüş algoritması | DONE | 2026-11-22 docs/REFERANS_ANALIZI.md; resmî belge araştırması, sürüm sınırı, G/Ç/B, algoritma ve ölçüm planı; yerel hedef yok |
-| S01 | Mevcut proje kontrolü veya Unity kurulumu/proje başlangıcı | IN_PROGRESS | docs/evidence/S01_PROJE_REPO.md; gerçek proje ve özel repo doğrulandı, ilk push başarılı; Android build/cihaz kaldı |
-| S02 | Koşu durumları ve aktif oyun saati | TODO | |
+| S01 | Mevcut proje kontrolü veya Unity kurulumu/proje başlangıcı | IN_PROGRESS | docs/evidence/S01_PROJE_REPO.md ve S01_CODEX_PC.md; PC temel kontrolü geçti, Android build/cihaz ertelendi; S02 için bağımlılık istisnası var |
+| S02 | Koşu durumları ve aktif oyun saati | TODO | S01 PC tabanı doğrulandı; ertelenen Android cihaz kontrolünden bağımsız ilerlenebilir |
 | S03 | Sokak, kamera, üç şerit ve sınırlı ileri/geri hareket | TODO | |
 | S04 | Sol controller ve sol sürüklemeli şemsiye barı | TODO | |
 | S05 | Can, ıslanma, temel HUD, kayıp ve yeniden başlatma | TODO | |
@@ -295,6 +295,10 @@ Başlangıç durumu kasıtlı olarak bütün üretim görevlerinde TODO'dur. Bu 
 ### S01 Proje başlangıcı
 
 Önce mevcut klasörler, `ProjectVersion.txt`, paketler ve sahneler kontrol edilir. Proje varsa korunur; yoksa desteklenen kararlı Unity/URP 3D kurulumu uygun konumda yapılır. Git/.gitignore ve .meta korunur. Android modülleri doğrulanır ve basit telefon çıktısı erken denenir. Gerekli hesap/lisans işlemi gerçek kullanıcı sınırıdır; kod ödevi değildir.
+
+### S01 için 22 Kasım PC geliştirme istisnası
+
+Kullanıcının telefonu iOS; mevcut hedef Android kalır. Erken Android build/cihaz kontrolü araç zinciri sorunlarını önceden yakalamak içindi. Fiziksel Android bulunmadığı için bu bölüm ertelendi. PC Editor Play Mode'un gerçek kare ilerlemesi ve hatasız konsolu doğrulandı (docs/evidence/S01_CODEX_PC.md). S01 tamamlandı sayılmaz; ancak PC'de bağımsız kurulabilen S02 ve takip eden mekanik çalışmaları için başlangıç bağımlılığı karşılanmış kabul edilir. Sıradaki uygulama S02; Android işi geri dönülecek açık kontrol olarak S01/S24/S25'te korunur. Bu istisna Android performansı veya dokunmanın PC'de doğrulandığı iddiası değildir.
 
 ### S02 Durum ve saat
 
@@ -478,3 +482,11 @@ Araştırma raporu: `docs/REFERANS_ANALIZI.md`. Üretim algoritması için böl�
 - Kanıt: docs/evidence/S01_PROJE_REPO.md. İlk 70 dosyanın önbellek dışlama ve .meta eşleri kontrol edildi. Unity console status error=0 ve compilationFailed=false. İlk yüklenme beklemesi sonrası Pipeline bağlantısı erişilebilir oldu.
 - AndroidPlayer/SDK/NDK/OpenJDK klasörleri mevcut; henüz APK build veya gerçek cihaz testi yok. S01 bu nedenle IN_PROGRESS; S02 başlamadı. Bu oturum yalnızca proje/repo bağlantısını kapsar.
 - Aktif kayıt Stay Dry içindedir. Downloads S00 teslim kopyası geçmiş teslim olarak bırakıldı. Sonraki adım S01'in Android araç zinciri ve erken cihaz çıktısı doğrulamasıdır.
+
+
+### 2026-11-22 — S01 Codex entegrasyonu ve PC başlangıç testi
+
+- Kullanıcının isteğiyle resmi Unity Codex eklentisi unity@unity-agent-plugin 0.1.10-beta kullanıcı kapsamında kuruldu. Unity CLI setup başarılı; sonraki dry-run alreadyInstalled=true. Yeni plugin kaydı sonraki Codex oturumunda yüklenir; mevcut oturum CLI ile çalıştı.
+- Kullanıcı iOS telefon kullandığını belirtti. ADB listesi boş. APK yalnızca dry-run ile doğrulandı; derleme/telefon yüklemesi yok. Android araç zinciri testi erken kurulum sorunlarını bulmak içindir; oyun içeriğinin hazır olması gerekmez. Kullanıcının PC'de test isteğiyle cihaz kontrolü ertelendi.
+- PC Play Mode testi: örnek sahne çalıştırıldı; frameCount 1810 -> 1826, met=true, playerLoopTicking=true, test süresinde error=0. Oturum kapatıldı; geçici background/auto-tick ayarları geri alındı. Sahne, oyun kodu ve proje paketleri değiştirilmedi.
+- Kanıt: docs/evidence/S01_CODEX_PC.md. S01 Android kabulü eksik olduğundan IN_PROGRESS; S02'ye bağımlılık istisnası yazıldı. S02 kodu henüz uygulanmadı. Sonraki görev S02; Android açılış/performance ve gerçek dokunma sonraya açık iş olarak korunur.

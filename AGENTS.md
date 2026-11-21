@@ -25,3 +25,6 @@
 - İki kontrolün de solda oluşunu telefonda erişim/çoklu dokunma açısından doğrula. Kullanıcı kararını sessizce sağ tarafa taşıma. Gerekli açıklamaları yapılan işin yanında ver; ayrı ders programı oluşturma.
 
 - S01 devam ediyor: özel GitHub reposu https://github.com/aliyilmazz45/StayDry.git bağlı, Git kökü üst Stay Dry, Unity kökü StayDry alt klasörü. Android build/cihaz doğrulaması yapılmadan S01 tamamlandı sayılmaz. Kanıt: docs/evidence/S01_PROJE_REPO.md.
+
+- 22 Kasım devam düzeltmesi: Kullanıcı iOS telefon kullandığını ve PC'de test istediğini belirtti. PC Play Mode başlangıç kontrolü geçti. S01 Android build/cihaz kontrolü ertelenmiş IN_PROGRESS işidir; belgelenmiş bağımlılık istisnasıyla sıradaki bağımsız uygulama S02'dir. Android kontrolünü tamamlandı sayma veya cihaz yokluğunda her devam isteğini aynı noktada durdurma. Kanıt: docs/evidence/S01_CODEX_PC.md.
+- Unity CLI'nin önerdiği resmi Codex entegrasyonu unity@unity-agent-plugin 0.1.10-beta kullanıcı isteğiyle kuruldu; her oturum yeniden kurma. Yeni kurulum sonraki Codex oturumunda yüklenir. Unity içindeki AI Assistant ayrı araçtır.
