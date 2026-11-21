@@ -1,0 +1,17 @@
+# Repository-wide local settings. Unity-specific rules are in StayDry/.gitignore.
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.user
+*.userprefs
+*.log
+*.jks
+*.keystore
+*.p12
+*.pfx
+
