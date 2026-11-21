@@ -21,5 +21,6 @@ Unity Hub → Add project from disk → bu deponun içindeki `StayDry` klasörü
 - [Şartname ve kalıcı ilerleme kaydı](PROJE_PLANI.md)
 - [Referans araştırması](docs/REFERANS_ANALIZI.md)
 - [Denge önerileri](denge-ayarlari.json)
+- [Çizim ve 3D model üretim rehberi](docs/GORSEL_MODEL_URETIM_REHBERI.md)
 
 Kontroller: solda dört yönlü controller, kısa geri hareket; yine solda ayrı sağ/sol sürüklemeli şemsiye barı. Ayrıntılar ve henüz test edilmemiş sayısal öneriler proje planındadır. Geliştirme, ayrı ders programı yerine oyunu birlikte yapıp her adımı açıklayarak ilerler.

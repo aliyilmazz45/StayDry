@@ -408,6 +408,8 @@ Bir sistemin sahibi tek olsun: aynı hareketi root motion ve kod iki kez yapmas�
 
 ### 15.1. Değiştirilebilir modeller ve prefab düzeni — 22 Kasım 2026
 
+Tam çizim/model listesi, sekiz kıyafet kombinasyonu, beş ıslaklık referansı, ücretsiz araç sınırları ve kopyalanabilir üretim istekleri `docs/GORSEL_MODEL_URETIM_REHBERI.md` içindedir. Görsel referansları şimdi hazırlanabilir; nihai modele dönüşüm ve Unity uyumu ayrıca doğrulanır.
+
 Kullanıcı gereksinimi: karakter, kıyafet, şemsiye, otomobil, minibüs, motosiklet, yol, kaldırım, ev ve dükkân görselleri prefab bağlantıları üzerinden değiştirilebilmeli. Oyun mantığı belirli bir modelin mesh adına veya çocuk sırasına bağlanmamalı. Bu bölüm tasarım kuralıdır; henüz prefab oluşturulduğu veya model değişim testinin yapıldığı anlamına gelmez.
 
 Model, nesnenin görünüşünü oluşturan mesh/rig/materyal varlıklarıdır. Prefab, modelle beraber gerekli bileşenleri, bağlantıları ve alt nesneleri tekrar kullanılabilir halde tutar. Kaynak: [Unity 6000.3 Prefabs](https://docs.unity3d.com/6000.3/Documentation/Manual/Prefabs.html) ve [Prefab Variants](https://docs.unity3d.com/6000.3/Documentation/Manual/PrefabVariants.html). Karar, Unity craft-game-floors/placeholder-assets rehberiyle birlikte değerlendirilmiştir.
@@ -534,3 +536,12 @@ Araştırma raporu: `docs/REFERANS_ANALIZI.md`. Üretim algoritması için böl�
 - Önerilen sıra: ilk basit ama okunabilir görseller ilgili mekanik prefabla birlikte; final sanat S19/S20'de. Hazır model kaynağı veya final sanat stili seçilmedi. Bu oturumda Unity prefab/model/kod oluşturulmadı veya değiştirilmedi.
 - Doğrulama: mevcut planın S03/S08/S09/S19 görevleri ve Unity 6000.3 prefab/varyant belgeleri kontrol edildi; belge farkı, görev durumları ve kaynak bağlantıları kontrol edildi. Model değiştirme veya oyun testi henüz yapılmadı.
 - Sonraki bağımsız uygulama S02; S01 Android işi ertelenmiş açık kontrol olarak kalır. S03 başladığında bu prefab sözleşmesi uygulanır.
+
+
+### 2026-11-22 — Çizim ve 3D model üretim listesi
+
+- Kullanıcı Gemini ile çizim hazırlayıp bunları 3D modele çevirmek için tam varlık listesi ve değiştirilebilirlik kuralları istedi. docs/GORSEL_MODEL_URETIM_REHBERI.md oluşturuldu: karakter/kıyafet/şemsiye, üç araç, modüler çevre, para/fan, efekt/UI, animasyon ve ses ihtiyaçları; kopyalanabilir istekler ve 3D teslim kontrolü.
+- Ayrım: tek temel karakter/ortak rig; şapka/yağmurluk/çizme için sekiz kombinasyonun prova görselleri, ayrı sekiz gövde değil. 0/25/50/75/100 ıslaklık referansları, aynı modelde sürekli Wetness01 materyal parametresi; 40 kombinasyon önizlemesi 40 karakter modeli anlamına gelmez. Mevcut can/boost kuralları değişmedi.
+- 22 Kasım resmî kaynak kontrolü: Gemini görüntü ve sohbet içi 3D görselleştirme yetenekleri, Blender, Meshy/Tripo ücretsiz plan/indirme sınırları ve TRELLIS donanım gereksinimi incelendi. Ücretsiz araç/atıf/indirme sınırları rehberde kaynaklarıyla yazıldı; araçların aynı şartları sonsuza kadar koruyacağı varsayılmaz.
+- Bu oturumda görüntü/model/prefab üretilmedi, paket/uygulama kurulmadı veya oyun kodu yazılmadı. Görsel stil, kesin beden/çevre ölçüleri ve final model kaynağı henüz seçilmedi. İlk küçük pakette dosya/Unity uyumu kontrol edilecek. Sayısal görsel bütçeler öneridir; denge-ayarlari.json değiştirilmedi.
+- Belge kontrolü: liste aileleri, sekiz kombinasyon, beş ıslaklık seviyesi, dosya/rig/prefab kuralları ve yerel bağlantılar kontrol edildi. Görev durumları korunur: sonraki bağımsız uygulama S02; S01 Android kontrolü ertelenmiş açık iş.

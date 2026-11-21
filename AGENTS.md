@@ -30,3 +30,5 @@
 - Unity CLI'nin önerdiği resmi Codex entegrasyonu unity@unity-agent-plugin 0.1.10-beta kullanıcı isteğiyle kuruldu; her oturum yeniden kurma. Yeni kurulum sonraki Codex oturumunda yüklenir. Unity içindeki AI Assistant ayrı araçtır.
 
 - Model/prefab kuralı: PROJE_PLANI.md 15.1 bölümünü uygula. Davranış/fizik kökü ve VisualRoot ayrımı ilk prefablardan itibaren kurulmalı; karakter, kıyafet, araç ve modüler çevre görselleri sonra değiştirilebilmeli. Bu yapı henüz uygulanmadı; S03/S06/S08/S09 ilgili temel prefablarda, S19/S20 final sanatında doğrulanır.
+
+- Görsel üretim siparişleri için docs/GORSEL_MODEL_URETIM_REHBERI.md kullan. Sekiz kıyafet kombinasyonu ortak karakter/rig parçalarından oluşur; 0/25/50/75/100 ıslaklık çizimleri aynı modelin materyal referanslarıdır, ayrı mesh gerektirmez. Gelen AI çizim/3D dosyası rig/UV/pivot/lisans ve Unity uyumu incelenmeden hazır varlık sayılmaz. İlk seti doğrulamadan büyük üretim isteme.
