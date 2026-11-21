@@ -2,24 +2,24 @@
 
 Güncelleme: 22 Kasım 2026. Çalışma adı: Kuru Kal; marka uygunluğu henüz araştırılmadı. Hedef: Android, tek oyunculu, arkadan kameralı, stilize 3D sonsuz koşu demosu. Geliştirme biçimi: AI kodu, sahne/prefab bağlantılarını ve testleri uygular; kullanıcı gerekli noktaları yapım sırasında anlar. Ayrı kurs, haftalık ders veya elle kod yazma ödevi bu projenin iş akışı değildir.
 
-Bu dosya yeni projede kalıcı bağlam ve görev kaydıdır. Aktif belge kökü ve kullanıcının oluşturacağı yeni Unity proje konumu `C:/Users/LENOVO/Desktop/Stay Dry` olacaktır. `C:/Users/LENOVO/Downloads/KuruKal-Yeni-Proje` güncellenmiş teslim kopyasıdır; sonraki oturumlar Stay Dry içindeki kayıttan devam eder. Kullanıcı projeyi açana kadar Unity iskeleti oluşturulmaz. `AGENTS.md` ile aynı proje köküne konur. Unity projesi bu kökte veya bir alt dizinde olabilir; gerçek konumu aşağıdaki ilerleme kaydına yazılır. Önceki sohbet veya eski öğrenme planı bu dosyayı okumak için gerekli değildir.
+Bu dosya yeni projede kalıcı bağlam ve görev kaydıdır. Aktif belge kökü ve kullanıcının oluşturacağı yeni Unity proje konumu `C:/Users/LENOVO/Desktop/Stay Dry` olacaktır. `C:/Users/LENOVO/Downloads/KuruKal-Yeni-Proje` güncellenmiş teslim kopyasıdır; sonraki oturumlar Stay Dry içindeki kayıttan devam eder. Kullanıcı projeyi oluşturdu; gerçek Unity kökü `Stay Dry/StayDry` alt klasörüdür. Bu kökteki mevcut proje korunur. `AGENTS.md` ile aynı proje köküne konur. Unity projesi bu kökte veya bir alt dizinde olabilir; gerçek konumu aşağıdaki ilerleme kaydına yazılır. Önceki sohbet veya eski öğrenme planı bu dosyayı okumak için gerekli değildir.
 
 ## 1. Mevcut durum ve devam noktası
 
 ```yaml
-project_status: DESIGN_READY
-active_task: NONE
+project_status: SETUP_IN_PROGRESS
+active_task: S01
 next_task: S01
 last_completed_task: S00
-unity_project_path: NOT_CREATED
-planned_unity_project_path: C:/Users/LENOVO/Desktop/Stay Dry
+unity_project_path: C:/Users/LENOVO/Desktop/Stay Dry/StayDry
+planned_unity_project_path: C:/Users/LENOVO/Desktop/Stay Dry/StayDry
 active_document_root: C:/Users/LENOVO/Desktop/Stay Dry
 last_document_verification: 2026-11-22
-unity_editor_version: NOT_SELECTED
+unity_editor_version: 6000.3.28f1
 last_verified_build: NONE
-last_verified_commit: NONE
+last_verified_commit: 1f449a8 (ilk Unity kaydi, origin/main push basarili)
 active_blocker: NONE
-last_session_summary: S00 resmî kaynak araştırması tamamlandı; docs/REFERANS_ANALIZI.md yazıldı. Sol controller ve sol şemsiye barı işlendi; sayısal hareket ayarları öneridir. Unity projesini kullanıcı oluşturacak; henüz kod ve oynanış testi yok.
+last_session_summary: Kullanıcı Unity projesini oluşturdu. 6000.3.28f1 ve URP 17.3.0 doğrulandı; mevcut özel GitHub reposuna ilk commit gönderildi. Konsol hatası yok; Android build/cihaz testi yapılmadığından S01 devam ediyor.
 ```
 
 REA'nın bu bilgisayardaki kurulum durumu 16. bölümde yer alır. Kurulum yapılmış olması, bu üç oyunun analiz edildiği veya oyunun kodlandığı anlamına gelmez.
@@ -260,7 +260,7 @@ Başlangıç durumu kasıtlı olarak bütün üretim görevlerinde TODO'dur. Bu 
 | Kimlik | Görev | Durum | Kanıt veya kısa not |
 |---|---|---|---|
 | S00 | Referans tersine mühendisliği ve geri dönüş algoritması | DONE | 2026-11-22 docs/REFERANS_ANALIZI.md; resmî belge araştırması, sürüm sınırı, G/Ç/B, algoritma ve ölçüm planı; yerel hedef yok |
-| S01 | Mevcut proje kontrolü veya Unity kurulumu/proje başlangıcı | TODO | |
+| S01 | Mevcut proje kontrolü veya Unity kurulumu/proje başlangıcı | IN_PROGRESS | docs/evidence/S01_PROJE_REPO.md; gerçek proje ve özel repo doğrulandı, ilk push başarılı; Android build/cihaz kaldı |
 | S02 | Koşu durumları ve aktif oyun saati | TODO | |
 | S03 | Sokak, kamera, üç şerit ve sınırlı ileri/geri hareket | TODO | |
 | S04 | Sol controller ve sol sürüklemeli şemsiye barı | TODO | |
@@ -469,3 +469,12 @@ Sonraki görev:
 ## 20. S00 tasarım bağlantısı ve beraber yapım biçimi
 
 Araştırma raporu: `docs/REFERANS_ANALIZI.md`. Üretim algoritması için bölüm 5, kontrol modeli için bölüm 4, geri dönüş/ekonomi için bölüm 6, ölçüm için bölüm 7 temel alınır. Bu belge güncellemesi çalışan oyun değildir. Unity Hub/Editor/URP/C#, dokunma için Input System adayı, UI için uGUI adayı, ScriptableObject/JSON ve Git kullanım amaçları rapor bölüm 8'de açıklanmıştır. S01 gerçek sürümleri doğrular; gereksiz paket kurulmaz. Her görevde önce görünür sonuç, sonra kısa gerekçe ve gerçek doğrulama paylaşılır; kod ödevi verilmez.
+
+
+### 2026-11-22 — S01 proje kontrolü ve GitHub bağlantısı
+
+- Kullanıcı Universal 3D projesini StayDry alt klasöründe oluşturdu. Editor 6000.3.28f1, URP 17.3.0, Input System 1.20.1, AI Assistant 2.22.0-pre.1 ve Pipeline 1.0.1 okundu; sürüm/paket değiştirilmedi.
+- Üst Stay Dry klasörü Git kökü yapıldı; planlar ve Unity birlikte mevcut özel https://github.com/aliyilmazz45/StayDry reposuna gönderildi. İlk commit 1f449a8; main, origin/main izliyor. README, kök/Unity .gitignore ve .gitattributes eklendi. Dosya taşıma/silme veya oyun kodu yazma yok.
+- Kanıt: docs/evidence/S01_PROJE_REPO.md. İlk 70 dosyanın önbellek dışlama ve .meta eşleri kontrol edildi. Unity console status error=0 ve compilationFailed=false. İlk yüklenme beklemesi sonrası Pipeline bağlantısı erişilebilir oldu.
+- AndroidPlayer/SDK/NDK/OpenJDK klasörleri mevcut; henüz APK build veya gerçek cihaz testi yok. S01 bu nedenle IN_PROGRESS; S02 başlamadı. Bu oturum yalnızca proje/repo bağlantısını kapsar.
+- Aktif kayıt Stay Dry içindedir. Downloads S00 teslim kopyası geçmiş teslim olarak bırakıldı. Sonraki adım S01'in Android araç zinciri ve erken cihaz çıktısı doğrulamasıdır.

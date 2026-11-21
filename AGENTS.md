@@ -19,7 +19,9 @@
 ## 22 Kasım 2026 güncel devam kuralları
 
 - S00 tamamlandı; önce docs/REFERANS_ANALIZI.md ve ana plandaki gerçek ilerlemeyi oku. Sıradaki görev S01; araştırmayı veya başlangıç dosyalarını baştan üretme.
-- Kullanıcı yeni Unity projesini C:/Users/LENOVO/Desktop/Stay Dry içinde oluşturacak. Bu oturumda proje/kod oluşturma. Sonraki aktif belge kökü Stay Dry; Downloads/KuruKal-Yeni-Proje güncellenmiş teslim kopyasıdır.
+- Kullanıcı Unity projesini C:/Users/LENOVO/Desktop/Stay Dry/StayDry içinde oluşturdu; mevcut projeyi sürdür. S00 sırasında proje/kod oluşturulmamıştı; gelecekteki görevlerde ana planın ilerleme kaydını izle. Sonraki aktif belge kökü Stay Dry; Downloads/KuruKal-Yeni-Proje güncellenmiş teslim kopyasıdır.
 - Yeni kontrol: solda dört yönlü hareket controller'ı ve yine solda ayrı yatay sürüklemeli şemsiye barı. Geri hareket kısa mesafeyle sınırlı; eski swipe/yan basılı alanları ana kontrol olarak geri getirme. Kesin offset/hız/bar eşiği değerleri kullanıcı kararı değil test önerisidir.
 - Sınırlı geri adımda aktif saat, trafik ve dalgalar geri sarılmaz. Skor en uzak ileri konumdur; aynı altın/dalga geri dönüşle tekrar işlenmez. Tüm hareket zarfında adalet denetlenir.
 - İki kontrolün de solda oluşunu telefonda erişim/çoklu dokunma açısından doğrula. Kullanıcı kararını sessizce sağ tarafa taşıma. Gerekli açıklamaları yapılan işin yanında ver; ayrı ders programı oluşturma.
+
+- S01 devam ediyor: özel GitHub reposu https://github.com/aliyilmazz45/StayDry.git bağlı, Git kökü üst Stay Dry, Unity kökü StayDry alt klasörü. Android build/cihaz doğrulaması yapılmadan S01 tamamlandı sayılmaz. Kanıt: docs/evidence/S01_PROJE_REPO.md.
