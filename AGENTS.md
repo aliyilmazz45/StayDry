@@ -28,3 +28,5 @@
 
 - 22 Kasım devam düzeltmesi: Kullanıcı iOS telefon kullandığını ve PC'de test istediğini belirtti. PC Play Mode başlangıç kontrolü geçti. S01 Android build/cihaz kontrolü ertelenmiş IN_PROGRESS işidir; belgelenmiş bağımlılık istisnasıyla sıradaki bağımsız uygulama S02'dir. Android kontrolünü tamamlandı sayma veya cihaz yokluğunda her devam isteğini aynı noktada durdurma. Kanıt: docs/evidence/S01_CODEX_PC.md.
 - Unity CLI'nin önerdiği resmi Codex entegrasyonu unity@unity-agent-plugin 0.1.10-beta kullanıcı isteğiyle kuruldu; her oturum yeniden kurma. Yeni kurulum sonraki Codex oturumunda yüklenir. Unity içindeki AI Assistant ayrı araçtır.
+
+- Model/prefab kuralı: PROJE_PLANI.md 15.1 bölümünü uygula. Davranış/fizik kökü ve VisualRoot ayrımı ilk prefablardan itibaren kurulmalı; karakter, kıyafet, araç ve modüler çevre görselleri sonra değiştirilebilmeli. Bu yapı henüz uygulanmadı; S03/S06/S08/S09 ilgili temel prefablarda, S19/S20 final sanatında doğrulanır.

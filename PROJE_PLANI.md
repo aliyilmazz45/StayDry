@@ -306,7 +306,7 @@ Giriş/aktif/duraklama/kayıp/fan/sonuç durumları ve aktif saat ayrıdır. Dur
 
 ### S03 Hareket ve kamera
 
-Tek oyuncu otomatik ileri koşar; soldaki controller komutuyla sınırlı boyuna offset ve kısa gerçek geri adım çalışır. Nötrde offset 0, geri sınırda sürekli geri kaçış yoktur. 0–2 şerit sınırı korunur, bir uçtan öbürüne iki geçiş gerekir. En uzak nokta skoru ileri/geri tekrarından artmaz; origin kaydırması skoru bozmaz. Arkadan kamera ve görünür yollar çalışır. Kontrolün tek hareket sahibi vardır; root motion ve fizik aynı anda konumu iki kez ilerletmez. Basit geçici modeller bu aşamada kabul edilir.
+Tek oyuncu otomatik ileri koşar; soldaki controller komutuyla sınırlı boyuna offset ve kısa gerçek geri adım çalışır. Nötrde offset 0, geri sınırda sürekli geri kaçış yoktur. 0–2 şerit sınırı korunur, bir uçtan öbürüne iki geçiş gerekir. En uzak nokta skoru ileri/geri tekrarından artmaz; origin kaydırması skoru bozmaz. Arkadan kamera ve görünür yollar çalışır. Kontrolün tek hareket sahibi vardır; root motion ve fizik aynı anda konumu iki kez ilerletmez. Basit geçici modeller bu aşamada kabul edilir; Player prefabı/VisualRoot ayrımı ve değiştirme bağlantıları 15.1 bölümüne göre kurulur. Kısa sokakta yol/kaldırım ve basit cephelerle ölçek okunur olmalı.
 
 ### S04 Girdi
 
@@ -370,7 +370,7 @@ Bir elmas bir kez harcanır, aynı koşuda tekrar boost tüketilmez. C=H=100 ve 
 
 ### S19 Karakter ve animasyon
 
-Tek tutarlı karakter, yağmurluk/çizme/şapka/şemsiye ve üç araç türü sahne ölçeğine uygun. Hareket bileşenleri değişmeden görsel model yerleşmiş; animasyon ikinci hareket kaynağı değil. Kaynak/lisans kaydı mevcut. Çok sayıda karakter veya kombin gerekmiyor.
+Tek tutarlı karakter, yağmurluk/çizme/şapka/şemsiye ve üç araç türü sahne ölçeğine uygun. 15.1 sözleşmesine göre hareket bileşenleri değişmeden görsel model yerleşmiş; animasyon ikinci hareket kaynağı değil. Bir görsel model değişim denemesiyle prefab referansları, rig/kıyafet/tutuş, collider ölçüsü ve ıslaklık uyumu doğrulanır. Kaynak/lisans kaydı mevcut. Çok sayıda karakter veya kombin gerekmiyor.
 
 ### S20 Efekt ve ses
 
@@ -405,6 +405,42 @@ Hareket, girdi, şemsiye, can/kuruma, trafik, dalga, yol, cüzdan/stock, kayıt 
 ScriptableObject tasarım tanımları için; normal çalışma anı verisi stok/can/cüzdan için kullanılır. Ortak tanım varlığını oyuncunun değişken stoğu haline getirme. Yerel kayıt sürümlenebilir basit JSON olabilir. .meta/GUID ilişkileri ve sürüm kontrolü korunur.
 
 Bir sistemin sahibi tek olsun: aynı hareketi root motion ve kod iki kez yapmasın; aynı canı UI ve dalga scripti ayrı ayrı yönetmesin; aynı trafiği her araç kendi başına üretmesin. Hata veya sınır durumuna uygun anlamlı test kullan; uygulanmamış davranış için test geçti denmez.
+
+### 15.1. Değiştirilebilir modeller ve prefab düzeni — 22 Kasım 2026
+
+Kullanıcı gereksinimi: karakter, kıyafet, şemsiye, otomobil, minibüs, motosiklet, yol, kaldırım, ev ve dükkân görselleri prefab bağlantıları üzerinden değiştirilebilmeli. Oyun mantığı belirli bir modelin mesh adına veya çocuk sırasına bağlanmamalı. Bu bölüm tasarım kuralıdır; henüz prefab oluşturulduğu veya model değişim testinin yapıldığı anlamına gelmez.
+
+Model, nesnenin görünüşünü oluşturan mesh/rig/materyal varlıklarıdır. Prefab, modelle beraber gerekli bileşenleri, bağlantıları ve alt nesneleri tekrar kullanılabilir halde tutar. Kaynak: [Unity 6000.3 Prefabs](https://docs.unity3d.com/6000.3/Documentation/Manual/Prefabs.html) ve [Prefab Variants](https://docs.unity3d.com/6000.3/Documentation/Manual/PrefabVariants.html). Karar, Unity craft-game-floors/placeholder-assets rehberiyle birlikte değerlendirilmiştir.
+
+Uygulama önerisi: Önce ölçüsü/tarzı tutarlı basit modeller, sonra aynı sözleşmeyi koruyan final görseller. Bütün final sanatını başta üretmek ölçü/oynanış değişiminde yeniden iş çıkarabilir; tüm görselleri sona bırakmak okunabilirlik ve kamerayı geç sınamaya yol açar. İlk prefab yapısı kurulurken basit ama anlaşılır siluet ve renkler kullanılır. S19 final model/animasyon yerleştirmesidir; görsel ayrımı S19'a ertelenmez.
+
+| Prefab ailesi | Kalıcı davranış / bağlantı | Değiştirilebilir görsel |
+|---|---|---|
+| Player | Hareket, fizik/çarpışma, can referansı ve kamera hedefi | VisualRoot altındaki karakter rig'i, Animator ve kıyafet görselleri |
+| Umbrella | Eğilme pivotu, mantıksal yön/süre/koruma ve bağlantı noktası | VisualRoot altındaki şemsiye modeli ve materyali |
+| Vehicle | Trafik hareketi, tür/hasar tanımı, birikinti-dalga olayı ve sabit ölçü sözleşmesi | Motor/otomobil/minibüs için ayrı görsel prefablar; uygun yerde varyant |
+| StreetSegment | Segment boyu/genişliği, giriş/çıkış uçları, üç şerit, iki yol, collider ve üretim noktaları | Yol/orta yaya yolu/kaldırım kaplaması, cephe ve dekor yerleşimleri |
+| Building / Shop | Segmente bağlanma noktası ve gerekiyorsa basit sınır | Ev/dükkân cephesi, tabela, tente ve renk/desen varyantları |
+| Puddle / Wave / Coin | Karşılaşma veya toplama kimliği, etki alanı ve olay sahipliği | Materyal, mesh, parçacık ve toplama görünüşü |
+
+Her davranış prefabının sabit kökü ve ayrı bir VisualRoot alt nesnesi bulunur. Hareket/hasar kimliği ve collider'lar görsel değiştirilirken silinmez. Görselin altındaki Animator yalnızca görünümü yönetir; root motion ikinci hareket kaynağı olmaz. Sabit bağlantılar Inspector alanlarından atanır; model adıyla Find veya çocuk indeksi kullanılarak aranmamalı. Şemsiye tutma, kamera hedefi, su/efekt çıkışı gibi gerekli noktalar açık referanslardır; model değişince bu referansların uyumu doğrulanır.
+
+Prefablarda ortak davranış için sığ bir temel prefab/varyant yapısı kullanılabilir; sırf renk değişti diye davranış kodu kopyalanmaz. Görsel alt prefablara veya tür tanımlarına Inspector üzerinden referans verilir. Üretici katalogdaki prefab referansını seçer; sahnenin içine dağınık sabit model yolları yazılmaz. Gereksiz genel asset yönetim altyapısı/uzak içerik sistemi eklenmez. Hangi referansın hangi ScriptableObject tanımında duracağı ilgili görevde belirlenir.
+
+Kıyafet değişimi için iki durum ayrılır: renk/desen materyal ile değişebilir; yağmurluk/çizme/şapka modelinin değişmesi ise rig'e uygun modüler parça gerektirir. Herhangi bir kıyafet mesh'i her karaktere kendiliğinden uymaz. Uyumlu iskelet/ölçek/poz, şemsiye tutuşu ve gerekiyorsa skin ağırlıkları kontrol edilir. İlk demo için tek ortak karakter iskeleti önerilir. +50/+30/+20 etkileri görsel mesh'in isminden çıkarılmaz; mevcut tek koşuluk yükleme verisinden gelir. Yeni görünüm ıslanma parametresini desteklemeli; materyal değişimi canı veya stok tüketimini değiştirmemeli.
+
+Yol/çevre parçalarının birleşme uçları, ölçüsü ve yürünebilir yüzey yüksekliği ortak sözleşmeye uyar. Yeni kaldırım modeli yüksekliği değiştiriyorsa sadece görünümü sürükleyip bırakmak yeterli olmayabilir; collider ve geçiş uyumu ayrıca düzenlenir. Bina cepheleri ilk demoda dekor olabilir; tam bina içi yapılmaz. Temel karakter ayak hizası, araç boyu, ileri yönü ve pivot standardı S03/S08'de ölçülerek belirlenir; burada kilitli metre değeri icat edilmez.
+
+Uygulama sırası:
+
+1. S02: koşu durumları/aktif saat; final model gerektirmez.
+2. S03: Player prefabı, VisualRoot, kamera hedefi ve kısa sokak; basit karakter, yol/kaldırım ve birkaç ev/dükkân cephesiyle ölçek kontrolü. Model kaynak listesi/görsel yön taslağı bu noktada açılır.
+3. S04/S06: controller ve şemsiye kontrolü; şemsiye pivotu/tutuş referansı görselden bağımsız kurulur.
+4. S07/S08: üç aracın ayrı prefabları, tür tanımları, dalga/efekt noktaları; basit ayırt edilebilir araç görselleri.
+5. S09: ortak birleşme uçlarına sahip modüler sokak parçaları, dekor yuvaları ve havuzlama.
+6. S19/S20: final karakter/kıyafet/araç/çevre görselleri, animasyonlar ve ıslaklık materyalleri; davranış bağlantıları korunarak yer değiştirme.
+
+Model değiştirme kabulü: Player, bir araç ve bir sokak dekoru için görsel alt prefab başka bir uygun örnekle değiştirilir. Hareket, kamera hedefi, hasar/menzil, dalga kimliği, para tekilleştirme, segment ek yerleri ve prefab referansları bozulmamalı. Kıyafette rig/tutuş ve ıslanma ayrıca kontrol edilir. Salt sürükleyip bırakmanın tüm modellerde ayarsız çalışacağı vaat edilmez. Sanatın kaynağı/lisansı kaydedilir; hazır paket veya dış model kaynağı seçimi henüz yapılmadı.
 
 ## 16. REA kurulum bağlamı
 
@@ -490,3 +526,11 @@ Araştırma raporu: `docs/REFERANS_ANALIZI.md`. Üretim algoritması için böl�
 - Kullanıcı iOS telefon kullandığını belirtti. ADB listesi boş. APK yalnızca dry-run ile doğrulandı; derleme/telefon yüklemesi yok. Android araç zinciri testi erken kurulum sorunlarını bulmak içindir; oyun içeriğinin hazır olması gerekmez. Kullanıcının PC'de test isteğiyle cihaz kontrolü ertelendi.
 - PC Play Mode testi: örnek sahne çalıştırıldı; frameCount 1810 -> 1826, met=true, playerLoopTicking=true, test süresinde error=0. Oturum kapatıldı; geçici background/auto-tick ayarları geri alındı. Sahne, oyun kodu ve proje paketleri değiştirilmedi.
 - Kanıt: docs/evidence/S01_CODEX_PC.md. S01 Android kabulü eksik olduğundan IN_PROGRESS; S02'ye bağımlılık istisnası yazıldı. S02 kodu henüz uygulanmadı. Sonraki görev S02; Android açılış/performance ve gerçek dokunma sonraya açık iş olarak korunur.
+
+
+### 2026-11-22 — Model ve prefab değiştirilebilirliği
+
+- Kullanıcı, karakter/kıyafet/araç/yol/kaldırım/ev/dükkân görsellerinin sonradan değiştirilmesini istedi. Planın 15.1 bölümüne sabit davranış kökü + VisualRoot, tür tanımları, rig/tutuş bağlantıları ve modüler çevre kuralları eklendi; S03/S19 kabulü netleştirildi.
+- Önerilen sıra: ilk basit ama okunabilir görseller ilgili mekanik prefabla birlikte; final sanat S19/S20'de. Hazır model kaynağı veya final sanat stili seçilmedi. Bu oturumda Unity prefab/model/kod oluşturulmadı veya değiştirilmedi.
+- Doğrulama: mevcut planın S03/S08/S09/S19 görevleri ve Unity 6000.3 prefab/varyant belgeleri kontrol edildi; belge farkı, görev durumları ve kaynak bağlantıları kontrol edildi. Model değiştirme veya oyun testi henüz yapılmadı.
+- Sonraki bağımsız uygulama S02; S01 Android işi ertelenmiş açık kontrol olarak kalır. S03 başladığında bu prefab sözleşmesi uygulanır.
