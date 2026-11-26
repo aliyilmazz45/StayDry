@@ -1,0 +1,12 @@
+using System;
+using UnityEngine;
+using UnityEditor;
+using StayDry.Runner;
+using StayDry.Health;
+var runner=UnityEngine.Object.FindAnyObjectByType<RunnerController>();var health=UnityEngine.Object.FindAnyObjectByType<RunHealthController>();
+var slot=runner.Visual;var prefab=new SerializedObject(slot).FindProperty("visualPrefab").objectReferenceValue as GameObject;
+var before=slot.CurrentVisual.GetComponentInChildren<Renderer>();var material=before.sharedMaterial;var color=material.GetColor("_BaseColor");var block=new MaterialPropertyBlock();before.GetPropertyBlock(block,0);var wet=block.GetColor("_BaseColor");
+var id=health.RunId;var current=health.State.Current;var cc=runner.GetComponent<CharacterController>();var anchor=runner.transform.Find("CameraTarget");
+slot.Replace(prefab);var after=slot.CurrentVisual.GetComponentInChildren<Renderer>();after.GetPropertyBlock(block,0);var afterWet=block.GetColor("_BaseColor");
+if(health.State.Current!=current||health.RunId!=id||material.GetColor("_BaseColor")!=color||Vector4.Distance(wet,afterWet)>.001f||runner.GetComponent<CharacterController>()!=cc||runner.transform.Find("CameraTarget")!=anchor)throw new Exception("Visual swap changed game state/material/anchors");
+return new{health=current,wetness=health.State.Wetness01,model=prefab.name,sharedMaterialUnchanged=true,wetnessReapplied=true,colliderAndAnchorPreserved=true,baseColor=new[]{color.r,color.g,color.b},wetColor=new[]{afterWet.r,afterWet.g,afterWet.b}};

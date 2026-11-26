@@ -1,25 +1,25 @@
 # Kuru Kal sonsuz koşu oyunu proje şartnamesi ve uygulama sırası
 
-Güncelleme: 22 Kasım 2026. Çalışma adı: Kuru Kal; marka uygunluğu henüz araştırılmadı. Hedef: Android, tek oyunculu, arkadan kameralı, stilize 3D sonsuz koşu demosu. Geliştirme biçimi: AI kodu, sahne/prefab bağlantılarını ve testleri uygular; kullanıcı gerekli noktaları yapım sırasında anlar. Ayrı kurs, haftalık ders veya elle kod yazma ödevi bu projenin iş akışı değildir.
+Güncelleme: 23 Kasım 2026. Çalışma adı: Kuru Kal; marka uygunluğu henüz araştırılmadı. Hedef: Android, tek oyunculu, arkadan kameralı, stilize 3D sonsuz koşu demosu. Geliştirme biçimi: AI kodu, sahne/prefab bağlantılarını ve testleri uygular; kullanıcı gerekli noktaları yapım sırasında anlar. Ayrı kurs, haftalık ders veya elle kod yazma ödevi bu projenin iş akışı değildir.
 
 Bu dosya yeni projede kalıcı bağlam ve görev kaydıdır. Aktif belge kökü ve kullanıcının oluşturacağı yeni Unity proje konumu `C:/Users/LENOVO/Desktop/Stay Dry` olacaktır. `C:/Users/LENOVO/Downloads/KuruKal-Yeni-Proje` güncellenmiş teslim kopyasıdır; sonraki oturumlar Stay Dry içindeki kayıttan devam eder. Kullanıcı projeyi oluşturdu; gerçek Unity kökü `Stay Dry/StayDry` alt klasörüdür. Bu kökteki mevcut proje korunur. `AGENTS.md` ile aynı proje köküne konur. Unity projesi bu kökte veya bir alt dizinde olabilir; gerçek konumu aşağıdaki ilerleme kaydına yazılır. Önceki sohbet veya eski öğrenme planı bu dosyayı okumak için gerekli değildir.
 
 ## 1. Mevcut durum ve devam noktası
 
 ```yaml
-project_status: SETUP_IN_PROGRESS
-active_task: S01
-next_task: S02
-last_completed_task: S00
+project_status: GAMEPLAY_IN_PROGRESS
+active_task: S21
+next_task: S21
+last_completed_task: S18
 unity_project_path: C:/Users/LENOVO/Desktop/Stay Dry/StayDry
 planned_unity_project_path: C:/Users/LENOVO/Desktop/Stay Dry/StayDry
 active_document_root: C:/Users/LENOVO/Desktop/Stay Dry
-last_document_verification: 2026-11-22
+last_document_verification: 2026-11-26
 unity_editor_version: 6000.3.28f1
 last_verified_build: NONE
-last_verified_commit: f3f03d2 (bu oturum oncesi GitHub ile esit temel kayit)
+last_verified_commit: dc16a5a (mevcut HEAD; sanat ve S02-S20 dosyalari yerelde, bu oturumda commit/push yapilmadi)
 active_blocker: NONE
-last_session_summary: Unity Codex eklentisi 0.1.10-beta kuruldu. PC Play Mode kare ilerlemesi ve hatasız konsol doğrulandı. Kullanıcı iOS telefon kullandığı için Android cihaz işi ertelendi; S01 açık kalır, bağımsız S02 ile devam edilebilir.
+last_session_summary: 2026-11-26 S21 görsel/hissiyat yenilemesi (kullanıcı isteği). Tek şeritli yollar (1,90–4,90; merkez 3,4), 3 renkli yürüme şeridi (dış terrakota aynı, orta açık taş), Kenney CC0 dükkan/ev/araçlar, Quaternius CC0 koşu animasyonlu karakter + 8 yağmur kıyafeti, yeni şemsiye, evden çıkış (karakter 7 m geride kapı önünde, koşarak çıkar) ve önden→arkaya kamera yayı, yağmurlu akşam atmosferi, birikinti halkaları, Lilita One yuvarlak UI (saydam ana ekran, alt boost sayfası, kompakt HUD). Oyun kuralları/hasar/su fiziği değişmedi. 4 açık S21 RED testi tamamlandı. 343 Edit + 120 Play geçti, konsol 0/0, 100 sn soak havuzlar sınırlı. Kanıt docs/evidence/S21_GORSEL_HISSIYAT.md ve S21G/*.png. Telefon/Android/release/FPS/insan hissiyat açık; commit/push yok.
 ```
 
 REA'nın bu bilgisayardaki kurulum durumu 16. bölümde yer alır. Kurulum yapılmış olması, bu üç oyunun analiz edildiği veya oyunun kodlandığı anlamına gelmez.
@@ -36,11 +36,31 @@ REA'nın bu bilgisayardaki kurulum durumu 16. bölümde yer alır. Kurulum yapı
 
 Geçerli görev durumları: `TODO`, `IN_PROGRESS`, `DONE`, `BLOCKED`. Bir görevin kabul ölçütü sonradan bozulursa regresyonu kaydet ve ileriye gitmeden onar. Yeni sohbet açmak görevleri sıfırlamaz.
 
+## 26 Kasım S21 görsel ve hissiyat kararı (önceki görsel notların yerine geçer)
+
+Kullanıcı mevcut modelleri/yolları/arayüzü beğenmedi ve ücretsiz varlık kullanımına izin verdi. Aktif görsel düzen: iki yanda **tek şeritli** araç yolu (x 1,90–4,90, araç/birikinti merkezi 3,4), ortada üç yürüme şeridi; dış iki şerit aynı renk (terrakota tuğla), orta şerit farklı (açık taş), şerit çizgileri görünür. Oyun evden çıkışla başlar: hazırlıkta kamera önden karakteri ve evi gösterir, Başla'ya dokununca karakter kapıdan koşarak çıkar ve kamera yandan yay çizip arkaya geçer. Karakter/araç/çevre Kenney ve Quaternius CC0 varlıklarıyla, arayüz Lilita One (OFL) ve yuvarlak düğmelerle yenilendi. Hasar/menzil, su hızı ve fiziği (kaldırım kenarı 1,65'ten başlar), şemsiye, yağmur, ekonomi ve kayıt kuralları değişmedi. Aynı gün ikinci düzeltme: şemsiye yan koruma ve kısa bekleme boostları **oyundan kaldırıldı** (yalnız yağmurluk/çizme/şapka seçilir ve satılır; şemsiye her koşuda %70 temel koruma ve normal bekleme kullanır; kayıttaki eski şemsiye stokları yok sayılır). Kıyafetler karakter mesh’inden üretilen, animasyonla bükülen yağmurluk/kapüşon/çizme/ayakkabı ve sou’wester şapkayla yenilendi; Scene önizlemesi yeni prefablarla kuruldu. Ayrıntı: `docs/evidence/S21_GORSEL_HISSIYAT.md`.
+
+## 23 Kasım S18 güncel kullanıcı düzeltmeleri
+
+Dikey oyun/540×960 önizleme korunur;4K yatay GameView seçimi Play açılışında portreye alınır. S19 güncellemesiyle aracın ön tamponu uzak kenara karakterin yakın kenar varışından0,20sn önce gelir;su uçuş payı hesaba katılır. S18 aynı anda kenar girişi artık tarihseldir;önceki merkez-hiza açıklamaları üretim için tarihseldir. Her ikisi aynı aktif hız integralini kullanır. S20su sunumu3ayrı kıvrımlıperde+12damla ve enaz0,9sn kozmetik iniş/sönümdür;fizikselEndTime uzamaz,tekdalga/tekhasar ve hasar/menzil tablosu değişmez.1elmas/2.5snFan/100can/2aktif snkoruma akışı uygulandı;ikinci kayıpResults. Fan sonrası boost stokları tekrar tüketilmez.
+
+## Güncel kullanıcı değişikliği — S11 kontrol ve karşılaşma düzeltmesi
+
+Kullanıcı controllerı kaldırdı: otomatik ileri sonsuz koşu + sağ/sol swipe, her swipe bir komşu şerit; ileri/geri yok. Şemsiye barı sağ altta. Her üretilen aktif birikintiye araç geçişi ve karakterin boyuna hizası aynı ortak saatten hesaplanır; su zarar gören şeride ulaşmadan karakter kendiliğinden kaçmış olmamalıdır. Doğru şeride swipe veya doğru yöne şemsiye ile kurtulmak mümkündür; denk gelme zorunlu otomatik hasar değildir. Aşağıdaki eski sol controller/sol bar/geri offset kayıtları tarihsel karardır ve aktif kurala üstün değildir. S11 bu değişikliği hız rampasıyla birlikte uygular.
+
+## 23 Kasım S16 güncel yağmur ve kayıt kararı
+
+Kullanıcının yeni isteğiyle açık üstten yağmur kaybı **1 ham can/sn** oldu (1–1.5 saniyede 1 can aralığından 1 saniye seçildi). Önceki S12–S15 kayıtlarındaki 6 ham/sn tarihsel değerdir. Sıçrama hasar/menzil, 5 sn yan kullanım ve 6 sn kuruma gecikmesi değişmez. Kalıcı profil altın/elmas/stok/görünüm/ayar verilerini saklar; aktif koşu konumu kaldığı yerden sürdürülmez.
+
+## 23 Kasım S15 güncel kullanıcı düzeltmeleri
+
+Yağmur maliyeti kullanıcının açık yanıtıyla6ham/sn olarak kalır. Tek sahipli şemsiye sürüklemesinde merkezden karşı yana geçiş cooldown başlatmaz;merkezde durmak5sn toplamyan bütçesini yenilemez,release/forcedend beklemeyi başlatır. Trafik daha sık istenir;s15-denser-v1 ilk45sn6–9,45–90sn4.5–6.5,sonrası3.8–5.5sn hedef olay aralıklarını güvenlik/rezervasyonlara tabi kullanır. İlk olay8–12sn,ilkminibüs>=45sn,quiet ve hasar/menzil korunur. Kamera74FOV/(0,5.5,-10.5)/lookAhead2.5,uyarıüstsağ;su görseli.8m,fizik aynı. Tarihsel aralık/kamera/merkezde cooldown notları aktif kurala üstün değildir.
+
 ## 2. Oyun özeti ve hedef deneyim
 
 Oyuncu yağmurlu bir şehirde, iki araç yolunun arasındaki üç şeritli yaya yolunda ileri koşar. Karakteri arkasından görürüz. Birikintiler bütün yol boyunca değil, aralıklı kısa kesitlerde bulunur. Araç birikintiye girdiğinde kaldırıma su sıçrar; oyuncu o an suyun eriştiği konumdaysa ıslanır.
 
-Oyuncu soldaki dört yönlü controller ile konumunu değiştirir; ileri/geri zamanlama düzeltmesi yapabilir fakat geri hareket kısa mesafeyle sınırlıdır. Soldaki ayrı şemsiye barını sağa/sola sürükleyerek şemsiyeyi o yöne yatırır. Önceden şerit değiştirerek tehlikeden kaçabilir veya hesap tutmazsa şemsiyeyle korunabilir. Yana koruma sıçramayı azaltırken üstten yağmur almaya neden olur. Şemsiyenin en fazla 5 sn yana tutulması ve kullanıma bağlı beklemesi, kısa ve doğru müdahaleyi değerli kılar.
+Oyuncu otomatik ileri koşar; sağ/sol swipe ile komşu şeride geçer, ileri/geri hareket yoktur. Sağ alttaki ayrı şemsiye barını sağa/sola sürükleyerek şemsiyeyi o yöne yatırır. Önceden şerit değiştirerek tehlikeden kaçabilir veya hesap tutmazsa şemsiyeyle korunabilir. Yana koruma sıçramayı azaltırken üstten yağmur almaya neden olur. Şemsiyenin en fazla 5 sn yana tutulması ve kullanıma bağlı beklemesi, kısa ve doğru müdahaleyi değerli kılar.
 
 Ana döngü: Başlangıç boostlarını seç -> kapıdan çıkıp şemsiyeyi aç -> koş, araç/birikinti ilişkisini oku, şerit değiştir ve korun -> altın topla -> can bitince bir kez elmasla devam et veya sonucu al -> stok/görünüm edin -> yeniden koş.
 
@@ -53,7 +73,7 @@ Hedef his: Okunabilir tehlike, son anda toparlanma, ıslaklığı görme, küç�
 - İlk ürün yalnızca sonsuz koşu demosudur. Bölüm ve varış görevleri sonraki kapsamdır.
 - Arkadan kamera, ileri doğru koşu, üç yürüme şeridi ve iki yanda araç yolu.
 - Su birikintileri aralıklı; kuru yoldaki her araç hasar vermez.
-- Solda sağ/sol/ileri/geri controller bulunur. Geri hareket kısa mesafeyle sınırlıdır. Solda ayrı yatay şemsiye barı vardır; sağa/sola sürüklemek şemsiyeyi o yöne yatırır. Eski kaydırma/yan basılı alan kontrolü bununla değiştirilmiştir. Sayısal hareket modeli aşağıdaki prototip önerisidir.
+- Güncel S11 kararı: controller yok; otomatik ileri koşu ve sağ/sol swipe ile komşu şerit geçişi vardır. İleri/geri yok. Şemsiye barı sağ altta ayrı yatay sürüklemedir; hareket swipe parmağından bağımsızdır.
 - Şemsiye en fazla 5 sn yanda kalır; bar yanda tutulsa bile süre dolunca baş üstüne döner.
 - Kullanılan süreye bağlı tekrar kullanım beklemesi vardır.
 - Temel can 100; yağmurluk +50, çizme +30, şapka +20. Bot yoktur. Tam başlangıç seti 200 can verir.
@@ -68,9 +88,9 @@ Hedef his: Okunabilir tehlike, son anda toparlanma, ıslaklığı görme, küç�
 Bunlar önceki değerlendirmelerden gelen ayarlanabilir başlangıç önerileridir; oynanarak doğrulanmış rakamlar değildir. Her birini yeniden sorarak işi durdurma. Konfigürasyona koy, ölç ve kilitli kuralları koruyarak düzelt; değişikliği kaydet.
 
 - Dikey Android ekran; yatay desteği ilk demonun şartı değil.
-- Temel yandan şemsiye koruması %70. Koruma boostu +10 yüzde puan ile %80, bekleme boostu %20 kısaltma.
+- Temel yandan şemsiye koruması %70. (26 Kasım kullanıcı kararı: şemsiye koruma ve bekleme boostları oyundan kaldırıldı; aşağıdaki boost cümlesi tarihseldir.) Koruma boostu +10 yüzde puan ile %80, bekleme boostu %20 kısaltma.
 - Şerit geçişi yaklaşık 0,28 sn. İki şerit için iki geçiş gerekir.
-- Açık üstten yağmur saniyede 6 ham can götürür. Normal baş üstü koruma yağmuru tamamen keser.
+- Açık üstten yağmur saniyede 1 ham can götürür (S16 kullanıcı değişikliği). Normal baş üstü koruma yağmuru tamamen keser.
 - Son ıslanmadan 6 sn sonra, şemsiye üstteyse saniyede 1 ham can kuruma.
 - Bekleme: `clamp(0.5 + 0.8 * yanKullanimSaniyesi, 0.8, 4.5) * (1 - beklemeAzaltma)`.
 - Devam: koşu başına en fazla 1 kez, maliyet 1 elmas; yaklaşık 2,5 sn fan ve sonrasında yaklaşık 2 sn koruma.
@@ -91,15 +111,13 @@ Trafik yönü kamerayla birlikte çözülür. Arkadan yaklaşan araç görünmed
 
 ## 5. Kontrol ve şemsiye durum makinesi
 
-22 Kasım kullanıcı kararı: solda dört yönlü hareket controller'ı; yine solda sağa/sola sürüklenen ayrı şemsiye barı. Otomatik ileri koşu, üç yaya şeridi ve kısa geri hareket birlikte korunur. Temel komutlar Move(x,y), UmbrellaAxis(u), Release ve Pause; klavye testi aynı mantıksal komutlara bağlanır. Can veya trafik üretimi dokunma koduna gömülmez.
+Güncel S11 kararı: oyuncu otomatik ileri koşar; sağ/sol swipe her gesture'da bir komşu şerit hedefi verir. İki şerit için iki ayrı swipe ve iki0.28sn geçiş gerekir. Tap/dikey sürükleme/sağ mouse hareket komutu değildir. İleri/geri ve boyuna offset yoktur; Pz aktif hız eğrisinin integralidir.
 
-Prototip önerisi: yatay controller komşu şerit hedefini seçer; geçiş 0,28 sn, basılı tutmada bu aralıkta en çok bir komşu hedef, iki şerit için iki geçiş. İleri/geri otomatik koşu hattı B(t) çevresinde sınırlı offset o değiştirir: Pz=B+o. İlk aday o=[-1,5 m,+1 m], geri offset hızı en çok 6 m/sn, ileri/nötr dönüş en çok 2 m/sn. Nötr hedef 0; geri sınırda karakter otomatik ileri koşmayı sürdürür. Kısa gerçek geri adım mümkündür; dünya/araç/dalga/aktif saat geri sarılmaz. Kesin metre/hız ve şerit hedefleme hissi kullanıcı tarafından kilitlenmiş rakamlar değildir; S03/S04/S23'te denenir. Serbest sürekli yatay hareket henüz seçilmedi.
-
-Sol altta controller, üstünde ayrı şemsiye barı başlangıç yerleşim önerisidir. İki alan üst üste gelmez; pointer başlangıçta yakaladığı alanda kalır. Aynı parmak iki alanı aynı anda kullanmaz. Eşzamanlı komut iki dokunuşla çalışır; ikisinin solda olması telefonda erişim/tehdidi örtme riski olarak test edilir. Kullanıcının isteği olmadan kontrol sağ tarafa taşınmaz.
+Şemsiye barı sağ alttadır. Swipe alanı diğer UI'nin altında tam ekrandır; pause/sonuç düğmeleri ve bar daha üst raycast sırasındadır. Hareket ve şemsiye farklı pointer sahipliğindedir, aynı parmak ikisini ele geçiremez. Pause/focus/yeni koşu/iptal/alan disable eski hareket niyetini temizler; hareket alanı iptali diğer şemsiye parmağını silmez. Fiziksel telefon/notch/iki parmak ergonomisi S24'te doğrulanacaktır.
 
 Şemsiye barı u=[-1,+1]; merkez 0,15 ölü bölge; ilk koruma açılma eşiği |u|>=0,35, merkeze dönme eşiği |u|<=0,25 adayıdır. Görsel açı sürekli, mantıksal yan koruma eşikle yönlüdür; kısmi açıda yeni hasar yüzdesi eklenmez. Bırakmak/merkeze dönmek üst konuma getirir. Merkezden yeni yana sürükleme, hazırsa yeni komuttur. Tek seferde tek yan koruma vardır; sol-sağ geçiş toplam kullanım sayacını sıfırlamaz. Bekleme/zorunlu dönüş sonrası eski bar konumu otomatik aktive olmaz; önce merkez veya bırakma, sonra yeni yana giriş gerekir.
 
-Mesafe skoru ulaşılan en uzak mantıksal ileri noktadır; geri/ileri tekrarı para/skor çoğaltmaz. Dalga ve altın kimlikleri geri harekette tekrar işlenmez. Geri erişim + kamera payındaki yol/havuz nesneleri erken geri alınmaz. Karşılaşma adaleti tüm izinli boyuna offset ve hareket hızlarını kapsar; geri adım zorunlu tek çözüm olmaz. Ayrıntı: `docs/REFERANS_ANALIZI.md` bölüm 4–5.
+Mesafe skoru ulaşılan en uzak mantıksal ileri noktadır ve origin kaydırmasından etkilenmez. İleri/geri artık aktif kontrol değildir; dalga/altın kimliğiyle tek işleme kuralı korunur. Kamera payındaki segmentler erken toplanmaz. Her karşılaşma güncel hız integraliyle oyuncu ve araç hizasında üretilir; zarar gören şeritte kalındığında su kendiliğinden geride kalmamalıdır. Doğru şeride swipe veya yönlü şemsiye savunması mümkündür. S00 referans önerilerinin son uygulama düzeltmesi S11 raporundadır.
 
 Şemsiye durumları: `Overhead`, `HeldLeft`, `HeldRight`, `Cooldown`. Ek olarak zorunlu dönüş sonrası yeni merkezden yana giriş gereksinimi tutulur. Görsel model açısı ve mantıksal koruma birbiriyle tutarlı olmalı.
 
@@ -144,7 +162,7 @@ Minibüsün en uzak şeridi de 10 vurur; sıfır hasarlı kaçış yoktur. Uzağ
 
 Başlangıç kapasitesi `C = 100 + 50*Yagmurluk + 30*Cizme + 20*Sapka`; seçimler 0 veya 1'dir. Başlangıç canı H=C. Tam set 200'dür. Ham hasar H'den düşer, H sıfırsa kayıp başlar. Görsel ıslanma `W = 100 * (1 - H/C)` olarak 0–100 aralığına sıkıştırılır.
 
-Sıçrama kaybı `hamHasar * (1 - dogruYandakiKoruma)`. Baş üstünde veya yanlış yandaysa o dalga için koruma 0. Yana tutuş sırasında üstten yağmur kaybı ayrıca `6 * aktifSaniye` olarak eklenir. Yağmur ve sıçrama tek hesap içinde takip edilir; aynı olay iki kez işlenmez.
+Sıçrama kaybı `hamHasar * (1 - dogruYandakiKoruma)`. Baş üstünde veya yanlış yandaysa o dalga için koruma 0. Yana tutuş sırasında üstten yağmur kaybı ayrıca `1 * aktifSaniye` (S16 kullanıcı değişikliği) olarak eklenir. Yağmur ve sıçrama tek hesap içinde takip edilir; aynı olay iki kez işlenmez.
 
 Örnek: 0,4 sn doğru yan korunmayla uzak şeritte minibüs, temel %70 şemsiyede `10*0,30 + 6*0,4 = 5,4` ham can götürür. %80 koruma boostuyla 4,4 olur. 200 can kapasitesi hasarı yeniden yüzdeyle azaltmaz; yalnızca aynı kaybın çubuğu ne kadar doldurduğunu değiştirir.
 
@@ -174,7 +192,7 @@ Sonsuz yol modüler parçalardan kurulur, arkada kalanlar yeniden kullanılır. 
 
 İlk otomatik koşu hattı hızları: oyuncu 3 -> 4,5 m/sn (controller offset hızı buna kısa süreli eklenir; toplam göreli hız adalet kontrolüne girer), motor 14 -> 18, otomobil 12 -> 16, minibüs 10 -> 14. Bunlar prototip dünya ölçeği değerleridir. İlk 15 sn düşük hız, 15–180 sn yumuşak artış, 180 sn sonrasında sabit tavan denenir. Şerit geçiş süresi, hasar ve menzil hızla gizlice değişmez.
 
-Başlangıç tehlike aralığı yaklaşık 8–12 sn, sonraki aday 5–8 sn; trafik rezervasyonu ve gerekli hazırlık her zaman önceliklidir. Görünür hazırlık yaklaşık 2,2 sn adaydır. Oyuncu ve araç bağıl hızı 20 m/sn ise olay yaklaşık 44 metre önceden gerçekten okunmalıdır; yalnızca doğma mesafesi yetmez. Yeni controller ile ileri offset hızı da bağıl hız hesabına katılır: 20+2 m/sn örneğinde pay hariç 48,4 m. Bütün izinli offsetlerde 2,2 sn görünür uyarı korunur.
+İlk tehlike yaklaşık 8–12 aktif saniyededir. S15 kullanıcı isteğiyle sonraki olay hedef aralıkları ilk45sn6–9,45–90sn4.5–6.5,sonrası3.8–5.5sn oldu; trafik rezervasyonu ve gerekli hazırlık her zaman önceliklidir. Görünür hazırlık yaklaşık 2,2 sn adaydır. Oyuncu ve araç bağıl hızı 20 m/sn ise olay yaklaşık 44 metre önceden gerçekten okunmalıdır; yalnızca doğma mesafesi yetmez. Yeni controller ile ileri offset hızı da bağıl hız hesabına katılır: 20+2 m/sn örneğinde pay hariç 48,4 m. Bütün izinli offsetlerde 2,2 sn görünür uyarı korunur.
 
 Minibüs dizileri temel %70 şemsiye ve yaklaşık 0,5 sn makul savunma ile doğrulanır; gerekli yan koruma anları arasında yaklaşık 2 sn ilk kontrol aralığıdır. Oyuncu gereksiz 5 sn tutup uzun bekleme oluşturursa kendi hatasının maliyeti olabilir. Oyuncunun anlık beklemesini izleyip sürekli minibüsleri silerek girdiyle üretici sömürülür hale getirme.
 
@@ -197,6 +215,8 @@ Fan portatif küçük bir cihaz/efekt olabilir; yeni bir sahne veya ev dönüş�
 Altın koşuda toplanır, boost stokları ve kalıcı tasarımlarda kullanılır. Elmas devam içindir. Üçüncü para, enerji bileti, tamir, ganimet kutusu veya battle pass yoktur.
 
 İlk test fiyatları: Şapka 10, çizme 15, yağmurluk 25, şemsiye koruma 20, şemsiye bekleme 20 altın; tam set 90. Bunlar bir örnek koşu yaklaşık 30 altın veriyorsa denenecek çalışma değerleridir. Gerçek kazanç ölçülmeden nihai ekonomi sayılmaz. Sürekli stok harcamak koşuya giriş ücreti gibi hissettirmemeli.
+
+S17 uygulama kararı: ilk kalıcı ürün mevcut sarı-beyaz alternatif şemsiye görünümü,60altın test fiyatıyla sunulur. Satın alma kilidi açar; ayrı Seç ile kullanılır ve can/koruma değişmez. Varsayılan kırmızı görünüm ücretsiz seçilebilir. Final fiyat/insan ekonomi onayı S23’te kalır.
 
 Altın dizileri güvenli veya daha riskli rotaya davet edebilir. Para toplamak oyuncuyu imkânsız hasara zorlamaz. Tuşa basmak, menüde beklemek, fan animasyonu veya aynı nesneyi tekrar göstermek altın üretmez. Para toplanması bir kez işlenir.
 
@@ -261,26 +281,26 @@ Başlangıç durumu kasıtlı olarak bütün üretim görevlerinde TODO'dur. Bu 
 |---|---|---|---|
 | S00 | Referans tersine mühendisliği ve geri dönüş algoritması | DONE | 2026-11-22 docs/REFERANS_ANALIZI.md; resmî belge araştırması, sürüm sınırı, G/Ç/B, algoritma ve ölçüm planı; yerel hedef yok |
 | S01 | Mevcut proje kontrolü veya Unity kurulumu/proje başlangıcı | IN_PROGRESS | docs/evidence/S01_PROJE_REPO.md ve S01_CODEX_PC.md; PC temel kontrolü geçti, Android build/cihaz ertelendi; S02 için bağımlılık istisnası var |
-| S02 | Koşu durumları ve aktif oyun saati | TODO | S01 PC tabanı doğrulandı; ertelenen Android cihaz kontrolünden bağımsız ilerlenebilir |
-| S03 | Sokak, kamera, üç şerit ve sınırlı ileri/geri hareket | TODO | |
-| S04 | Sol controller ve sol sürüklemeli şemsiye barı | TODO | |
-| S05 | Can, ıslanma, temel HUD, kayıp ve yeniden başlatma | TODO | |
-| S06 | Şemsiye yönleri, 5 sn sınırı ve kullanım bazlı bekleme | TODO | |
-| S07 | Araç–birikinti–dalga ve tekil hasar | TODO | |
-| S08 | Üç araç profili ve iki yol rezervasyonu | TODO | |
-| S09 | Sonsuz yol, yeniden kullanım ve uzun koşu kimlikleri | TODO | |
-| S10 | Desen seçici, hazırlık süresi ve adil karşılaşma üretimi | TODO | |
-| S11 | Koşu/araç hız eğrileri ve sabit üst sınır | TODO | |
-| S12 | Yağmur maliyeti, kuruma ve nefes araları | TODO | |
-| S13 | Altın toplama ve çalışma anı cüzdanı | TODO | |
-| S14 | Tek koşuluk boost envanteri ve başlangıç seçim ekranı | TODO | |
-| S15 | Kapıdan çıkış, şemsiye açılışı ve başlangıç tüketimi | TODO | |
-| S16 | Yerel kayıt, işlem tekrarı koruması ve yeniden açılış | TODO | |
-| S17 | Altınla stok/görünüm satın alma ve sade mağaza | TODO | |
-| S18 | Elmasla devam, fan ve güvenli dönüş | TODO | |
-| S19 | Özgün karakter, kıyafetler, araç modelleri ve animasyon | TODO | |
-| S20 | Yağmur/su efektleri, ıslak materyal ve ses | TODO | |
-| S21 | Menü, HUD, dokunma alanları, kısa öğretim ve ayarlar | TODO | |
+| S02 | Koşu durumları ve aktif oyun saati | DONE | docs/evidence/S02_SAAT_DURUM.md; 17 EditMode + 3 PlayMode geçti, gerçek kare/pause/restart/UI hedefleri, 665 dosyada meta/script hatası yok; RunLoop.unity + SessionRoot.prefab bağlı |
+| S03 | Sokak, kamera, üç şerit ve sınırlı ileri/geri hareket | DONE | docs/evidence/S03_HAREKET_SOKAK.md; Player/StreetSegment/VisualSlot, kamera, 3 şerit, bounded offset, score/origin; 31 EditMode + 6 PlayMode geçti. Geçici 100m test koruması S09'da kaldırılacak |
+| S04 | Sol controller ve sol sürüklemeli şemsiye barı | DONE | docs/evidence/S04_SOL_KONTROLLER.md; PC 43 EditMode +10 PlayMode, iki sentetik EventSystem pointer, 4 ekran oranı/raycast; fiziksel telefon ergonomisi/çoklu touch S01/S24 açık. S06 süre/koruma henüz yok |
+| S05 | Can, ıslanma, temel HUD, kayıp ve yeniden başlatma | DONE | docs/evidence/S05_CAN_ISLANMA.md; 58 EditMode +14 PlayMode; gerçek HUD düğmeleri/kayıp/restart/model swap ve dört ekran oranı; cihaz testi açık |
+| S06 | Şemsiye yönleri, 5 sn sınırı ve kullanım bazlı bekleme | DONE | docs/evidence/S06_SEMSIYE.md;84 EditMode +20 PlayMode, gerçek süre/forced dönüş/rearm/pause/model swap; cihaz testi açık |
+| S07 | Araç–birikinti–dalga ve tekil hasar | DONE | docs/evidence/S07_BIRIKINTI_DALGA.md;116 EditMode +25 PlayMode, gerçek araç/birikinti/tek hasar/koruma/geri adım/kuru geçiş; cihaz açık |
+| S08 | Üç araç profili ve iki yol rezervasyonu | DONE | docs/evidence/S08_TRAFIK_REZERVASYON.md;176 EditMode +31 PlayMode,49ikili kombinasyon, gerçek7profil/pair/araç sonrası wavekilidi/model swap; önceki adımlar yeniden doğrulandı |
+| S09 | Sonsuz yol, yeniden kullanım ve uzun koşu kimlikleri | DONE | docs/evidence/S09_SONSUZ_YOL.md;183 EditMode +35 PlayMode,3000m/11origin/112grup; bounded pools,100m guard0, meta842/0hata/0uyarı |
+| S10 | Desen seçici, hazırlık süresi ve adil karşılaşma üretimi | DONE | docs/evidence/S10_URETICI.md;202 EditMode +42 PlayMode,3600m/126olay/14origin/quiet0ihlâl; seed replay,4oran,858meta0/0; cihaz/insan oynanışı açık |
+| S11 | Hız eğrileri, hizalı karşılaşma ve swipe/sağ alt şemsiye | DONE | docs/evidence/S11_HIZ_SWIPE.md;231Edit+46Play,5253.75m/20origin/125hizalıolay,10/3/10savunma,4oran/öncekikontroller;876meta0/0 |
+| S12 | Yağmur maliyeti, kuruma ve nefes araları | DONE | docs/evidence/S12_YAGMUR_KURUMA.md;240Edit+53Play,100/200hamoran,gerçekbar10/6/13toplam,5253.75m/125hizalıolay,882meta0/0 |
+| S13 | Altın toplama ve çalışma anı cüzdanı | DONE | docs/evidence/S13_ALTIN_CUZDAN.md;252Edit+59Play,7tek-kredi,5253.75m/210altın/ençok7nesne,4oran,899meta0/0 |
+| S14 | Tek koşuluk boost envanteri ve başlangıç seçim ekranı | DONE | docs/evidence/S14_BOOST_SECIMI.md;263Edit+66Play,32kombinasyon/0stok/native200/4oran,918meta0/0;S15tüketimbekliyor |
+| S15 | Kapıdan çıkış, şemsiye açılışı ve başlangıç tüketimi | DONE | docs/evidence/S15_GIRIS_TUKETIM.md;278Edit+74Play,3→2tekdebit/iptal/skip,gesture/sugörünümü,161hizalıolay,934meta0/0 |
+| S16 | Yerel kayıt, işlem tekrarı koruması ve yeniden açılış | DONE | docs/evidence/S16_KALICI_KAYIT.md;295Edit+78Play,ayrıPlaycoldload/7altın/3→2stok/yedek-IO-tekharcama,949meta0/0 |
+| S17 | Altınla stok/görünüm satın alma ve sade mağaza | DONE | docs/evidence/S17_MAGAZA.md;300Edit+90Play,native200→50/coldload/0bakiye/tekharcama/4oran,968meta0/0 |
+| S18 | Elmasla devam, fan ve güvenli dönüş | DONE | docs/evidence/S18_FAN_DEVAM.md;305Edit+96Play,nativeFan/tekdebit/koruma/Results,portre/kenarhizası/12parça,985meta0/0 |
+| S19 | Özgün karakter, kıyafetler, araç modelleri ve animasyon | IN_PROGRESS | Kullanıcı sanat üretimini öne aldı. ArtSource/Production/TESLIM_NOTLARI.md; 45 model ailesi ve Unity görsel prefabları, 10 başlangıç hareketi. S19 PC bağlantıları doğrulandı:8outfit/8clip/ortak saat/grip/model swap; docs/evidence/S19_KARAKTER_UCUS.md. Final eklem/kıyafet/lisans/sanat kabulü ertelendi; S20 bağımsız ilerleme istisnası |
+| S20 | Yağmur/su efektleri, ıslak materyal ve ses | IN_PROGRESS | PC entegrasyonu doğrulandı:3su perdesi/12damla/.9snkozmetik,yağmur/impact/şemsiye/kuruma/Fan/coin/UI ve11WAV. docs/evidence/S20_SU_EFEKT_SES.md. FinalFX/ses/insan ve cihaz kabulü açık;S21 bağımsız ilerleme istisnası |
+| S21 | Menü, HUD, dokunma alanları, kısa öğretim ve ayarlar | IN_PROGRESS | 2026-11-26 görsel/hissiyat yenilemesi: ana ekran/ayarlar/duraklat/boost alt sayfası/HUD/devam kartı yeniden tasarlandı, menülerde HUD gizli, ayarlar arkasında eski iptal/devam reddi, bağlamsal ipucu. Ayrıca sokak 1+3+1, CC0 çevre/araç/karakter, evden çıkış+kamera yayı (S19/S20 sanatının yerini geçici olarak alır). docs/evidence/S21_GORSEL_HISSIYAT.md; 345Edit+121Play (4. tur: su menzili görseli, fan). Telefon güvenli alan/dokunma/ses-titreşim cihaz kontrolü açık |
 | S22 | Demo içi geri dönüş döngüsü ve yerel ölçüm olayları | TODO | |
 | S23 | Denge ve başlangıç/tam boost karşılaştırması | TODO | |
 | S24 | Android uzun koşu, performans ve kullanıcı testi | TODO | |
@@ -306,11 +326,11 @@ Giriş/aktif/duraklama/kayıp/fan/sonuç durumları ve aktif saat ayrıdır. Dur
 
 ### S03 Hareket ve kamera
 
-Tek oyuncu otomatik ileri koşar; soldaki controller komutuyla sınırlı boyuna offset ve kısa gerçek geri adım çalışır. Nötrde offset 0, geri sınırda sürekli geri kaçış yoktur. 0–2 şerit sınırı korunur, bir uçtan öbürüne iki geçiş gerekir. En uzak nokta skoru ileri/geri tekrarından artmaz; origin kaydırması skoru bozmaz. Arkadan kamera ve görünür yollar çalışır. Kontrolün tek hareket sahibi vardır; root motion ve fizik aynı anda konumu iki kez ilerletmez. Basit geçici modeller bu aşamada kabul edilir; Player prefabı/VisualRoot ayrımı ve değiştirme bağlantıları 15.1 bölümüne göre kurulur. Kısa sokakta yol/kaldırım ve basit cephelerle ölçek okunur olmalı.
+Güncel S11 kontrolü otomatik ileri koşu ve komşu şeride ayrık swipe şeklindedir; eski ileri/geri offset artık aktif değildir.0–2şerit sınırı/iki komşu geçiş, root motion ayrımı, en uzak skor/origin ve arkadan kamera korunur. Player/StreetSegment davranış kökü, VisualRoot ve collider/uç sözleşmesi15.1'e göre sürer.
 
 ### S04 Girdi
 
-Klavye test ve telefon eylemleri aynı komutları kullanır. Sol controller ve sol şemsiye barı ayrı pointer sahipliğiyle çalışır; iki dokunuş birbirine karışmaz. Yatay şerit hedefi, ileri/geri/nötr ve bar merkez/eşik durumları doğru; eski kaydırma alanları ana kontrol olarak kalmaz. Ekran dışı bırakma, duraklama ve yeni koşu basılı kalmış komut üretmez. İki yöne aynı anda koruma yoktur.
+Güncel S11 kontrolü: joystick yok; sağ/sol swipe ve sağ alt şemsiye barı vardır. Bir gesture bir komşu şerit, dikey/ilerigeri yok. İki farklı pointer birbirini ezmez; bar üzerinde başlayan parmak şerit komutu vermez. Pause/focus/reset/disable/cancel eski gesture veya bekleyen lane isteği üretmez; hareket iptali şemsiye kanalını korur.
 
 ### S05 Temel döngü
 
@@ -334,7 +354,7 @@ Yol parçaları arasında boşluk/üst üste binme yok, havuz/aktif nesne sayıs
 
 ### S10 Üretici
 
-S00 önerileri kilitli hasar/rezervasyonla uyumlu desen seçiciye çevrilmiş. Tüm yasal ileri/geri offset ve göreli hız zarfında okunabilir uyarı, rezervasyon ve ulaşılabilir rota doğrulanır; yalnızca merkezdeki oyuncu kontrol edilmez. Görünür hazırlık, iki şerit geçişi, makul şemsiye yeniden hazır olma, tekrar sınırı ve sakin aralık denetleniyor. Kurala uymayan olay daha güvenli alternatifle değiştiriliyor. Ücretli yükleme gizli zorluk artışı yaratmıyor.
+S00 önerileri kilitli hasar/rezervasyonla uyumlu desen seçiciye çevrilmiş. Güncel otomatik ileri hız zarfı ve tüm yanal başlangıç şeritlerinde okunabilir uyarı, rezervasyon, zamanlı araç/birikinti hizası ve ulaşılabilir savunma rotası doğrulanır; yalnız tek şerit kontrol edilmez. Görünür hazırlık, iki şerit geçişi, makul şemsiye yeniden hazır olma, tekrar sınırı ve sakin aralık denetleniyor. Kurala uymayan olay daha güvenli alternatifle değiştiriliyor. Ücretli yükleme gizli zorluk artışı yaratmıyor.
 
 ### S11 Hız
 
@@ -410,7 +430,7 @@ Bir sistemin sahibi tek olsun: aynı hareketi root motion ve kod iki kez yapmas�
 
 Tam çizim/model listesi, sekiz kıyafet kombinasyonu, beş ıslaklık referansı, ücretsiz araç sınırları ve kopyalanabilir üretim istekleri `docs/GORSEL_MODEL_URETIM_REHBERI.md` içindedir. Görsel referansları şimdi hazırlanabilir; nihai modele dönüşüm ve Unity uyumu ayrıca doğrulanır.
 
-Kullanıcı gereksinimi: karakter, kıyafet, şemsiye, otomobil, minibüs, motosiklet, yol, kaldırım, ev ve dükkân görselleri prefab bağlantıları üzerinden değiştirilebilmeli. Oyun mantığı belirli bir modelin mesh adına veya çocuk sırasına bağlanmamalı. Bu bölüm tasarım kuralıdır; henüz prefab oluşturulduğu veya model değişim testinin yapıldığı anlamına gelmez.
+Kullanıcı gereksinimi: karakter, kıyafet, şemsiye, otomobil, minibüs, motosiklet, yol, kaldırım, ev ve dükkân görselleri prefab bağlantıları üzerinden değiştirilebilmeli. Oyun mantığı belirli bir modelin mesh adına veya çocuk sırasına bağlanmamalı. S03'te Player ve StreetSegment davranış prefabları ile VisualSlot uygulandı; gerçek karakter/yol görünüm değişimi kök/collider/kamera/pivot/segment uçlarını ve koşu verisini korudu. Araç/şemsiye/dalga davranış kökleri kendi görevlerinde aynı sözleşmeyle kurulacak.
 
 Model, nesnenin görünüşünü oluşturan mesh/rig/materyal varlıklarıdır. Prefab, modelle beraber gerekli bileşenleri, bağlantıları ve alt nesneleri tekrar kullanılabilir halde tutar. Kaynak: [Unity 6000.3 Prefabs](https://docs.unity3d.com/6000.3/Documentation/Manual/Prefabs.html) ve [Prefab Variants](https://docs.unity3d.com/6000.3/Documentation/Manual/PrefabVariants.html). Karar, Unity craft-game-floors/placeholder-assets rehberiyle birlikte değerlendirilmiştir.
 
@@ -545,3 +565,216 @@ Araştırma raporu: `docs/REFERANS_ANALIZI.md`. Üretim algoritması için böl�
 - 22 Kasım resmî kaynak kontrolü: Gemini görüntü ve sohbet içi 3D görselleştirme yetenekleri, Blender, Meshy/Tripo ücretsiz plan/indirme sınırları ve TRELLIS donanım gereksinimi incelendi. Ücretsiz araç/atıf/indirme sınırları rehberde kaynaklarıyla yazıldı; araçların aynı şartları sonsuza kadar koruyacağı varsayılmaz.
 - Bu oturumda görüntü/model/prefab üretilmedi, paket/uygulama kurulmadı veya oyun kodu yazılmadı. Görsel stil, kesin beden/çevre ölçüleri ve final model kaynağı henüz seçilmedi. İlk küçük pakette dosya/Unity uyumu kontrol edilecek. Sayısal görsel bütçeler öneridir; denge-ayarlari.json değiştirilmedi.
 - Belge kontrolü: liste aileleri, sekiz kombinasyon, beş ıslaklık seviyesi, dosya/rig/prefab kuralları ve yerel bağlantılar kontrol edildi. Görev durumları korunur: sonraki bağımsız uygulama S02; S01 Android kontrolü ertelenmiş açık iş.
+
+
+### 2026-11-22 — Kullanıcının önceliğiyle tam sanat üretimi, v01 teslim
+
+- Gemini'deki seçilmiş A v02 referansları korunarak sanat üretimi devralındı. Kırmızı üst, lacivert bol pantolon ve ayrı kıyafet sistemi temel alındı. Görev sırası istisnası kullanıcının açık isteğidir; S02 uygulanmış sayılmaz.
+- ArtSource/Models_v01 içinde 45 model ailesi (.blend/.fbx/.glb); 8 kıyafet kombinasyonu, 40 ıslaklık önizlemesi, ortak rig ve 10 başlangıç hareketi üretildi. Araç/şemsiye/çevre/eşya modelleri ve 5 konsept kaydedildi. Şekil gövde kaynağı ve lisans sınırı ayrıca belgeli; final karakter kalitesi onaylanmadı.
+- Unity Assets/StayDryArt_v01: 45 temel VisualRoot prefabı, 36 ıslaklık, 8 renk ve 6 efekt prefabı; 24 UI ikonu, 6 efekt PNG ve 11 başlangıç WAV. ArtGallery.unity ayrı inceleme sahnesi. Oyun davranışı veya kontrol kodu eklenmedi.
+- Kontroller: 45 GLB başlık/mesh, FBX dosya başlığı, 12 rig'li aile, karakterlerde 10 klip, 11 WAV biçim/genlik kontrolü. Unity importunda eksik materyal yok. Çıplak/tam ekipmanlı iki görünümde 20 klibin toplam 60 örnek karesinde skinning sonlu ve ölçek sınırı makul; sanatsal deformasyon onayı değildir. Konsol hata kaydı ArtSource/Production/unity-console-check.json.
+- Teslim: ArtSource/INDEX.html, Production/TESLIM_NOTLARI.md, VALIDATION_v01.json; Deliverables/KuruKal_ArtPack_v01.zip ve .unitypackage. İlk ara teslim korunur. Mobil test, final retopoloji/eklem/kıyafet uyumu, gerçek şemsiye tutuşu, davranış/pooling/LOD ve runtime efekt-ses bağlantıları yapılmadı. S19/S20 IN_PROGRESS.
+- Sonraki sanat alt işi S19_ART_REFINEMENT; net devam kaydı Production/DEVAM.md. Normal oyun sırası S02 TODO; S01'in Android kontrolü ertelenmiş durumda. Bu turda GitHub'a commit/push veya kamuya yayın yapılmadı; oyun denge kuralları değişmedi.
+
+### 2026-11-22 — S02 tamamlandı, geçici görsellerle oyun uygulamasına dönüldü
+
+- Kullanıcı mevcut tasarımları şimdilik kullanıp karakter/araç/yol/çevre sanatını daha sonra değiştirmeyi seçti. S19 sanat düzeltmesi sonraya bırakıldı; sıradaki bağımsız S02 uygulandı. Gelecekteki model değişiminde davranış/VisualRoot ayrımının korunması tekrar istendi.
+- Assets/StayDry/Runtime/Run altında saf RunSession/RunState, ortak RunStep ve tek Update sahibi RunSessionController eklendi. Yalnız Running aktif saat ilerletir; giriş/fan durum saatleri ayrı, pause bütün ilerlemeyi durdurur. Restart kimlik/süre/tek-devam bayrağını sıfırlar, RunStarted tüketicilere sıfırlama sinyali verir. Görsel/model/Animator yoluna bağımlılık yok.
+- SessionRoot.prefab ve RunLoop.unity oluşturuldu, Inspector/UI hedefleri bağlandı. Dokuz düğmeli uGUI panel yalnız S02 geliştirme kontrolüdür; gerçek hareket/hasar/para/fan can işlemleri sonraki görevlerde. ArtGallery ve SampleScene korunur.
+- Doğrulama: ilk API iskeletinde 16/17 beklenen test başarısız; uygulama sonrası 17/17 EditMode, 3/3 PlayMode başarılı. Gerçek kare ilerlemesi 2058 -> 2074; pause boyunca 1897 kare ilerlerken aktif saat sabit. Can/mesafe test tüketicileri durdu; görsel alt nesnesi değiştirilince kimlik/saat korundu. Düğmelerin tek doğru controller hedefi, fan/yeniden başlatma akışı ve sahnede eksik script=0 doğrulandı.
+- Tam proje meta denetiminde başlangıçtan kalan DefaultVolumeProfile içindeki eksik test alt nesneleri görüldü. Profil/metası yedeklenip Unity API ile 9 eksik-script alt nesnesi temizlendi; 19 geçerli bileşen ayarı ve profil GUID'si aynı kaldı. Son denetim 665 dosyada 0 hata/0 uyarı. Bağımsız son kod incelemesinde kritik/önemli bulgu yok.
+- Kanıt: docs/evidence/S02_SAAT_DURUM.md ve docs/evidence/S02/*.json, RunLoop.png; uygulama planı docs/plans/S02_DURUM_SAAT.md. Son derleme hatasız; konsolda cursor 41 sonrası yeni hata yok. Otomatik tick ve background override kapatıldı; RunLoop sahnesi kaydedilmiş ve Play Mode durmuş halde bırakıldı.
+- S02 DONE, sonraki S03. Android build/cihaz testi yapılmadı, S01 ertelenmiş kontrolü açık. Denge parametreleri ve paket sürümleri değiştirilmedi. Yeni dosyalar yerelde; commit/push yapılmadı.
+
+### 2026-11-22 — S03 hareket, sokak ve kamera tamamlandı
+
+- Kullanıcı sıradaki görevle devamı istedi. Mevcut sahnenin kirli hali önce kaydedilip yedeklendi; RunLoop sahnesi korundu ve genişletildi. Geçici sanat yeniden tasarlanmadı.
+- RunnerMotion saf mesafe/şerit/offset/score modeli, ortak saat abonesi RunnerController ve CharacterController hareket sahibi kuruldu. Üç şerit .28sn komşu geçiş, sınırlı [-1.5,+1]m ileri/geri, kısa gerçek geri adım ve en uzak ileri nokta skoru çalışır. Hız şimdilik sabit3m/sn; hız rampası S11 işi.
+- Player ve StreetSegment prefabları; collider, CameraTarget, UmbrellaPivot ve Entry/Exit kalıcı kökte, görünüm VisualSlot/VisualRoot altında. 30x4m kısa sokak, iki araç yolu, 28 cephe ve arkadan kamera kuruldu. Düzenlenebilir sokak kaynağı ve materyal başına4 meshli ortak görsel ayrı saklandı. Eski S02 paneli kapalı korundu; geçici WASD/ok/boşluk/R ve üç düğme test köprüsü eklendi.
+- 100m'de duraklama yalnız kısa test sokağı korumasıdır; sonsuz oyun için yeni bitiş/ödül kuralı eklenmedi. S09'da sonsuz segmentler geldiğinde kaldırılacak. S04 gerçek sol controller/sol şemsiye barı henüz yok.
+- Testler: hareket API'si önce14 testte12 beklenen başarısız; sonra S02 ile31/31 EditMode başarılı. Kamera reset abonelik sırası regression testi önce20m hata yakaladı; pending-snap düzeltmesiyle toplam6/6 PlayMode başarılı. Can/mesafe clock regresyonları da geçti.
+- Gerçek sahne: z40.236805 ->min39.4936256 ->39.9462929, offset-1.5m, grounded=true ve skor40.236805 sabit. CH04_01/08 görsel değişimi koşu/skor/collider/kamera/pivot/konumu korudu. Yol görünüm değişimi collider/uçları korudu. Origin50m kaydırılıp geri alındığında mantıksal skor/mesafe aynı kaldı. 19 animasyon binding yolu çözümlendi; root motion kapalı. Kamera ve bina cephe yönleri Play Mode görüntüsünden düzeltildi.
+- Kanıt: docs/evidence/S03_HAREKET_SOKAK.md, S03/VERIFICATION_SUMMARY.json ve Street.png. Tam meta/script denetimi716 dosyada0 hata/0 uyarı; bağımsız inceleme kritik/önemli bulgu bulmadı. Son konsol hatasız; tek SessionRoot,30 segment, eksik script0. Test çalıştırıcısının kaydetme modalı Save ile aşıldı; zaman aşımı tamamlanmış test sayılmadı.
+- S03 DONE, sonraki S04. Sahne açık/kaydedilmiş, Play Mode durmuş; auto-tick ve background override kapalı. Denge JSON'a yalnız mevcut test ölçüleri/durum eklendi; kilitli can/hasar/boost kuralları değişmedi. Android testi ve final sanat ertelenmiş. Bu turda Git commit/push yapılmadı.
+
+### 2026-11-22 — S04 sol controller ve şemsiye barı tamamlandı (PC)
+
+- Kullanıcının sıradaki görev isteğiyle S04 uygulandı. Solda altta hareket controllerı, üstünde ayrı yatay şemsiye barı kuruldu; sağa taşınmadı. Mevcut uGUI2.0.0/InputSystem1.20.1 ve geçici sanat kullanıldı, yeni paket yok.
+- Saf InputOwnershipState + RunInputRouter iki kanalı/pointer'ı ayırır; bir pointer iki alanı ele geçiremez. Kanal başına touch keyboard'dan önceliklidir. Klavye köprüsü artık doğrudan oyuncuya yazmaz; WASD/oklar ve Q/E aynı komut sahibine bağlıdır. Pause/aşama/restart/focus/disable/cancel temizliği, eski Drag'ı reddetme ve keyboard nötrden rearm kuruldu.
+- LeftControls.prefab SafeAreaControls ile yerleşir. Umbrella.prefab mevcut oyuncu pivotuna TiltPivot/VisualRoot/VisualSlot üzerinden bağlandı; modelden bağımsız ±50derece eğim ve signed yön vardır. Süre/bekleme/koruma S06'dadır, bu görevde yapıldığı iddia edilmez.
+- Testler: ilk11 input testinde9 beklenen başarısız, sonra keyboard-source disable regression RED→GREEN; S02/S03 ile toplam43 EditMode başarılı. Bağımsız inceleme InputSystem'in aynı pointerId'li sağ mouse Up/Drag olayını buldu; regression önce başarısız, Left filtresiyle tüm10 PlayMode başarılı. NUnit'teki geçici Assert.Multiple API uyumsuzluğu standart Assert ile düzeltildi; son derleme hatasız.
+- Gerçek RunLoop Canvas'ında sentetik101/102 pointer'ları keyboard sıfır gönderirken hareket-1 ve bar+1 verdi; actor lane0/x-1.1, şemsiye z310derece oldu. Ekran dışındaki Up iki sahipliği temizledi. Açık/kapalı şemsiye görseli değişirken pivot/koşu/yön/grip offset-.19m korundu.
+- 540x960,360x800,320x960,960x540 boyutlarında iki kontrol solda, ayrı, Screen.safeArea içinde ve gerçek Canvas raycast'i doğru hedeflere geldi. Gerçek telefon ergonomisi/notch/iki parmak donanım testi yapılmadı; S01/S24 açık. leftSideErgonomicsUnverified true kaldı.
+- Kanıt: docs/evidence/S04_SOL_KONTROLLER.md, S04/VERIFICATION_SUMMARY.json ve Controls.png.740 meta/script dosyasında0 hata/0 uyarı. Sahne kaydedilmiş, tek inputRouter/iki kontrol/eksik script0, Play Mode durmuş. Geçici auto-tick/background kapalı, son kontrol turunda yeni console error yok; eski geçici derleme kaydı silinmedi.
+- S04 PC DONE; sonraki S05. Denge JSON'a uygulanan input tuning/PC kanıtı eklendi; kilitli can/hasar/boost kuralları değişmedi. Android testi/final sanat ertelenmiş, bu turda Git commit/push yapılmadı.
+
+### 2026-11-22 — S05 can, ıslanma, HUD ve kayıp döngüsü tamamlandı (PC)
+
+- Kullanıcının devam isteğiyle mevcut S05 sürdürüldü; limit sıfırlanınca kayıtlı testlerden devam edildi, proje veya sanat baştan üretilmedi. HealthState100 can, RunHealthController tek yazıcı ve IReadOnlyHealth tüketici sözleşmesi kuruldu. Islaklık1-H/C, ham hasar ve kapasite ayrımı korundu; hız/karakter kontrolü ıslaklıktan etkilenmez.
+- RunHealthRoot.prefab ve HealthHud.prefab RunLoop'a bağlandı. Can0 Lost, sonuç kartı ve yeni koşu düğmeleri mevcut session/router ile birlikte çalışır. S03 test paneli silinmeden kapatıldı. H/K ve sağ alt test düğmeleri development kaynaklarıdır; gerçek yağmur/trafik henüz yok.
+- CharacterWetnessView MaterialPropertyBlock ile görünüm sunar; ortak materyale yazmaz. VisualSlot değişiminde mevcut sağlık ve ıslaklık yeni görsele uygulanır; collider/kamera hedefi korunur. Native MPB oluşturma alan başlatıcısından Awake'e taşındı. Materyal değişmezlik testindeki renk hassasiyeti materyalin gerçek başlangıç değeriyle çözüldü.
+- Testler: ilk sağlık iskeleti12/15 beklenen başarısız; sonra58/58 EditMode ve14/14 PlayMode başarılı. Fazlarda hasar reddi, tek kayıp, restart/lifecycle/saat/hareket/girdi, sharedMaterial ve model swap regresyonları geçti. Bağımsız salt okunur incelemede kritik/önemli bulgu yok.
+- Gerçek sahne kareleri286→293 ilerledi. Kalıcı Button.onClick hedefleriyle75can/%25/bar.75,0can/%100/Lost,Results ve LossRestart doğrulandı. Kayıpta saat.9491794044 ve mesafe2.8475382132 sabit; restart yeni kimlik,100can,0ıslaklık/score/time verdi. İlk aktivasyon karesinden sonra LossOverlay gerçek raycast engeli oldu; input Lost'ta zaten kapalıydı.
+- Geçici karakter modeli yeniden yerleştirilince75can/.25ıslaklık, materyal, collider ve kamera hedefi korundu. Dört PC oranında kontroller solda/ayrı/safeArea içinde; Canvas raycast doğru.540x960'a dönüldü. Ekran görüntüleri gerçek Play Mode'dan Health.png/Lost.png; fiziksel dokunma testi yapılmadı.
+- Kanıt docs/evidence/S05_CAN_ISLANMA.md ve S05/VERIFICATION_SUMMARY.json. Son derleme0 hata/uyarı, meta denetimi761 dosyada0 hata/uyarı; canlı turda cursor329 sonrası yeni console error yok. RunLoop kaydedilmiş, Play durmuş; auto-tick/background kapalı.
+- S05 PC DONE; sonraki S06 şemsiye5sn sınırı ve kullanım bazlı bekleme. S01 Android/cihaz ve final sanat açık. Yağmur/kuruma S12, stok bonusları S14, elmas/fan S18 işi. Denge kuralları ve paket sürümleri değişmedi. Commit/push yapılmadı.
+
+### 2026-11-22 — S06 şemsiye5sn, ortak bekleme ve yönlü koruma tamamlandı (PC)
+
+- Kullanıcı sıradaki adımı uygulamayı istedi. Mevcut RunLoop/Umbrella/LeftControls prefabları sürdürülüp yedeklendi; yeni proje, sanat veya paket oluşturulmadı. Saf UmbrellaState + IReadOnlyUmbrella ve ortak RunStep abonesi UmbrellaController eklendi.5sn yan bütçe, yön değişiminde süreyi koruma, clamp formüllü ortak bekleme, zorunlu dönüş ve yeni nötrden giriş uygulandı. Bekleme sırasında yan niyet kuyruklanmaz.
+- Pause/loss/focus/input reset ve disable mevcut tutuşu kullanılan süreden beklemeye çevirir; ücretsiz süre sıfırlamaz. Bekleme yalnız aktif ortak saatte ilerler; yeni koşu kimliğinde temizlenir. Aynı koşu enable/missed-new-run ayrımı korundu. Koruma sorgusu aynı taraf .30, .80 koruma verisinde .20, ters taraf1; overhead/cooldown yağmuru korur. S07/S12 hasar kaynakları henüz yok.
+- Mevcut sol bar gerçek durum ve kalan süreyi gösterir; koyu raycast almayan caption arka planı eklendi. Sürekli açı controller.VisualAxis üzerinden yönetilir; mekanik cooldown/nötr kilidinde0. TiltPivot/VisualRoot/VisualSlot modeli değiştirilebilir yapıda kaldı. Kaynak prefab içi ve sahne session/input/bar bağlantıları gerçek API ile doğrulandı.
+- Testler:26 saf durum testinde ilk24 beklenen başarısız/2pass; sonra tüm84 EditMode başarılı. İlk4 entegrasyon RED→GREEN; input-disabled bekleme donması ek testi .5 yerine .9 bularak RED oldu, nötr girdiyle clock devamı düzeltildi. Bağımsız inceleme bir P2 buldu: EffectiveSide görseli üç açıya basamaklıyordu. Yeni test .4bar için-20 beklerken-50 ile RED; VisualAxis düzeltmesi .2/.4/1bar10/20/50derece, forced/latch0 ve ayrık korumayı doğruladı. Son20/20 PlayMode ve84/84 EditMode geçti; derleme0 hata/uyarı.
+- Gerçek sahnede pointer602 bar handler yolunu kullandı; sol .809s→sağ2.422s kullanımı korudu. Tam5s'te basılı sağ niyet sürerken cooldown/açı0 oluştu. Bekleme sonunda Overhead+MERKEZE GETİR görüldü, stale Drag çalışmadı; Center→Right yeni kullanım başlattı. Pause saati19.22280091699/bekleme1.693276719 sabit tuttu. Görsel replace mekanik state/kimlik/pivotu korudu; yeni koşu süre/beklemeyi0'a indirdi.
+- Dört PC oranında kontrol safeArea/raycast geçti; caption düzeltmesi sonrası540x960 tekrar doğrulandı. Ekran kanıtları UmbrellaHeld/Cooldown/Neutral.png; son console cursor455 sonrası yeni error yok.772 dosyada meta/script hata/uyarı0; son sahne ve ilgili prefab missingScripts0, tek controller ve bağlı referanslar. RunLoop kaydedilmiş/Play durmuş; auto-tick/background kapalı.
+- Kanıt docs/evidence/S06_SEMSIYE.md, S06/VERIFICATION_SUMMARY.json; uygulama planı docs/plans/S06_SEMSIYE.md. S06 PC DONE, sonraki S07 aktif birikinti/tek dalga/tek hasar. Telefon/Android ve final sanat açık, stok/fan uygulanmış sayılmaz. Kilitli denge/paket sürümleri aynı; JSON'da ilerleme durumu güncellendi. Commit/push yapılmadı.
+
+### 2026-11-22 — S07 aktif birikinti, swept dalga ve tek hasar tamamlandı (PC)
+
+- Kullanıcının sıradaki görev isteğiyle mevcut projede S07 uygulandı. Puddle, SplashWave/WaveHit ve SplashRules saf modelleri araç/şerit tablosunu, aktif birikintiyle araç segmentinin zamanlı kesişimini ve pass başına tek yayılmayı kurdu. Bir dalga tek tüketim kaydıyla parçacık/geri hareket/şerit geçişinde tekrarlanmaz. Gerçek gövde x/z ve yarıçapı kullanılır; sınırda yüksek tek örtüşen hasar, toplam/boşluk yok.
+- RunSession.AfterStepped ortak tick'in hareket/şemsiye sonuçlarından sonra temas çözer. Runner önceki fiziksel mantıksal konumu sunar; Umbrella.SplashMultiplierAt temas anında5sn bütçesini korur. Büyük kare iki uçta temas yokken aradaki geçişi yakalar; farklı zamanlarda mekânsal örtüşme sahte hasar vermez. Son kayıp tek RunHealth.ApplyDamage'a gider; yağmur/kuruma uygulanmadı.
+- Puddle/SplashWave/SplashWorld/S07PreviewScenario prefabları ve RunLoop Inspector bağları kaydedildi. Mevcut su/otomobil/minibüs sanatı VisualRoot/VisualSlot ile kullanıldı. Solda24m/t≈8s otomobil ve sağda60m/t≈20s minibüs yalnız development geçiş fixture'ıdır; S08 trafik üreticisi sayılmaz.100m test koruması kalır.
+- İlk30 saf test21fail/9pass RED, sonra114 EditMode geçti. Beş yeni entegrasyon RED (20eski pass), sonra25/25 PlayMode başarılı. Bağımsız inceleme büyük step'te dış erişim teğetinin0 sayılıp sonraki10can temasının kaçmasını P2 buldu. İki regresyon RED→GREEN; hasar aralıkları geometrik erişimle kapsayıcı uzlaştırıldı, tablo/menzil aynı kaldı. Son116 EditMode +25 PlayMode ve derleme0 hata/uyarı.
+- Gerçek sahne final kareleri931→947 ilerledi. Otomobil orta şeritte10→10/H90, doğru sol koruma10→3/H97, yanlış sağ koruma10→10/H90 verdi. Sonraki sağ minibüste20→6/H≈84; kuru birikintide araç geçmesine rağmen0dalga/0isabet/H100 oldu. Gerçek sol hareket kontrolüyle geriye erişildi, aynı wave tekrar vurmadı. Pause saat/sağlığı sabit tuttu, wave/puddle görünüm değişimi kimlik/sağlığı korudu; yeni koşularda kayıtlar temizlendi.
+- Kanıt docs/evidence/S07_BIRIKINTI_DALGA.md ve S07/VERIFICATION_SUMMARY.json; SplashCar/Minibus/Protected.png gerçek Play görüntüleridir. QA otomatik fotoğraf pause'u ve sentetik pointer kullanır, fiziksel telefon testi değildir.799 dosyada meta/script0 hata/uyarı, final sahne/prefab eksik script0, tekWorld/ikiıslakPuddle/suCollider0 ve540x960 kontrol raycast'i geçti. Yeni console error yok; eski kayıtlar silinmedi. RunLoop kaydedilmiş/Play durmuş, auto-tick/background kapalı.
+- S07 PC DONE; sonraki S08 tek trafik yöneticisi ve dalga sonuna kadar yol rezervasyonu. S01/cihaz/Android ve final sanat açık, S12 yağmur/kuruma/S14stok/S18fan yapılmış sayılmaz. Denge JSON'a yalnız ölçülebilir prototip dalga ayarları ve ilerleme eklendi; kilitli tablo/paketler korunur. Commit/push yapılmadı.
+
+### 2026-11-22 — S08 trafik/rezervasyon ve önceki adımların yeniden kontrolü tamamlandı (PC)
+
+- Kullanıcı S08 ile devamı istedi; sonra limit sıfırlandığında önceki adımların doğruluğunun da kontrolünü ekledi. Kayıt ve gerçek projeden devam edildi, hiçbir sistem/sanat baştan üretilmedi. Sahne/world prefab yedeklendi. Unity/paketler aynı kaldı, commit/push yok.
+- TrafficReservations/TrafficPattern/TrafficPass ve tek TrafficController kuruldu.49 sıralı desen ikilisi, atomik motor çifti, araçlar+son dalga bitene kadar yol kilidi, pass/grup/wave kimliği ve açık red/kuyruksuz istek yolu çalışır. Aktif ortak saat, pause/disable/newRun/missedID ve yüksek hızlı swept su bağlantısı korundu. SplashWave.PassId gerçek üretimden rezervasyona taşınır.
+- Üç araç davranış prefabı VisualSlot/VisualRoot ile mevcut modelleri kullanır. Eski S07 fixture kapatıldı; TrafficRoot tek finite development source ile ilk iki ters taraflı motor ve sonra otomobil ister.24/60 çift taraf ve84 sol toplam5 aralıklı birikinti var. Minibüs/çift motor manuel API QA ile sınandı; S10 rastgele üretici/hız rampası yapılmış sayılmaz.
+- İlk60 saf testin tamamı RED; sonra176 EditMode geçti. Yeni6 entegrasyonda ilk5fail/1pass, sonra31/31 PlayMode geçti. Kullanıcının ek isteğiyle tüm176+31 yeniden çalıştırıldı; önceki116+25 testin tamamı başarılı. Bağımsız inceleme kota yüzünden yarım kalan noktadan tamamlandı; kritik/önemli bulgu yok.
+- Gerçek normal akış30 aktif saniyede3grup/0red/H90/sonunda0araç ve None verdi. Minibüs gittikten sonra t4.7504'te0araç/Both/aktif su varken karşı motor isteği reddedildi; t4.9790'da dalga sonrası Right kabul edildi. Motorçifti2ayrı pass/Both, otomobil red ve sonunda None verdi.7profil doğru taraf/maske/1–2araç ve kamera içinde Renderer ile ölçüldü. Pause saat/z'yi sabit tuttu; model swap pass/kind/kilit/canı korudu.
+- Önceki mekanikler gerçek sahnede de tekrar kontrol edildi: HUD100→75/.25→Lost0/1→Results→yeni kimlik100/0/sıfır skor; kayıpta saat/girdi sabit. Şemsiyede5sn/forced dönüş/cooldown/nötr rearm/pause/swap tekrar geçti. İki pointer hareket-1/şemsiye+1 verdi;540x960/360x800/320x960/960x540 sol safeArea/raycast geçti. S00 kanıt sınırı ve S01/cihaz/sanat açık durumları korunmuş bulundu.
+- Kanıt docs/evidence/S08_TRAFIK_REZERVASYON.md, S08_ONCEKI_ADIM_KONTROLU.md ve S08/VERIFICATION_SUMMARY.json.822dosyada meta/script0 hata/uyarı; final1manager/5benzersizıslakpuddle/3model/collider0/missingScript0 ve source/sahne bağları doğru. Yeniden devam sonrası cursor616'dan beri yeni console error/warning yok. RunLoop kayıtlı/Play durmuş, geçici tick/background kapalı.
+- S08 PC DONE; sonraki S09 sonsuz yol/pool/origin.100m test koruması hâlâ var, S10 üretici/S11rampa/S12yağmur/S14stok/S18fan ile Android/telefon/final sanat açık. Denge JSON'a uygulanan trafik test ayarları/ilerleme eklendi; kilitli hasar/rezervasyon kuralları değişmedi.
+
+### 2026-11-22 — S09 sonsuz yol, havuz ve origin tamamlandı (PC)
+
+- Kullanıcı devamı istedi; mevcut S08 kaynakları/sahnesi ve geçici sanat korundu. S09 öncesi RunLoop yedeği S09/before altında. Unity6000.3.28f1 ve paketler değişmedi; commit/push yok.
+- StreamWindow4m yol/12m çevre ve su bölgesi,36m arka160m ön pencere;64/24/24/32/profilbaşına2 havuz kapakları kuruldu. İlk24/60/84m suyu korunur; sonrası seed20261122 ile aralıklı test yerleşimidir, S10 desen üreticisi değildir. Eski StreetRoot EditorOnly önizleme olarak editörde görünür; Play'de kapanır ve pooled geometri kullanılır. Kaynak prefablar/VisualSlot kalıcı fizik/uç köklerinden ayrıdır.
+- PreparingStep zemini hareketten önce hazırlar; CompletedStep temastan sonra oyuncu/kamera origin'ini256m eşiğinde128m katlarıyla kaydırır. Mantıksal double mesafe/skor ve aktif saat/ID aynı kalır. Aktif suya bağlı puddle erken toplanmaz; kabul edilen araç yolculuğu yüklenmiş ve6.5m/s ileri tahmin zarfına sığar.
+- Araç/dalga görünümleri tekrar kullanılır. Runtime trafik token'ları run+monoton sıra taşır, tarihsel GUID kümesi büyümez. World tek trafik sahibinin canlı pass kaydını doğrular; geçiş kapanınca puddle dedup geçmişi bırakılır, eski pass yeniden kabul edilmez. Yeni pooled su açık Configure/register/unregister ile yeni mantıksal kimlik alır; aktif kayıt yeniden yapılandırılamaz.
+- Saf testler RED→GREEN; son183 EditMode ve35 PlayMode başarılı. Önceki176+31 regresyonun tamamı dahil. Bağımsız inceleme ilk Instantiate'ta OnEnable'in erken çalışabildiğini P2 buldu; yeni lifecycle testi0beklerken1 ile RED, inactive staging parent ve açık aktivasyonla GREEN oldu. Probe ayrı doğru isimli dosyaya alınarak meta uyarısı giderildi. İlk test komutu kaydedilmemiş sahne kaynaklı süre aşımı verdi; sahne kaydedilip gerçek tamamlanan sonuçlar kullanıldı.
+- Gerçek RunLoop'ta20.000 ortak saat adımıx.05s ile1000aktif saniye/3000m/11rebase görüldü.112/112 QA trafik isteği kabul;1000zemin raycast'i ve tüm aktif segment uçları doğrulandı. Maksimum render/mantıksal hata.0000123m;6rebase araç,2rebase dalga etkinken yapıldı. Kamera relatif farkı bir normal.15m adımı aşmadı. Oluşturulan50yol/18çevre/14puddle/4araç/2dalga sayıları büyümedi; görünüm instance'ları farklı yeni pass/wave/puddle kimlikleriyle tekrar kullanıldı, runtime geçmiş token0. Kapalı pass replay reddedildi.
+- 3000m'den gerçek bounded geri adım2999.55m'ye erişti; skor düşmedi, offset-1.5m sınırında kaldı. Pause saat/konumu dondurdu. Karakter/yol/araç model değişimi collider/anchor/pass/score'u korudu; yeni koşu origin/score/wave/traffic/puddle ID'lerini temizledi. Yeni pooled otomobil dalgası tek10hasar/H90 verdi, geri adım tekrarlamadı. QA ilk ölçümünde raycast kendi CharacterController'ına çarptığı için filtre düzeltildi; dalga ölçümü merkez şeride varacağı zamana uzatıldı, oyun kuralı değiştirilmedi.
+- Uzun koşu kanıtından sonra100m test duraklaması sahnede ve varsayılanda0 yapıldı.842dosya meta/script0hata/0uyarı, source/sahne missingScript0, tekworld/traffic ve tüm bağlar doğru. Final cursor800→805 yeni error/warning0; geçmiş test/AI Assistant kayıtları silinmedi. RunLoop kayıtlı, Play durmuş, auto-tick/background kapalı.
+- Kanıt docs/evidence/S09_SONSUZ_YOL.md, S09/VERIFICATION_SUMMARY.json ve Endless3000m.png. Bu QA küçük sabit adımlarla gerçek saat tüketicileri/CharacterController/zemini yürütür; gerçek zamanlı17dakika veya telefon performansı değildir. S09 PC DONE, sonraki S10. Sonlu TrafficSequencePreview korunur; rastgele karşılaşma/rota adaleti, hız rampası, yağmur/kuruma, para/fan, Android/telefon ve final sanat sonraki görevlerdir.
+
+
+### 2026-11-22 — S10 seedli güvenli karşılaşma üreticisi tamamlandı (PC)
+
+- Kullanıcı sonraki adımı istedi; S09 kanıtı/gerçek sahne incelenerek S10 uygulandı. Mevcut Unity6000.3.28f1/URP17.3.0/paketler, tek saat/trafik/splash/sağlık sahipleri ve geçici sanat korundu. Sahne S10/before yedeği alındı; commit/push yok.
+- EncounterDirector seedli özel tehlike RNG'siyle5evre ağırlığını uygular. İlk2ters tek motor/ilkdalga>=6s/ilkminibüs>=45s;2aynıdesen/3taraf/son3'te1minibüs/ençok12aday sınırı vardır. MM iki taraf geçmişine işler. Son3desen/64karar belleği bounded; can/boost/gerçek cooldown seçim girdisi değildir.
+- Sakin pencereler10–12s,başlangıçtan başlangıca35–45s. Araç ve sonwave sınır önünde bitmeli; uygunsuz aday sakin fallback olur. S09sabit36m su ritmiyle5–8s hedef eşleşmediğinden seçilen mutlak z'ye mevcut havuzdan karşılaşma suyu kaydı eklendi. Eski finiteTrafficSequencePreview kapatıldı; tek EncounterDirectorController mevcut TrafficController'a istek yollar. Model adı/renderer fizik sahibi olmadı.
+- EncounterSafety tüm x başlangıçlarını en kötü2şerit+.35algı+.15pay=1.06s ile, boyuna zarfı öndeki+1offset/6.5m/s yaklaşma/2m pay ve>=2.2s uyarıyla kapsar. Nominal4s hazırlık uygulanır. Minibüs uzak rota10ham/.5s temel yan koruma+gelecekyağmur6can bütçesi; önceki engeçdalga temasından>=2s pay doğrulanır. S12yağmur bu görevde uygulanmadı.
+- EncounterWarning sağ HUD boşluğunda taraf/tür/suya giriş sayacı gösterir; iki kontrol solda kalır, kart raycast almaz. SafeArea/font/metin/ancestoralpha denetlenir; uyarı yoksa trafik yok. Görünürlük kaybında BeforeAdvance ortak saatten önce pause eder, analitik geçiş süresi atlanmaz.
+- 19saf test ilk17fail/2passRED→GREEN; ilk4entegrasyonRED→GREEN. Ek2 görünürlük regresyonu şeffaf üst grup üzerinden trafik ve guard zamanlamasını yakaladı. Bağımsız inceleme1P2buldu: post-clock pause aktif zamanı ilerletip aralığı yutuyordu.10sgecikme testi6.45beklerken16.45gerçekRED; BeforeAdvance sonrası clock/mesafe sabit, resume'da aynı wave üretimiGREEN. Reviewer düzeltmeyi tekrar okudu, açık önemli bulgu0. Son202EditMode+42PlayMode, önceki183+35dahil geçti.
+- Gerçek sahne kareleri447→458ilerledi.24.000x.05s ortak adım1200aktif saniye/3600m/14origin,126olay/141wave;7desen gözlendi.6525quietörneğinde araç0/dalga0;240zemin raycast'i;waveüretimzamanı farkı0. Oluşturulan50yol/18çevre/10su/4araç/2dalga büyümedi,aktif5su/2pass,karar64/desen3/tokengeçmiş0 kaldı.
+- Aynıseed20261122yeni koşuda126olayı zaman/z/desenleriyle birebir tekrarladı;seed42farklı126olay/6449quietörneği verdi. QA botu uygun şerit/şemsiye girdisini mevcut sahiplerden verdi, sağlık açıkH100 kaldı; hasar kapatılmadı. Ayrı nötr/korumasız akışta üretilmiş sağotomobilH80→70/tek10hamhasar verdi. Bu ölçüm gerçek20dakika duvar saati/telefon performansı veya insan becerisi iddiası değildir.
+- DörtPCboyutunda uyarı/metin/safeArea/noRaycast, solkontrollerin ayrı/sol/safeArea/raycast'i geçti.540x960'a dönüldü.858meta/script0hata/uyarı; tek saat/trafik/üretici ve source/sahne bağları,eski finitekapalı,missingScript0,kayıtlıworldchild0. Finalconsole961→966yenierror/warn0. Play açılışındaki kısa domain reload bağlantı aralığı başarı sayılmadan ready/frame yeniden doğrulandı. Sahne kayıtlı/Playdurmuş,tick/backgroundkapalı.
+- Kanıt docs/evidence/S10_URETICI.md,S10/VERIFICATION_SUMMARY.json ve EncounterWarning.png. S10PCDONE,sonrakiS11hızrampası. Planın4s sabit mevcut hız tahmini S11gelecek baseline/araç entegrasyonu/quiet ve uyarı tahminiyle birlikte güncellenecek. S12yağmur/kuruma,S13altın,S14stok,S18fan,S01/S24Android/telefon/release ve S19/S20finalsanat açık.
+
+### 2026-11-23 — S11 hız/swipe/hizalama ve önceki adımların kontrolü tamamlandı (PC)
+
+- Kullanıcı her su birikintisinde araç/karakter hizası, controllerın kaldırılması, sağ/sol swipe ve sağ alt şemsiye istedi; sonra limit yenilenince önceki adımların da kontrolünü ekledi.22Kasım'da başlananS11 mevcut dosyalardan23Kasım'da tamamlandı. Eski sol controller/sol bar/geri offset kararı aktif şartnamede geçersiz kılındı; geçici sanat/paketler/proje baştan oluşturulmadı.
+- RunSpeedCurve15–180aktif saniye SmoothStep integral/tersiyle oyuncu3→4.5,motor14→18,otomobil12→16,minibüs10→14 tavana çıkar. RunnerMotion/TrafficPass/üreticiStartZ/CrossingZ/EndAt/quiet hesabı birlikte bağlandı. Pause/fan hız saatini dondurur; aynı koşuda hız korunur, yeni koşu3'e döner. Fan ödemeS18yapılmış sayılmaz.
+- Eski4m/s yanal su uzak minibüse ulaşmadan otomatik koşucu birikintiden çıkıyordu; yeniden üretim testi bunu gösterdi. Üretim8m/s ile tavan4.5m/s'de uzak şerit ilkteması.31625s/1.423125m,gövdepaylı1.72m içinde. Hasar/menzil tablosu değişmedi; doğru şerit/şemsiye savunması kalır. İvmeli araç birikinti giriş anı gerçek TimeAtPosition ile çözülür.
+- SwipeGestureState/TouchSwipeControl bir gesture→bir komşu hedef; iki hızlı swipe iki geçiştir. Joystick/caption ve healthtestdüğmeleri kapalı; mevcutbar/caption/backdrop sağ alta taşındı. YeniRunInputRoot/RunControls/SwipeInput kaynakları mevcut bağlarla kaydedildi. KaynakTrafficRoot finite fixture'ı da kapalı. Player/araç/su sourceflags aktif üretimle aynı; görsel kökleri değişmedi.
+- İlk eğri8/11fail,swipe5/5fail,ivmeli5/12fail ve yeni gestureentegrasyonuRED→GREEN. Input-reset bekleyen lane ve reviewerP2SwipeSurface-disable kuyruğu da RED→GREEN kapandı; hareket kanalı iptali şemsiye pointer'ını korur. Kullanıcının önceki adım kontrolü native5s sınırında4.99999999999999yuvarlamayı yakaladı; ek unitRED→GREEN,1e-9clampUsed5/Cooldown4.5 düzeltildi. Reviewer küçük düzeltmeleri yeniden okudu, açık önemli bulgu0.
+- Son231EditMode+46PlayMode,önceki202+42dahil geçti.5hız evresinde3araç×2taraf×3şerit=90su hasar durumu,integral/inverse,tavan,pause/fan/restart ve inputgeçmişi doğrulandı. Bir devam testinde editör odağı/bekleyen test sahnesi nedeniyle CLIeval süre aşımı verdi; başarı sayılmadı. Unitypenceresi etkinleştirildi; final sonuçlar gerçek tamamlanmış çalıştırıcıdan okundu.
+- Son kodla24.000×.05s/1200aktif saniye/5253.75m/20origin:126planın tamamlanmış125'i eksiksiz1/2su geçişi verdi;141benzersizpuddle/wave,plan/üretimzamanı hata<5.69e-14s,oyuncuzhat<1.21e-9m,araçkenarhat<6.83e-13m,gerçekgövdehizahat<.0000151m. Aynıseed126planexactreplay.6525quietörneğinde0araç/0wave,240zeminraycast'i ve50/18/10/4/2bounded nesne.
+- Mevcut girdi sahiplerinden148ayrık lane ve kısa temel şemsiye kullanan bot20uzakminibüs isabetiyleH100→40 oldu; hasar açık, can ekleme yok. Ayrı gerçekbarhandler deneyi korumasız10/H90,doğruyan≈3/H97,yanlışyan10/H90 verdi. Bu otomatikkaçışhatasının kapanmasıdır; insan oynanışı/nihai denge onayı değildir.
+- 4PCoranında bar sağalt/safeArea,captionbackdrop hizası,SwipeArea/UmbrellaBar raycast'i,811/812pointer ayrımı,tekgesture/tekşerit,staleDrag veilerigeri reddi geçti. NativeHUD75/.25→Lost→Results→100/0restart,modelSwapbody/CameraTarget/UmbrellaPivot,5s/cooldown/pause de geçti.876meta/script0hata/uyarı,missingScript0,tekclock/traffic/director/swipe,aktifcontroller0,sourcebağlı. Finalconsole1156→1161yenierror/warn0; eski kayıtlar silinmedi.
+- Kanıt docs/evidence/S11_HIZ_SWIPE.md,S11_ONCEKI_ADIM_KONTROLU.md,S11/VERIFICATION_SUMMARY.json ve AlignedMinibus.png. Sahne kayıtlı/Playdurmuş;540x960,tick/backgroundkapalı. S11PCDONE,sonrakiS12yağmur/kuruma. Android/telefon/release/humanfeel,S13para/S14stok/S18fanvefinalsanatS19/S20açık; commit/push yok. UzunQA sabit küçük ortak adımlardır,20dakika duvarsaati/FPS ölçümü değildir.
+
+### 23 Kasım 2026 — S12 yağmur/kuruma tamamlandı
+
+- Yana6hamcan/sn; son pozitif kayıptan6aktif saniye sonra baş üstünde1hamcan/sn kuruma uygulandı. HealthState/WeatherTimeline tek sağlık yazıcısına bağlı;100/200kapasite aynı ham oran,canüst sınırı ve0canın dirilmemesi korunur. Dalga hit.Time'a göre sıralı;5sforced-return sonrası geçmiş yağmur hesaplanmaz. Cooldown baş üstü korur.
+- Bağımsız incelemede aynıRun disable/reenable CompletedStep abonelik sırası P2 bulundu. Regresyon Running gördü(RED); AfterStepped→ResolvingHealth→CompletedStep açık sırası ile Lost gördü(GREEN). Reviewer tekrar okudu,açık önemli bulgu0. Sağlık kapalı aralıkta catchup yapılmaz,reenable anında temiz gecikme yeniden sayılır. Pause/intro/Fan/Lost/Results saatleri durur;S18ödeme/gerçekrevive yok.
+- Son240Edit+53Play(önceki231+46dahil),native0.5syağmur3/6sgecikme/1siyileşme1,100/200veforced5s,HUD/model,pause/lifecycle/ölüm/restart geçti. Gerçekminibüs uzakşerit üstte10kayıp/H90,doğruyan3+3=6/H94,yanlışyan10+3=13/H87. Native200kapasite QA ayarıdır,S14stok/boostuygulaması sayılmaz.
+- 1200aktif sn/5253.75m/20origin/125tamamlananhizalıolay/141benzersizsu/6525boşsakinörnek,240zemin ve bounded havuzlar tekrar geçti.126planS11ilebirebiraynı,tehlikeRNG'si sağlıkla değişmedi. Bot20minibüs isabetinde60sıçrama+60yağmur ve120kuruma ileH100bitirdi;kusursuzsavunma,insan/nihaiS23dengeonayı değil.
+- Kaynakprefab+RunLoopsahnesi weatherEnabledtrue/umbrella bağlı;tekhealth/clock/traffic/director,swipeonly/sağaltbar/modelVisualRoot korundu.882meta0/0,missing0;console1161→1275yenihata/uyarı0,eskikayıtlar silinmedi. Kayıtlı/Playdurmuş/tickbackgroundkapalı. Kanıt docs/evidence/S12_YAGMUR_KURUMA.md ve S12/VERIFICATION_SUMMARY.json. Commit/push yok. S12PCDONE,sonrakiS13altın/cüzdan. Telefon/Android/release/finalsanat açık.
+
+### 23 Kasım 2026 — S13 altın ve koşu cüzdanı tamamlandı
+
+- İlk güvenli giriş2–4.7sn ve sakin pencere+1.5–4.2sn içinde7li tekşerit altın dizisi.1altın=1birim;ilk ekonomi önerisidir,S23nihai onayı değil. Ayrı73191ödül hash'i/yalnızQuietStart-End okuma,tehlike RNG'sine dokunmaz. Runner hız integraline bağlı mutlak z ve sweptx/z temas kullanılır. Görünmeden geçmişe para/catchup yok; sağlık çözüldükten sonra yalnız Running'de kredi.
+- RunCoinWallet koşu+dizi+slot kimlik defteri yalnız mevcut7bitmask/sonsequence tutar. Aynı/eskikimlik ikinci para vermez,eskiRunret,bounded bellek;aynıRunreenablepara korunur/yeniRunresetler. Kalıcıdosya S16,stok/harcama/gerçeködeme eklenmedi. CoinPickup/RunCoinRoot source ve mevcutIT01_Coin sanatı VisualRoot ayrımıyla RunLoop'a bağlandı;model değişimi teması/kimliği değiştirmez. HUD ALTINsatırı/sonuçbakiyesi/raycastfalse ve86pxsonuçgövdesi eklendi.
+-12saf+5runtime RED→GREEN;geçaçılışta geçmişz'ninclampnedeniyleaynılaşmasıP2ekregresyonRED→GREEN. İşaretliintegral/yalnızgelecekslot oluşturma veSetActiveöncesipoz düzeltildi. Reviewer yeniden okudu,açık önemli bulgu0. Son252Edit+59Play,önceki240+53dahil geçti. Native7tek/duble-ret,mesafeayrımı,Hud/sonuç7,pause/sameRun/missedRun/görselswap geçti.
+-1200aktif sn/5253.75m/20origin:210gerçekkredi/ençok7coin ve7bit127;ödüller güvenligiriş veya0araç/0wavesakinpencerede.126planS12ilebirebiraynı,125tamamlananhizalıolay/141su/6525sakintest ve240zemin korundu. Bu20dakika duvarsaati/FPS/insanekonomisi verisi değildir.
+-4PCoranındaHUD/sonuçsığma/safeArea/noRaycast;swipe/sağbar2pointer/tekgesture/ilerigeriret tekrar geçti.899meta0/0,missing0;tekcoin/clock/health/traffic/director ve sourcebağları doğru. Finalconsole1374sonrasıyenierror/warn0;REDiskelet2derleyiciuyarısıfinaldeçözüldü,eski21/25geçmişsilinmedi. Kayıtlı/Playdurmuş/540x960/tickbackgroundkapalı;commitpushyok. Kanıt S13_ALTIN_CUZDAN.md ve S13/VERIFICATION_SUMMARY.json. S13PCDONE,sonrakiS14boostseçimi;S16kayıt/telefon/Android/finalsanat açık.
+
+### 23 Kasım 2026 — S14 boost seçimi tamamlandı
+
+- Beş türde3deneme stoğu;her türden bir seçim/stok0reti/boostsuzücretsiz,100–200başlangıçcanı,70→80%yan koruma/20%kısabekleme. BoostInventory/BoostSelection/immutableRunLoadout ayrıldı;görünüm modeli değişmedi. Snapshot RunStartedöncesi kurulur;Health/UMtek sahipleri reset'te okur. AynıRunreenablebonusyenidenvermez;legacyQAbaşlangıcı snapshot'ı temizler.
+- RunBoostRoot/UIBoostPreparation source ve sahnebağları;stok/etki/özet/Kullan/Temizle/Başla/Vazgeç uGUI. MevcutHUDrestart/klavyeköprüsü hazırlığa yönlendi,autoStartfalse. MenüReady/Paused,girdi resetli;iptal aynıRun'a döner,yeniRunöncekiseçimiotomatikalmaz. S14seçim ve testbaşlangıcı tüketmez;S15gerçekgiriş/aktifbaşlangıç tekRunId atomik stokdüşümü hâlâbekler. S16kalıcılık/S17mağaza/S18gerçekdevam eklenmedi.
+-11saf(32kombinasyondahil)+6runtimeRED→GREEN;SpaceilemenüarkasındaRunningP2ekregresyonRED→GREEN,TogglePausekoruması ve globalEnter/UIsubmitçakışmasıdüzeltildi. Reviewer tekrarokudu,açıkönemlibulgu0. Son263Edit+66Play,önceki252+59dahil geçti. Nativegerçekbuton0stok/staledeseçim/200/nocharge/çiftstart/iptal/180reenable/sonrakibase100/samevisual doğrulandı.
+- Üretilenminibüsuzakşerit/gerçeksağbar:boostludoğruyan2sıçrama+3yağmur=5,H200→195;5syan30yağmur/H170,forcedend/cooldown3.6.4PCoranında menü/metinsığma/safeArea/oyuninputblokajıvekapandıktanikiPointer/swipe/sağbar tekrar geçti. Önceki5253.75m/210altın/20origin/125hizalıolay/141su/6525sakinörnek korundu;126planS13aynı,tehlikeRNGdeğişmedi.
+-918meta0/0,missing0,tekboost/clock/health/traffic/director/coin;source/sahneklavyebağları doğru. Finalconsole1469sonrasıyenierror/warn0,eskikayıtlarsilinmedi;REDiskelet3uyarıfinaldeçözüldü. İlkEditorreloadodaksızbağlantıCUAöneasınarakgeri geldi;finaltestlergerçekeditördenokundu. MenüaçıldığıaynıkareQA-raycastbeklentisi ayrıaçılış/renderkaresisonrası4oranda geçti. Kayıtlı/Playdurmuş/540x960/tickbackgroundkapalı;commitpushyok.
+- Kanıt docs/evidence/S14_BOOST_SECIMI.md ve S14/VERIFICATION_SUMMARY.json,BoostPreparation.png. S14PCDONE,sonrakiS15girişvetüketim. Telefon/Android/release/insandenge/finalsanat açık.
+
+### 23 Kasım 2026 — S15 ve şemsiye/su/trafik düzeltmeleri tamamlandı
+
+- LimitkesintisindekiInventory/EntryPose stub'ları gerçek uygulamaya çevrildi.1.8sn kapıdan çıkış/açılan şemsiye sunumu,Atla/Vazgeç/Pause,0aktifoyunve temizkontroldevri mevcut modellerle kuruldu. Stock pendingauthorization tekRunId/mask,atomikall-check/subtract,idempotentcommit,cancelretiredkimlik;girişte3/aktifte2. S16kayıt henüz yok.
+- Kullanıcıyanmaliyet6ham/sn kalsın dedi. OrtadangeçişEndHoldhatası heldgesturebütçesiyle düzeltildi;sağ.2/orta.1/sol.2→2.4rain,tek5yan-sn;releaseforcedcooldownkorundu. KaynakHasPointerkeepsgesture;legacyklavyetestleri korunur.
+- Dahaçoktrafikiçins15-denser-v1 aralıkları6–9/4.5–6.5/3.8–5.5;güvenliLead/ilkminibüs/quiet/hasar-menzilaynı. Aynı1200aktif s/5253.75m karşılaşma125→161,179su,210gold;motor84→103/car39→55/mini20→22. Yeni162planaynıseedteexactreplay.6445quiet/240zemin/20origin/boundedpoolkorundu.
+- Kamera74FOV/(0,5.5,-10.5)/lookAhead2.5 ile sux.115/.885→.334/.666,y.196→.391;actorx.064/.936görünür. Suvisualheight.8,y.42,mekanikaynı. Dalganınüstünebinen uyarıaltınsatırınınsağüstünealındı. Daha genişaçıkarakteriküçültür;finalgörünüm/humanplaytestaçık.
+-13saf/2gestureRED→GREEN,entryruntime5/6ilkREDsonraGREEN;reviewerbildirimiptaliP2 ve gerçekPlayStopdestroyedvisualP2ekregresyonRED→GREEN,tekrarokumaönemlibulgu0. Son278Edit+74Play,önceki263+66dahil. Nativegiriş0clock/score/damage/gold,stok3→2/iptal/skip/stale/dublegerçekpointer;4oranentry/2pointergeçti.934meta0/0,missing0;sahnesourcebağlı. SonfreshpendingEntryPlayStop0yenihata/uyarı;eski107hata/RED kayıtlarısilinmedi.
+- Rapor docs/evidence/S15_GIRIS_TUKETIM.md ve S15/VERIFICATION_SUMMARY.json,EntryDoor/VisibleWater/VisibleWaterRight.png. RunLoop kayıtlı/Playdurmuş/540x960/tickbackgroundkapalı;commitpushyok. S15PCDONE,sonrakiS16kalıcılık. Android/telefon/release/insandenge/finalsanat açık.
+
+### 23 Kasım 2026 — S16 kalıcı kayıt ve hafif yağmur tamamlandı
+
+- Kullanıcı son isteğiyle yağmur 6→1ham can/sn oldu; kuruma6sn/1can,5s yan bütçe,koruma/hasar/menzil değişmedi. Native .4s yan=.4kaybı;100/200/forced5/ölüm ve önceki şemsiye lifecycle testleri geçti.
+- ProfileStore+PlayerProfileController/PlayerProfileRoot tek kalıcı profil:gold/gems/5stok/görünüm/ayar. UTF8şema1,aynıklasörde tmp+flush+replace/bak,bozukkarantina,yedek/varsayılan,yenişemasaltokunur. GüncelRun/mask/commit/runGold/continue ve purchase highwater tekrarı engeller. Girişte3/aktifte2,kalıcıgateönceyazar/Runningöncesibildirimyok;IOhatasındastokharcamaz. Para farkı coinChanged'da,UIbirikimvekoşualtınıayrı.
+- Nativegerçek7pickup7birikim,ayrıPlaycoldload7gold/2gems/5stok2/qa_blueid/sesfalsevolume.4/hapticsfalse;tekrareskişlemdebitret. QAelmasişlemi veri katmanında;fanvekozmetikgörünümüeklenmedi. QAoverride finalsource/sahnede boş;sonüretimdosyayokluğu0/3/3defaultlaaçıldı. SavedBalance.png yeniPCkartı.
+-295Edit+78Play,önceki278+74dahil. Rain3RED/profile8RED/eksikalan4RED→GREEN;runtime4yenitestilkGREEN. TekbağımsızincelemeeksikskalerbozuklukP2buldu,zorunlukökalanlar+dörttestleonarılıptamtakımtekrar geçti. Dosyafailure/backup/corrupt/future/schema0/clone/idempotenceörnekleri gerçektempdosyalarla sınandı.
+-1200aktifs/5253.75m/20origin/162plan161tamamlanan/179su/210gold,S15eventsbirebiraynı;boundedpoolkorundu.4PCoranıbar/swipe/ikiPointer/birikimmetnisığmageçti.949meta0/0,missing0,tekownerler/source/sahnebağlı,yeniconsole0/0,geçmişsilinmedi. Playdurmuş/540x960/tickbackgroundkapalı/kayıtlı/commitpushyok.
+- Rapor docs/evidence/S16_KALICI_KAYIT.md ve S16/VERIFICATION_SUMMARY.json. YerelJSONgerçeködeme güvenliği değildir;backupöncekicheckpointtir. S16PCDONE,sonrakiS17mağaza. S18fanUI/S22ayarmenüsü/telefonAndroidreleaseFPS/insandenge/finalsanataçık.
+
+### 23 Kasım 2026 — S17 mağaza tamamlandı
+
+- Hazırlığa Mağaza düğmesi,stok/görünüm sekmeleri,fiyat/adet/etki gösteren onay penceresi eklendi. Beş stok25/15/10/20/20altın;kalıcı sarı-beyaz alternatif şemsiye60testaltını,default kırmızı ücretsiz. Satın alma Kullan/Seç yerine geçmez; Başla otomatik alışveriş yapmaz.
+- ProfileStore tek atomik gold+stok/unlock+lastPurchase yazıcısı. Runtime stok başarılı kayıttan eşitlenir;çift/reentrant onay,eski operation,IOhatası kısmi harcama yapmaz. İptal edilen teklifin aynı numarayla yeniden kullanılması1REDile yakalanıp lastIssued maksimumuyla düzeltildi. PausedFan/Entering/Running ticareti ve Shop açıkken arka Başla engellenir;aynı pausedRun ve hazırlık seçimi korunur.
+- UmbrellaAppearanceView mevcut açık/kapalı VisualSlot kaynaklarını değiştirir;root/fizik/istatistikler sabit ve altın bildiriminde yenidenüretim yok. Gerçek renderde _Alt model sarı-beyaz olduğundan ekran etiketi düzeltildi;opak kayıt kimliği mint_umbrella kaldı. Sonraki sanat değişiminde AppearanceRoot varlık referansları güncellenir.
+-300Edit+90Play,önceki295+78dahil.3data/8runtime/2appearance/1stalequoteRED→GREEN. Tek saltokunur finalinceleme kritik/önemlibulgu0. Nativeizole200altın→50,5stok3→4;seçiliyağmurluk+şapka4→3,can170/koruma70. AyrıPlaycoldload50altın3elmas/[3,4,3,4,4]/alternatifmodel geçti.0altın0stok profilinde satınalma reddi ve ücretsizboostsuzRunStart başarılı.
+-4PCoranında mağaza/modal/safeArea/raycast/ikiPointer/swipe geçti. AynıkareQAdepthprobu gerçekrenderkaresiayrımıyla düzeltildi;oyunkodudeğişmedi.1200aktif s/5253.75m/20origin/162plan161tamamlanan/179su/210gold,S16hazardevents birebiraynı,boundedpoolkorundu.968meta0/0,missing0,tekownerler/source/sahnebağlı,yeniconsole0/0,geçmişsilinmedi.
+- Rapor docs/evidence/S17_MAGAZA.md ve S17/VERIFICATION_SUMMARY.json;ShopStocks/ShopAppearances/InsufficientGold/MintInGame görselleri. QAoverrideboş,sahnekayıtlı/Playdurmuş/540x960/tickbackgroundkapalı/commitpushyok. S17PCDONE,sonrakiS18Fan/tekdevam/güvenlidönüş. Android/telefon/release/FPS/insandenge/finalsanataçık.
+
+### 23 Kasım 2026 — S18 ve son ekran/su düzeltmeleri tamamlandı
+
+- RunContinueController+View,RunContinueRoot/UIContinue/FanPresentation mevcut IT03_Fan ile bağlı. İlkLost1elmas/tekdevam,kalıcıödemeönce,Fan2.5ortakphase saati,C100/H0→100/W1→0;ilkbonusyenilenmez,UMboostları/mesafe/aktifzorluk/gold/RunIdkorunur. Cooldown/input/yakınpass-wave-puddletemizlenir;sequence/RNGgeçmişisıfırlanmaz.2aktif snkoruma ve4snuyarılıilkdalga,enaz6.2snsonra;native7.85sn.İkinciLossResults,stoktekraryok.
+- Kullanıcıyatayekran/karakterçıkarkenaraçgirişi/tekparçasuyuitirazetti. PlayerSettingsPortrait,EditorPortraitPreviewonPlayaktifgrup540×960;4KUHDrestarttestiportreyedöndü. ÜretimEdgeAligned:playernearEdge=predZ,puddlecenter=predZ+1.5,bumperFarEdgeileaynıWaveAt. Motor/car/miniFrontOffset1.04/1.83/2.31;legacydefaultisolationkorundu. Sıçrama12ayrıSphere,c0,tekdamage/ID/menzil/hızaynı. Yeniartüretilmedi.
+-305Edit+96Play,önceki300+90dahil;4fan/4edgeRED→GREEN. İnceleme2P2focuspause/sourceFlagbuldu,herbiri1RED→GREEN,FanSourceexplicitSave. Native3→2elmas,H50/C100yarıFan,100/100tam,clear0,aynı10.55aktifs/31.65m/7gold/UM.8/stok2korundu. Coldgems2/5stok2/gold217/eskiPaidRunret/Readyve4K→portregeçti.0gems/IOret/pause/disable/focus/sınırkoruma unitleri başarılı.
+-4orankart/metinsafeArea ve öncekiikiPointer/swipe/sağbar geçti.1200aktifs/5253.75m/20origin/157tamamlanan olay/179wave/210gold,bounded50/18/10/4/2. Kenarhizaerror<=1.23e-9,tampon<=5.69e-13;yenizamanlama/eski161eventsbirebiriddiasıyok. İlkQAuyarıprobuerkenbekledisonrabenzerbağımsızprofildetümtesttekrarlandı;QA_NATIVE_NOTE kayıtlı.
+-985meta0/0,missing0;source/sahneFlagtrue,Wave12parça0collider,Fanbağları/oldshop/clockhealthworldsahipleri doğru. Yeniconsole0/0,geçmişsilinmedi;portre540x960/kayıtlı/Playdurmuş/tickbackgroundkapalı/QAoverrideboş,commitpushyok. Rapor docs/evidence/S18_FAN_DEVAM.md ve S18/VERIFICATION_SUMMARY.json. S18PCDONE;sonrakiS19mevcutkarakter/kıyafet/animasyonbağları. TelefonAndroid/release/FPS/insandenge/S19S20finalsanataçık.
+
+### 23 Kasım 2026 — S19 başlatıldı
+
+Kullanıcı araç girişine su uçuşunu karşılayacak avans ve S19 devamını istedi. docs/plans/S19_KARAKTER_UCUS.md uygulama planı;sonraki doğrulama bekliyor. Mevcut sanat korunur.
+
+### 23 Kasım 2026 — S19 PC karakter entegrasyonu ve su uçuş avansı
+
+- Araç emisyonu0,20aktif sn öne alındı: hedef varış4sn/emisyon3,8sn. Ortak oyuncu/araç integralleri,plan aralığı,Fan ertelemesi birlikte güncellendi;hasar/menzil/hız8/12parça korunur. Native yakın motor şeridi tek20ham isabet,karakter hedefi ve ön tampon uzak kenarı doğrulandı.
+- Mevcut8outfit ortak ölçü/rig/8klip ile Player VisualSlot'a bağlandı. CharacterPresentation/CharacterVisualBindings ortak saat poz örnekler,kök hareketini geri alır;kalıcı GripAnchor sağkol tutuşu,ıslaklık ve Fan model swap çalışır. Davranış/collider/kamera/pivot sabit. Yeni sanat üretilmedi.
+-329Edit+100Play (önceki305+96dahil);reviewer P2 kaçırılmışRunId darbe pozu RED→GREEN.192poz/1824skin bake/8nativeoutfit/kemikrunpause/step/wetreaction/FanC100H50/swap passed.5253,75m/163karşılaşma/182su/210gold/20origin;4oran iki pointer geçti.1013meta0/0,missing0,yeniconsole0/0.
+- Kanıt docs/evidence/S19_KARAKTER_UCUS.md ve S19/VERIFICATION_SUMMARY.json. Sahne kayıtlı/Playdurmuş/540×960/tickbackgroundkapalı/QAoverrideboş;commitpushyok. S19finalsanat kabulü IN_PROGRESS kalır; kullanıcı geçici tasarımları kullanmayı seçtiği için sıradaki bağımsız **S20 mevcut efekt ve ses bağlantıları**. Bu istisna S19'un final sanatı bitti anlamına gelmez. Android/telefon/release/FPS/S23insanhissiyat açık.
+
+### 23 Kasım 2026 — S20 su hissi, efekt ve ses bağlantıları
+
+- Eski0,2125snmotor/ani viewretirement yerine3kıvrımlısu perdesi12damla,max(.9,physical+.55)görselömür,yükselme/düşme/küçülme. Yeni kozmetik viewkaydı fizikselwave/rezervasyondan bağımsız32havuzda yaşar;hasar/menzil/hız8/.20avans/quiet aynı. Kameradan0.95mperdetabanı ve0.65–.95myagmur okunurluğu kontrol edildi.
+- RunFeedbackController6PS/224bütçe,10AudioSource/11mevcutWAV;yağmur,gerçekimpact/şemsiye,Fan/kuruma/coin/araç/footstep/UI bağlı. Manuel sharedclockPS,tekprofil AudioListenergain,pause/focus/reset/modelanchors korunur. Yeni sanat/paket veya ödeme yok.
+-329Edit+112Play,önceki329+100dahil. ReviewP2lethalcapfalse-shield ve fanfrozenwind;nativeStoppedPSemission RED→GREEN.34/68rain14shield16Fan→0parça;audioPauseResume/mute0/volume.4/FanC100H50→100 geçti.5253.75m/163karşılaşma/182su/210gold/21hit/S19aynı;2view/88parçacık/6PS/10audio bounded,20origin.4oran2pointer,1023meta0/0,missing0,yeniconsole0/0.
+- Rapor docs/evidence/S20_SU_EFEKT_SES.md, S20/VERIFICATION_SUMMARY.json ve CarRise/CarFall/RainReadable.png. Kayıtlı/Playdurmuş/540×960/tickbackgroundkapalı/QAoverrideboş;commitpushyok. S20PCbağlantılarıhazır;sonFX/ses/cihaz/insanhissiyat kabulü IN_PROGRESSertelenmiştir. S19finalsanat daertelenmiş; kullanıcı geçici sanat kararıyla sıradaki bağımsız **S21 arayüz ve akış**. Android/telefon/release/FPS açık.
+
+### 2026-11-26 — S21 görsel/hissiyat yenilemesi (Claude Code)
+
+- Kullanıcı isteği: tek şeritli yollar, 3 belirgin yürüme şeridi (dış aynı/orta farklı renk), daha iyi karakter yürüyüşü ve şemsiye tutuşu, arayüz, su/yağmur/araç/çevre görselleri, evden çıkış + önden→arkaya kamera, gerekirse ücretsiz varlık.
+- Uygulandı: StreetArtV2 (1+3+1 kesit, StreetLayout sabitleri), EnvironmentArtV2 (Kenney dükkan/ev, 8 varyant, lamba/ağaç/bank), Car/Minibus/MotorcycleArtV2 (far, huzme, tekerlek dönüşü), RunnerOutfitV2_0..7 (Quaternius Animated Human, gerçek Run klibi, yağmurluk/çizme/şapka, şerit yatması), UmbrellaV2, evden çıkış (RunEntryController stageInReady/exitDistance/exitSpeed), RunnerCamera introOrbit, yağmurlu akşam ışığı/sis/yağmur çizgileri, PuddleArtV2 + PuddleRipples, BuildUI stil geçişi (Lilita One, saydam ana ekran, alt boost sayfası, kompakt HUD, menüde HUD gizleme).
+- Önceki oturumun RED bıraktığı 4 S21 testi (ayar kilidi/eski iptal reddi/sakin pencere altını) tamamlandı.
+- Doğrulama: 343 EditMode + 120 PlayMode geçti; konsol 0/0; 100,9 sn gerçek sahne soak (Lost'a kadar) havuzlar sınırlı. Ekranlar docs/evidence/S21G.
+- Kalan: telefon/Android/release/FPS (S01/S24), insan hissiyat (S23), final motosiklet/kıyafet modeli, yeni ses yok. Commit/push yapılmadı.
+- Sonraki: S21'in cihaz kontrolleri telefonda yapılabildiğinde kapanır; bağımsız sıradaki görev S22 (yerel rekor/ölçüm olayları).
+- 2. tur (aynı gün): Scene önizlemesi yeni prefablarla yeniden kuruldu; kıyafetler skinned kabuk mesh + sou'wester olarak yeniden tasarlandı; şemsiye koruma/bekleme boostları kullanıcı kararıyla kaldırıldı (3 boost, mağazada 3 stok ürünü). 343 Edit + 120 Play geçti.
+- 3. tur (aynı gün): kullanıcı isteğiyle zorluk artırıldı (`s22-dense-v1`: varış 3,15 sn, aralık 1,8–3,6 sn, temiz süre 1,5 sn, ilk olay 6,5–9 sn; ~+28–80% olay), yol boyu altın dizileri (`roadLines`, güvenli şeride yönlendirme), mavi birikinti, şemsiye V3, eğik atış su yayı, şerit değişiminde dönüş+sıçrama, kamera yan takibi %30, mobil için mesh birleştirme/gölge kısma (~996→576 batch). 343 Edit + 120 Play geçti.
+- 4. tur (aynı gün): kullanıcı "zorluk araç sıklığıyla olmalıydı, su mesafesi değişmiş" dedi. Fiziksel menzil hiç değişmemişti; 3. turdaki su yayı görsel olarak menzilin 0,9 m ötesine düşüyordu → `SplashWaveView` artık tam menzil sınırında iner (yeni PlayMode testi). Araç sıklığı 3. turdaki gibi korunur (~17 araç/dk, 291–295 olay/20 dk); iki yol rezervasyonu nedeniyle tek tek olaylarla tavana yakın, rezervasyon kuralı değiştirilmedi. Devam fanı ~2,2 kat büyüdü, karakterin önünde (sağ-ön) durup ona döner, pervanesi faz saatiyle döner, rüzgâr fandan karaktere eser, damlalar geriye uçar; karakter görsel olarak ~10 cm yükselip yere iner (`CharacterPresentation.FanLift`, `FanRig`). 345 Edit + 121 Play geçti, konsol 0/0. Commit/push yok.

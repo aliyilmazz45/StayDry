@@ -1,0 +1,6 @@
+{
+  "sameSeedExactReplay": true,
+  "differentSeedDifferentSequence": true,
+  "seed20261122Events": 126,
+  "seed42Events": 126
+}

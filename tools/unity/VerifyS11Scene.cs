@@ -1,0 +1,24 @@
+using System;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using StayDry.Run;
+using StayDry.Runner;
+using StayDry.Input;
+using StayDry.World;
+using StayDry.Traffic;
+using StayDry.Splash;
+if(Application.isPlaying)throw new Exception("Stopped scene required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();int missing=0;
+void Inspect(GameObject go){foreach(var tr in go.GetComponentsInChildren<Transform>(true))missing+=GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(tr.gameObject);}
+bool Flag(UnityEngine.Object obj,string name)=>new SerializedObject(obj).FindProperty(name).boolValue;
+foreach(var go in scene.GetRootGameObjects())Inspect(go);
+foreach(var name in new[]{"Player","StreetSegment","TrafficRoot","SplashWorld","RunInputRoot","EncounterDirector","UI/RunControls","UI/SwipeInput"})Inspect(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/StayDry/Prefabs/"+name+".prefab"));
+var runner=UnityEngine.Object.FindAnyObjectByType<RunnerController>();var traffic=UnityEngine.Object.FindAnyObjectByType<TrafficController>();var router=UnityEngine.Object.FindAnyObjectByType<RunInputRouter>();var bar=UnityEngine.Object.FindAnyObjectByType<TouchUmbrellaControl>();var swipe=UnityEngine.Object.FindAnyObjectByType<TouchSwipeControl>();var source=UnityEngine.Object.FindAnyObjectByType<EncounterDirectorController>();var water=UnityEngine.Object.FindAnyObjectByType<SplashWorldController>();
+bool activeJoystick=UnityEngine.Object.FindObjectsByType<TouchMovementControl>(FindObjectsInactive.Include,FindObjectsSortMode.None).Any(c=>c.gameObject.activeInHierarchy);
+bool links=new[]{"session","runner","world","traffic","warning"}.All(f=>new SerializedObject(source).FindProperty(f).objectReferenceValue!=null)&&new SerializedObject(swipe).FindProperty("router").objectReferenceValue==router&&new SerializedObject(bar).FindProperty("router").objectReferenceValue==router&&new SerializedObject(bar).FindProperty("umbrella").objectReferenceValue!=null;
+bool playerSource=Flag(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/StayDry/Prefabs/Player.prefab").GetComponent<RunnerController>(),"useSpeedRamp");
+if(missing!=0||!links||activeJoystick||!router.SwipeMode||runner.AllowsLongitudinalInput||!Flag(runner,"useSpeedRamp")||!traffic.UsesSpeedRamp||water.WaveSpeed!=8||!playerSource||UnityEngine.Object.FindAnyObjectByType<TrafficSequencePreview>().enabled)throw new Exception("S11 scene/source validation failed");
+EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();
+return new{scene=scene.path,dirty=scene.isDirty,playing=Application.isPlaying,missingScripts=missing,links,clockCount=UnityEngine.Object.FindObjectsByType<RunSessionController>(FindObjectsSortMode.None).Length,trafficCount=UnityEngine.Object.FindObjectsByType<TrafficController>(FindObjectsSortMode.None).Length,directorCount=UnityEngine.Object.FindObjectsByType<EncounterDirectorController>(FindObjectsSortMode.None).Length,swipeCount=UnityEngine.Object.FindObjectsByType<TouchSwipeControl>(FindObjectsSortMode.None).Length,activeJoystick,swipeOnly=router.SwipeMode,forwardBack=runner.AllowsLongitudinalInput,playerRamp=true,vehicleRamp=traffic.UsesSpeedRamp,waveSpeed=water.WaveSpeed,playerSourceRamp=playerSource,poolChildren=UnityEngine.Object.FindAnyObjectByType<EndlessWorldController>().transform.childCount,barAnchor=new[]{((RectTransform)bar.transform.parent).anchorMin.x,((RectTransform)bar.transform.parent).anchorMin.y}};

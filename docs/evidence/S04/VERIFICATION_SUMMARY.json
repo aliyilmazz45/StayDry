@@ -1,0 +1,118 @@
+{
+  "editModePassed": 43,
+  "playModePassed": 10,
+  "metaFiles": 740,
+  "metaErrors": 0,
+  "screenLayouts": [
+    {
+      "width": 540,
+      "height": 960,
+      "movement": [
+        26.0,
+        38.0,
+        156.0,
+        156.0
+      ],
+      "bar": [
+        22.0,
+        251.0,
+        208.0,
+        82.0
+      ],
+      "left": true,
+      "nonOverlapping": true,
+      "insideSafeArea": true,
+      "movementHit": "MovementController",
+      "barHit": "UmbrellaBar"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "movement": [
+        18.7199917,
+        27.3600216,
+        112.32,
+        112.32
+      ],
+      "bar": [
+        15.840004,
+        180.72,
+        149.759979,
+        59.04001
+      ],
+      "left": true,
+      "nonOverlapping": true,
+      "insideSafeArea": true,
+      "movementHit": "MovementController",
+      "barHit": "UmbrellaBar"
+    },
+    {
+      "width": 320,
+      "height": 960,
+      "movement": [
+        16.6399937,
+        24.3200169,
+        99.84001,
+        99.84001
+      ],
+      "bar": [
+        14.0799942,
+        160.64003,
+        133.12,
+        52.48001
+      ],
+      "left": true,
+      "nonOverlapping": true,
+      "insideSafeArea": true,
+      "movementHit": "MovementController",
+      "barHit": "UmbrellaBar"
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "movement": [
+        26.0,
+        38.0,
+        156.0,
+        156.0
+      ],
+      "bar": [
+        22.0,
+        251.0,
+        208.0,
+        82.0
+      ],
+      "left": true,
+      "nonOverlapping": true,
+      "insideSafeArea": true,
+      "movementHit": "MovementController",
+      "barHit": "UmbrellaBar"
+    }
+  ],
+  "twoSyntheticPointers": {
+    "moveX": -1.0,
+    "moveY": 0.0,
+    "umbrellaAxis": 1.0,
+    "side": 1,
+    "movementOwned": true,
+    "umbrellaOwned": true
+  },
+  "outsideRelease": {
+    "moveX": 0.0,
+    "axis": 0.0,
+    "side": 0,
+    "moveOwner": false,
+    "barOwner": false
+  },
+  "umbrellaVisualSwap": {
+    "samePivot": true,
+    "sameRun": true,
+    "axis": -1.0,
+    "side": -1,
+    "gripOffsetY": -0.19
+  },
+  "independentReview": "One P2 shared-mouse-button capture issue fixed RED-to-GREEN; no other important findings.",
+  "physicalPhoneTouchTested": false,
+  "phoneErgonomicsVerified": false,
+  "umbrellaTimedProtectionImplemented": false
+}

@@ -1,0 +1,11 @@
+using System;
+using System.Reflection;
+using UnityEngine;
+using UnityEditor;
+using StayDry.Run;
+using StayDry.Equipment;
+var s=UnityEngine.Object.FindAnyObjectByType<RunSessionController>();var boost=UnityEngine.Object.FindAnyObjectByType<RunBoostController>();var entry=UnityEngine.Object.FindAnyObjectByType<RunEntryController>();
+if(s.Session.CanCancelEntry)entry.Cancel();boost.OpenPreparation();boost.ClearSelection();if(!boost.StartSelected())throw new Exception("Entry layout start rejected");
+typeof(RunSessionController).GetMethod("AdvanceFrame",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(s,new object[]{.6});entry.TogglePause();var view=UnityEngine.Object.FindAnyObjectByType<RunEntryView>();typeof(RunEntryView).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(view,null);Canvas.ForceUpdateCanvases();
+var panel=(GameObject)new SerializedObject(view).FindProperty("panel").objectReferenceValue;bool fits=true;foreach(var text in panel.GetComponentsInChildren<UnityEngine.UI.Text>()){if(text.preferredHeight>text.rectTransform.rect.height+1)fits=false;}if(!fits)throw new Exception("Entry text clipped");
+return new{width=Screen.width,height=Screen.height,entryVisible=panel.activeInHierarchy,textFits=fits,paused=true,activeSeconds=s.Session.ActiveSeconds,stock=boost.Inventory.Count(BoostKind.Hat),visualZ=UnityEngine.Object.FindAnyObjectByType<StayDry.Runner.RunnerController>().Visual.Root.localPosition.z};

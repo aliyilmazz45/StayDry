@@ -1,0 +1,6 @@
+{
+  "name": "StayDry.Runtime",
+  "rootNamespace": "StayDry",
+  "references": ["Unity.ugui", "Unity.InputSystem"],
+  "autoReferenced": true
+}

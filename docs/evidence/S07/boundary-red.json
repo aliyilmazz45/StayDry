@@ -1,0 +1,32 @@
+{"fullName":"StayDry.Tests.SplashTests.CapsuleAtLaneBorderTakesOneConservativeAmountNotSumOrGap","status":"Passed","duration":0.0214687,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.DifferentTimesDoNotInventSpatialIntersection","status":"Passed","duration":0.0014064,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.DryWrongRoadStationaryAndOutsideCannotEmit","status":"Passed","duration":0.0007974,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.EnteringFromSafeLaneInOneLongStepMatchesSmallerSteps","status":"Failed","duration":0.0062806,"message":"  Expected: True\r\n  But was:  False\r\n","stackTrace":"at StayDry.Tests.SplashTests.EnteringFromSafeLaneInOneLongStepMatchesSmallerSteps () [0x00039] in C:\\Users\\LENOVO\\Desktop\\Stay Dry\\StayDry\\Assets\\StayDry\\Tests\\EditMode\\SplashTests.cs:28\r\n"}
+{"fullName":"StayDry.Tests.SplashTests.ExactReachBoundaryUsesOneNearSideAmount","status":"Failed","duration":0.0011435,"message":"  Expected: 10\r\n  But was:  0.0d\r\n","stackTrace":"at StayDry.Tests.SplashTests.ExactReachBoundaryUsesOneNearSideAmount () [0x00000] in C:\\Users\\LENOVO\\Desktop\\Stay Dry\\StayDry\\Assets\\StayDry\\Tests\\EditMode\\SplashTests.cs:34\r\n"}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Motorcycle,-1,-1.1d,20)","status":"Passed","duration":0.0004776,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Motorcycle,-1,0,0)","status":"Passed","duration":0.0001463,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Motorcycle,-1,1.1d,0)","status":"Passed","duration":9.62E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Motorcycle,1,-1.1d,0)","status":"Passed","duration":8.56E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Motorcycle,1,0,0)","status":"Passed","duration":8.36E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Motorcycle,1,1.1d,20)","status":"Passed","duration":8.32E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Car,-1,-1.1d,20)","status":"Passed","duration":0.0001062,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Car,-1,0,10)","status":"Passed","duration":9.26E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Car,-1,1.1d,0)","status":"Passed","duration":8.48E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Car,1,-1.1d,0)","status":"Passed","duration":8.44E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Car,1,0,10)","status":"Passed","duration":8.57E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Car,1,1.1d,20)","status":"Passed","duration":8.69E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Minibus,-1,-1.1d,30)","status":"Passed","duration":9.01E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Minibus,-1,0,20)","status":"Passed","duration":8.6E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Minibus,-1,1.1d,10)","status":"Passed","duration":8.72E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Minibus,1,-1.1d,10)","status":"Passed","duration":8.2E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Minibus,1,0,20)","status":"Passed","duration":8.02E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.ExactVehicleTableAtLaneCenters(Minibus,1,1.1d,30)","status":"Passed","duration":8.72E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.InvalidDataCannotPoisonWaveOrPuddle","status":"Passed","duration":0.0091644,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.LaneTransitionIsEvaluatedAtActualContact","status":"Passed","duration":0.0004256,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.MinibusReachesTheFarLane(-1,1.1d)","status":"Passed","duration":0.0004723,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.MinibusReachesTheFarLane(1,-1.1d)","status":"Passed","duration":5.42E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.NewPassAndResetCanEmitWithoutReusingOldWaveObject","status":"Passed","duration":0.0028026,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.OutOfReachOutOfLengthAndAfterExpiryAreSafe","status":"Passed","duration":0.0002652,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.SweptVehicleCrossingCreatesOneTimedWaveAndRepeatIsRejected","status":"Passed","duration":0.0002916,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.WaveCannotHitTwiceOnBacktrackingOrManyParticleCalls","status":"Passed","duration":0.0001912,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.SplashTests.WaveCrossingBetweenFramesHitsEvenWhenBothEndpointsMiss","status":"Passed","duration":0.0013614,"message":null,"stackTrace":null}

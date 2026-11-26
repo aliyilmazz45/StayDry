@@ -1,0 +1,80 @@
+{
+  "success": true,
+  "command": "recompile",
+  "data": {
+    "status": "completed",
+    "compiling": false,
+    "failed": false,
+    "compilationFailed": false,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs(14,41): warning CS0414: The field 'TrafficController.motorcycleSpeed' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs",
+        "line": 14,
+        "column": 41,
+        "code": "CS0414",
+        "message": "The field 'TrafficController.motorcycleSpeed' is assigned but its value is never used"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs(16,41): warning CS0414: The field 'TrafficController.retirementBehindCrossing' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs",
+        "line": 16,
+        "column": 41,
+        "code": "CS0414",
+        "message": "The field 'TrafficController.retirementBehindCrossing' is assigned but its value is never used"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs(15,41): warning CS0414: The field 'TrafficController.minimumWarningSeconds' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs",
+        "line": 15,
+        "column": 41,
+        "code": "CS0414",
+        "message": "The field 'TrafficController.minimumWarningSeconds' is assigned but its value is never used"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs(15,67): warning CS0414: The field 'TrafficController.maximumPlayerSpeedForWarning' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs",
+        "line": 15,
+        "column": 67,
+        "code": "CS0414",
+        "message": "The field 'TrafficController.maximumPlayerSpeedForWarning' is assigned but its value is never used"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs(14,60): warning CS0414: The field 'TrafficController.carSpeed' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs",
+        "line": 14,
+        "column": 60,
+        "code": "CS0414",
+        "message": "The field 'TrafficController.carSpeed' is assigned but its value is never used"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs(14,72): warning CS0414: The field 'TrafficController.minibusSpeed' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs",
+        "line": 14,
+        "column": 72,
+        "code": "CS0414",
+        "message": "The field 'TrafficController.minibusSpeed' is assigned but its value is never used"
+      }
+    ],
+    "summary": {
+      "errors": 0,
+      "warnings": 6
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs(14,41): The field 'TrafficController.motorcycleSpeed' is assigned but its value is never used",
+    "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs(16,41): The field 'TrafficController.retirementBehindCrossing' is assigned but its value is never used",
+    "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs(15,41): The field 'TrafficController.minimumWarningSeconds' is assigned but its value is never used",
+    "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs(15,67): The field 'TrafficController.maximumPlayerSpeedForWarning' is assigned but its value is never used",
+    "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs(14,60): The field 'TrafficController.carSpeed' is assigned but its value is never used",
+    "Assets\\StayDry\\Runtime\\Traffic\\TrafficController.cs(14,72): The field 'TrafficController.minibusSpeed' is assigned but its value is never used"
+  ]
+}

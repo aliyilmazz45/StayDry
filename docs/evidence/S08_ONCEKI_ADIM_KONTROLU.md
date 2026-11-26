@@ -1,0 +1,15 @@
+# S08 sırasında önceki adımların yeniden kontrolü
+
+22 Kasım 2026. Kullanıcı limit sıfırlandıktan sonra S08'e devam ederken önceki adımların doğruluğunu da kontrol etmemizi istedi. Bu kayıt, tarihsel raporları tekrar okumayı güncel test yerine sunmaz.
+
+- **S00:** REFERANS_ANALIZI.md kaydı gözlem/çıkarım/bilinmeyeni ayırıyor; kaynak kod/APK/runtime elde edilmediğini açıkça söylüyor. Belge araştırması tamamlanmış, binary tersine mühendislik yapılmış gibi kaydedilmemiş. İnternet kaynakları bu turda yeniden ölçülmedi; raporun kanıt sınırı kontrol edildi.
+- **S01 ve sanat:** Gerçek Unity6000.3.28f1, URP17.3.0/InputSystem1.20.1/uGUI2.0.0 ve mevcut proje kökü doğrulandı. Android build/telefon S01/S24'te, final sanat S19/S20'de açık kalıyor; yapılmış sayılmadı.
+- **S02–S07 testleri:** Tam176 EditMode ve31 PlayMode yeniden çalıştırıldı. Bunların S08 dışındaki116 EditMode ve25 PlayMode testi de eksiksiz başarılı. Yeni iş eski testlerin yerine geçmedi; aynı kümede birlikte çalıştı.
+- **S02/S03/S04 sahne bağları:** Tek session/saat sahibi, CharacterController, kamera hedefi, şemsiye pivotu ve VisualSlot/VisualRoot mevcut. Hareket/input/session referansları aynı sahiplerde. Gerçek sahnede sentetik iki pointer hareket-1/şemsiye+1 verdi; kaynaklar birbirini ezmedi.540x960/360x800/320x960/960x540 boyutlarında sol kontrol alanları ayrı, safe area içinde ve Canvas raycast doğru. Bu fiziksel telefon testi değildir.
+- **S05 gerçek HUD döngüsü:** Kalıcı gerçek düğmelerle100→75 can/.25 ıslaklık, tamamen ıslatma→Lost/H0/W1, sonuç ve yeniden koşu kontrol edildi. Kayıpta saat/mesafe iki farklı okumada aynı, input kapalı ve overlay görünür; yeni kimlikteH100/W0/sıfır skor geldi. Yeni trafik bu sağlık sahibini veya HUD bağını değiştirmedi.
+- **S06 gerçek bar döngüsü:** Mevcut verification script'i ayrı S08/prior-check/S06 klasörüne kaydederek yeniden çalıştırıldı. Sağ-sol geçişinde süre korundu;5sn forced dönüş, beklemede baş üstü, eski basılı niyetin açılmaması, Center→Side rearm, pause freeze, yeni run temizliği ve model swap geçti. Tarihsel S06 kanıtlarının üstüne yazılmadı.
+- **S07:** Güncel test kümesinde18 hasar satırı, swept temas, aynı dalga tek isabet, uzun/küçük step eşitliği ve5sn alt-kare koruması geçti. Yeni trafik gerçek SubmitVehicleSweep yolunu kullanıyor; normal sonlu akışta otomobil orta şeritte10 hasarlaH90 verdi. Aynı araç birden fazla ayrı birikintiyi geçince her birikinti için ayrı wave çıkabilir; aynı wave tekrar vuramaz.
+
+Kanıtlar S08/prior-check altında, tüm testler S08/editmode-green.json ve playmode-results.json. Sahne bağlarının son doğrulamasında eksik script0, H100/C100/W0, tek session ve bağlı sahipler görüldü. Tam meta/script taraması822 dosyada0 hata/uyarı. Yeniden devam sonrası console cursor616'dan beri yeni error veya warning yok; eski kayıtlar silinmedi.
+
+Sonuç: önceki PC kapsamındaki tamamlanmış mekanikler yeniden doğrulandı; bu turda onarılması gereken bir regresyon bulunmadı. Cihaz/Android ve final sanat için önceki açık sınırlar sürüyor. Kontrol yeni bir ders planı veya oyun kapsamı eklemedi.

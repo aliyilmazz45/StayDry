@@ -1,0 +1,38 @@
+{
+  "status": "IN_PROGRESS",
+  "phase": "S20_PC_FEEDBACK_VERIFIED_FINAL_ART_DEVICE_OPEN",
+  "request": "Full art and editable 3D asset production",
+  "selectedCharacter": "CH_Base_A_v02_approval",
+  "completed": [
+    "45 editable model families: blend, fbx, glb and rendered previews",
+    "Shared rig, eight modular outfit combinations and ten starter clips",
+    "40 outfit wetness preview images",
+    "95 Unity prefabs: 45 base, 36 wetness, 8 alternate colours, 6 effects",
+    "24 PNG/SVG UI icons, 6 FX sprites, 11 mono WAV starter sounds",
+    "Five concept PNGs and approved character references",
+    "Unity imports: no missing materials; two outfits / twenty clips / sixty skinning samples checked",
+    "GLB/FBX/WAV inventory and offline HTML catalog",
+    "Unitypackage and complete ZIP delivery",
+    "S19 runtime8outfits64clips,common clock,stable root and grip,model swap wetness/Fan verified329Edit+100Play",
+    "S20 runtime3curtains12drops/min0.9s cosmetic,6PS224max/10audio11existingWAV/shared clock/pause/Fan/gain verified329Edit112Play"
+  ],
+  "remaining": [
+    "Character clean topology and hand/neck/boot surface polish",
+    "Artist review of weights, cloth intersections and umbrella grip through animation",
+    "Final unrestricted-release character geometry source choice; Hunyuan regional restriction recorded",
+    "S20 final FX/sound artistic/human/device acceptance;runtime effects/audio/outfit/wetness/Fan connected",
+    "Android build, device performance and mobile input verification"
+  ],
+  "next": "S21 existing UI flow under documented S19/S20 final-art deferral. PC S20 verified329Edit112Play;human feel,phone,Android,release,FPS remain open.",
+  "latestDeliverable": "C:\\Users\\LENOVO\\Desktop\\Stay Dry\\Deliverables\\KuruKal_ArtPack_v01.zip",
+  "quotaRemaining": "Not visible to assistant",
+  "evidence": [
+    "VALIDATION_v01.json",
+    "unity-art-import-result.json",
+    "unity-art-variants-result.json",
+    "unity-animation-check.json",
+    "unity-console-check.json"
+  ],
+  "lastSourceRegeneration": "build_reference_hero.py -> build_hybrid_outfits.py -> build_showcase.py",
+  "note": "Current art is temporary by user choice. Preserve VisualRoot/behaviour separation. S19 final art remains unfinished."
+}

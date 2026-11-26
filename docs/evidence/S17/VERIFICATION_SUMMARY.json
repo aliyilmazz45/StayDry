@@ -1,0 +1,460 @@
+{
+  "task": "S17",
+  "status": "PC_DONE",
+  "next": "S18",
+  "date": "2026-11-23",
+  "tests": {
+    "editPassed": 300,
+    "playPassed": 90,
+    "failed": 0,
+    "previousIncluded": "295Edit+78Play"
+  },
+  "redEvidence": {
+    "data": "3/5 failed before PurchaseAppearance",
+    "runtime": "8/8 failed before shop implementation",
+    "appearance": "2/10 failed before VisualSlot presentation",
+    "staleQuote": "1/1 failed when cancelled operation reused"
+  },
+  "products": {
+    "stockCosts": {
+      "raincoat": 25,
+      "boots": 15,
+      "hat": 10,
+      "protection": 20,
+      "cooldown": 20
+    },
+    "stockQuantity": 1,
+    "appearance": {
+      "id": "mint_umbrella",
+      "title": "Sarı-beyaz şemsiye",
+      "cost": 60,
+      "permanent": true,
+      "changesStats": false,
+      "asset": "Existing UM01/UM02 _Alt prefabs"
+    },
+    "defaultAppearanceFree": true,
+    "realPayments": false
+  },
+  "native": {
+    "qaInitialGold": 200,
+    "stockSetCost": 90,
+    "mintCost": 60,
+    "gold": 50,
+    "stocks": [
+      3,
+      4,
+      3,
+      4,
+      4
+    ],
+    "appearance": "mint_umbrella",
+    "lastOperation": 8,
+    "duplicatesRejected": true,
+    "cancelFree": true,
+    "staleQuoteRejected": true,
+    "preparationSelectionPreserved": true,
+    "paidStockConsumedOnce": true,
+    "capacity": 170.0,
+    "sideProtection": 0.7,
+    "stableVisualRoot": true,
+    "samePausedRun": true,
+    "activeSeconds": 0.0,
+    "openModel": "UM01_UmbrellaOpen_Alt(Clone)",
+    "profilePath": "C:/Users/LENOVO/Desktop/Stay Dry/docs/evidence/S17/native-profile"
+  },
+  "coldLoad": {
+    "coldLoad": true,
+    "gold": 50,
+    "gems": 3,
+    "stocks": [
+      3,
+      4,
+      3,
+      4,
+      4
+    ],
+    "appearance": "mint_umbrella",
+    "openModel": "UM01_UmbrellaOpen_Alt(Clone)",
+    "oldPurchaseRejected": true,
+    "loadStatus": "Loaded",
+    "state": "Ready"
+  },
+  "zeroBalance": {
+    "zeroGold": true,
+    "zeroStocks": true,
+    "purchaseRejected": true,
+    "confirmationDisabled": true,
+    "gold": 0,
+    "stock": 0,
+    "operation": 0
+  },
+  "freeRun": {
+    "freeRun": true,
+    "gold": 0,
+    "hatStock": 0,
+    "phase": "Paused"
+  },
+  "longRun": {
+    "gold": 210,
+    "coinAwards": 210,
+    "maxCoins": 7,
+    "createdCoins": 7,
+    "claimedMask": 127,
+    "method": "24000x.05 common-clock real CharacterController; discrete lane requests and base umbrella, health enabled",
+    "time": 1199.9999999994563,
+    "distance": 5253.749999997028,
+    "speed": 4.5,
+    "rain": 10.949999999996422,
+    "recovered": 76.95000262260079,
+    "missingExposure": 0,
+    "health": 100.0,
+    "hits": 22,
+    "plans": 162,
+    "completed": 161,
+    "waves": 179,
+    "uniquePuddles": 179,
+    "maxPlayerError": 1.2191776477266103e-09,
+    "maxVehicleError": 9.094947017729282e-13,
+    "maxTimingError": 5.684341886080802e-14,
+    "maxRenderedOverlapError": 7.217781870849649e-06,
+    "quietSamples": 6445,
+    "swipes": 239,
+    "groundChecks": 240,
+    "rebases": 20,
+    "maxPuddles": 5,
+    "patterns": {
+      "MotorcycleLeft": 30,
+      "MotorcycleRight": 37,
+      "MinibusLeft": 14,
+      "CarRight": 27,
+      "MotorcyclePair": 18,
+      "CarLeft": 28,
+      "MinibusRight": 8
+    },
+    "created": {
+      "road": 50,
+      "environment": 18,
+      "puddle": 10,
+      "vehicle": 4,
+      "wave": 2
+    }
+  },
+  "sameS16HazardEvents": true,
+  "layouts": [
+    {
+      "size": "540x960",
+      "phases": [
+        {
+          "stage": "stocks",
+          "width": 540,
+          "height": 960,
+          "shopSafe": true,
+          "textFits": true,
+          "productRaycast": true,
+          "shopBlocksGameplay": true
+        },
+        {
+          "stage": "purchase",
+          "width": 540,
+          "height": 960,
+          "purchaseSafe": true,
+          "textFits": true,
+          "confirmRaycast": true,
+          "modalBlocksUnderlyingRows": true
+        },
+        {
+          "stage": "appearances",
+          "width": 540,
+          "height": 960,
+          "appearanceRows": 2,
+          "textFits": true
+        }
+      ],
+      "controls": {
+        "width": 540,
+        "height": 960,
+        "barBounds": [
+          300.0,
+          33.0,
+          208.0,
+          82.0
+        ],
+        "bottomRight": true,
+        "insideSafeArea": true,
+        "captionBackdropAligned": true,
+        "joystickActive": false,
+        "swipeRaycast": "SwipeArea",
+        "barRaycast": "UmbrellaBar",
+        "twoFingers": true,
+        "oneStepPerGesture": true,
+        "staleDragRejected": true,
+        "longitudinalInput": false,
+        "sceneSwipeMode": true
+      }
+    },
+    {
+      "size": "360x800",
+      "phases": [
+        {
+          "stage": "stocks",
+          "width": 360,
+          "height": 800,
+          "shopSafe": true,
+          "textFits": true,
+          "productRaycast": true,
+          "shopBlocksGameplay": true
+        },
+        {
+          "stage": "purchase",
+          "width": 360,
+          "height": 800,
+          "purchaseSafe": true,
+          "textFits": true,
+          "confirmRaycast": true,
+          "modalBlocksUnderlyingRows": true
+        },
+        {
+          "stage": "appearances",
+          "width": 360,
+          "height": 800,
+          "appearanceRows": 2,
+          "textFits": true
+        }
+      ],
+      "controls": {
+        "width": 360,
+        "height": 800,
+        "barBounds": [
+          186.895737,
+          24.1657,
+          149.76,
+          59.0399933
+        ],
+        "bottomRight": true,
+        "insideSafeArea": true,
+        "captionBackdropAligned": true,
+        "joystickActive": false,
+        "swipeRaycast": "SwipeArea",
+        "barRaycast": "UmbrellaBar",
+        "twoFingers": true,
+        "oneStepPerGesture": true,
+        "staleDragRejected": true,
+        "longitudinalInput": false,
+        "sceneSwipeMode": true
+      }
+    },
+    {
+      "size": "320x960",
+      "phases": [
+        {
+          "stage": "stocks",
+          "width": 320,
+          "height": 960,
+          "shopSafe": true,
+          "textFits": true,
+          "productRaycast": true,
+          "shopBlocksGameplay": true
+        },
+        {
+          "stage": "purchase",
+          "width": 320,
+          "height": 960,
+          "purchaseSafe": true,
+          "textFits": true,
+          "confirmRaycast": true,
+          "modalBlocksUnderlyingRows": true
+        },
+        {
+          "stage": "appearances",
+          "width": 320,
+          "height": 960,
+          "appearanceRows": 2,
+          "textFits": true
+        }
+      ],
+      "controls": {
+        "width": 320,
+        "height": 960,
+        "barBounds": [
+          164.8424,
+          23.1967964,
+          133.12,
+          52.4800072
+        ],
+        "bottomRight": true,
+        "insideSafeArea": true,
+        "captionBackdropAligned": true,
+        "joystickActive": false,
+        "swipeRaycast": "SwipeArea",
+        "barRaycast": "UmbrellaBar",
+        "twoFingers": true,
+        "oneStepPerGesture": true,
+        "staleDragRejected": true,
+        "longitudinalInput": false,
+        "sceneSwipeMode": true
+      }
+    },
+    {
+      "size": "960x540",
+      "phases": [
+        {
+          "stage": "stocks",
+          "width": 960,
+          "height": 540,
+          "shopSafe": true,
+          "textFits": true,
+          "productRaycast": true,
+          "shopBlocksGameplay": true
+        },
+        {
+          "stage": "purchase",
+          "width": 960,
+          "height": 540,
+          "purchaseSafe": true,
+          "textFits": true,
+          "confirmRaycast": true,
+          "modalBlocksUnderlyingRows": true
+        },
+        {
+          "stage": "appearances",
+          "width": 960,
+          "height": 540,
+          "appearanceRows": 2,
+          "textFits": true
+        }
+      ],
+      "controls": {
+        "width": 960,
+        "height": 540,
+        "barBounds": [
+          720.0,
+          33.0,
+          208.0,
+          82.0
+        ],
+        "bottomRight": true,
+        "insideSafeArea": true,
+        "captionBackdropAligned": true,
+        "joystickActive": false,
+        "swipeRaycast": "SwipeArea",
+        "barRaycast": "UmbrellaBar",
+        "twoFingers": true,
+        "oneStepPerGesture": true,
+        "staleDragRejected": true,
+        "longitudinalInput": false,
+        "sceneSwipeMode": true
+      }
+    }
+  ],
+  "meta": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "C:/Users/LENOVO/Desktop/Stay Dry/StayDry",
+    "files_checked": 968,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "scene": {
+    "shopOwners": 1,
+    "appearanceOwners": 1,
+    "shopLinks": true,
+    "viewLinks": true,
+    "sourceButton": true,
+    "appearanceSlots": true,
+    "appearanceSources": true,
+    "sourcePrefabs": 3,
+    "qaOverride": false,
+    "missingScripts": 0,
+    "shopOrder": 70,
+    "products": 7,
+    "appearanceLabel": "Sarı-beyaz şemsiye",
+    "sideRainPerSecond": 1.0,
+    "playing": false,
+    "dirty": false,
+    "scene": "Assets/StayDry/Scenes/RunLoop.unity"
+  },
+  "previousScene": {
+    "entryLinks": true,
+    "entryUI": true,
+    "entryOwners": 1,
+    "trafficConfig": "s15-denser-v1",
+    "cameraFov": 74.0,
+    "prepLinks": true,
+    "prepBridge": true,
+    "boostOwners": 1,
+    "prepCanvasOrder": 60,
+    "coinLinks": true,
+    "coinHud": true,
+    "coinVisual": true,
+    "coinOwners": 1,
+    "coinPoolChildren": 0,
+    "weatherSource": true,
+    "weatherLink": true,
+    "weather": true,
+    "healthOwners": 1,
+    "scene": "Assets/StayDry/Scenes/RunLoop.unity",
+    "dirty": false,
+    "playing": false,
+    "missingScripts": 0,
+    "links": true,
+    "clockCount": 1,
+    "trafficCount": 1,
+    "directorCount": 1,
+    "swipeCount": 1,
+    "activeJoystick": false,
+    "swipeOnly": true,
+    "forwardBack": false,
+    "playerRamp": true,
+    "vehicleRamp": true,
+    "waveSpeed": 8.0,
+    "playerSourceRamp": true,
+    "poolChildren": 0,
+    "barAnchor": [
+      1.0,
+      0.0
+    ]
+  },
+  "review": {
+    "freshReadOnly": true,
+    "criticalImportantFindings": 0,
+    "reviewerRanTests": false
+  },
+  "console": {
+    "newErrors": 0,
+    "newWarnings": 0,
+    "historyCleared": false,
+    "cursor": 411,
+    "groundTruth": {
+      "sampledUtc": "2026-11-23T07:57:56.7694165Z",
+      "ageMs": 2,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 1,
+      "seeded": true
+    }
+  },
+  "editorFinal": {
+    "play": false,
+    "autoTick": false,
+    "runInBackground": false,
+    "gameView": [
+      540,
+      960
+    ],
+    "sceneSaved": true,
+    "qaOverride": false
+  },
+  "open": [
+    "S18 Fan gameplay flow",
+    "Physical phone/Android/release/FPS",
+    "S19/S20 final art",
+    "S22 complete menus/settings",
+    "S23 human economy and difficulty balance"
+  ],
+  "commitPush": false
+}

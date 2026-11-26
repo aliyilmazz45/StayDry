@@ -1,313 +1,776 @@
 {
-  "version": "s00-design-v2-2026-11-22",
-  "status": "S00 researched design; numerical control and generator settings are proposals, no playable implementation or playtest",
-  "scope": "Endless Android demo only",
-  "userConfirmed": {
-    "camera": "Behind character, looking forward",
-    "walkLaneCount": 3,
-    "baseHealth": 100,
-    "consumableBoosts": true,
-    "initialHealthBonuses": {
-      "raincoat": 50,
-      "boots": 30,
-      "hat": 20
-    },
-    "bootsAndBootAlternative": "Only boots; no separate bot item",
-    "maximumSideHoldSeconds": 5,
-    "leftRoadDamageByLane": {
-      "motorcycle": [
-        20,
-        0,
-        0
-      ],
-      "car": [
-        20,
-        10,
-        0
-      ],
-      "minibus": [
-        30,
-        20,
-        10
-      ]
-    },
-    "rightRoadDamageByLane": {
-      "motorcycle": [
-        0,
-        0,
-        20
-      ],
-      "car": [
-        0,
-        10,
-        20
-      ],
-      "minibus": [
-        10,
-        20,
-        30
-      ]
-    },
-    "onlyAllowedTwoRoadPair": [
-      "motorcycle",
-      "motorcycle"
-    ],
-    "oppositeRoadEmptyWhileCarOrMinibusPresent": true,
-    "reviveHealth": 100,
-    "speedHasFiniteCap": true,
-    "puddlesAreIntermittent": true,
-    "movementControl": "Left four-direction controller; backward movement limited to a short distance",
-    "umbrellaControl": "Separate horizontal drag bar on the left; drag left/right to tilt umbrella"
-  },
-  "proposedTuning": {
-    "orientationFirstCandidate": "portrait",
-    "laneChangeSeconds": 0.28,
-    "umbrella": {
-      "baseSideProtection": 0.7,
-      "consumableProtectionBonusPercentagePoints": 10,
-      "maximumSideProtection": 0.85,
-      "consumableCooldownReduction": 0.2,
-      "maximumCooldownReduction": 0.25,
-      "cooldownFormula": "clamp(0.5 + 0.8 * actualSideHoldSeconds, 0.8, 4.5) * (1 - cooldownReduction)",
-      "globalSharedCooldown": true,
-      "switchingSideDoesNotResetHoldTimer": true,
-      "requiresReleaseAfterForcedReturn": true,
-      "ordinarySideHoldSecondsForGeneratorValidation": 0.5
-    },
-    "rain": {
-      "exposedHealthLossPerSecond": 6,
-      "overheadExposure": 0,
-      "sideExposure": 1
-    },
-    "drying": {
-      "delayAfterLastWetnessSeconds": 6,
-      "requiresUmbrellaOverhead": true,
-      "restoredHealthPerSecond": 1,
-      "restoresUpToCurrentLifeCapacity": true,
-      "disabledDuringPauseIntroFanAndDefeat": true
-    },
-    "runnerSpeed": {
-      "startMetersPerSecond": 3,
-      "maximumMetersPerSecond": 4.5,
-      "rampStartsAtSeconds": 15,
-      "rampEndsAtSeconds": 180
-    },
-    "trafficSpeedsMetersPerSecond": {
-      "motorcycle": {
-        "start": 14,
-        "maximum": 18
-      },
-      "car": {
-        "start": 12,
-        "maximum": 16
-      },
-      "minibus": {
-        "start": 10,
-        "maximum": 14
-      }
-    },
-    "encounters": {
-      "firstThreatNotBeforeActiveSeconds": 6,
-      "visiblePreparationSeconds": 2.2,
-      "minimumWetEncounterGapSeconds": 3,
-      "validateWithBaseUmbrellaAndNoBoosts": true,
-      "requiredUmbrellaWaveImpactGapSeconds": 2,
-      "trafficReservationIncludesActiveWaterWave": true,
-      "quietWindowEverySecondsRange": [
-        35,
-        45
-      ],
-      "quietWindowDurationSecondsRange": [
-        10,
-        12
-      ],
-      "doNotAdaptToActualPlayerCooldownOrPaidLoadout": true,
-      "firstTwoEncounters": "Alternating single motorcycles",
-      "firstMinibusNotBeforeActiveSeconds": 45,
-      "maximumIdenticalPatternStreak": 2,
-      "maximumSourceSideStreak": 3,
-      "maximumMinibusesInLastThreeEvents": 1,
-      "maximumCandidateAttempts": 12,
-      "invalidCandidateFallback": "quiet slot",
-      "validateFullLongitudinalEnvelopeAndRelativeSpeed": true,
-      "quietWindowsMeasuredStartToStart": true,
-      "quietWindowMustContainNoActiveWave": true,
-      "phaseWeights": [
-        {
-          "activeSeconds": [
-            0,
-            15
-          ],
-          "LM": 1,
-          "RM": 1,
-          "LC": 0,
-          "RC": 0,
-          "LV": 0,
-          "RV": 0,
-          "MM": 0,
-          "targetImpactGapSeconds": [
-            8,
-            12
-          ]
-        },
-        {
-          "activeSeconds": [
-            15,
-            45
-          ],
-          "LM": 3,
-          "RM": 3,
-          "LC": 1,
-          "RC": 1,
-          "LV": 0,
-          "RV": 0,
-          "MM": 1,
-          "targetImpactGapSeconds": [
-            8,
-            12
-          ]
-        },
-        {
-          "activeSeconds": [
-            45,
-            90
-          ],
-          "LM": 3,
-          "RM": 3,
-          "LC": 2,
-          "RC": 2,
-          "LV": 1,
-          "RV": 1,
-          "MM": 1,
-          "targetImpactGapSeconds": [
-            6,
-            10
-          ]
-        },
-        {
-          "activeSeconds": [
-            90,
-            180
-          ],
-          "LM": 2,
-          "RM": 2,
-          "LC": 2,
-          "RC": 2,
-          "LV": 1,
-          "RV": 1,
-          "MM": 2,
-          "targetImpactGapSeconds": [
-            5,
-            8
-          ]
-        },
-        {
-          "activeSeconds": [
-            180,
-            null
-          ],
-          "LM": 2,
-          "RM": 2,
-          "LC": 2,
-          "RC": 2,
-          "LV": 1,
-          "RV": 1,
-          "MM": 2,
-          "targetImpactGapSeconds": [
-            5,
-            8
-          ]
-        }
-      ],
-      "rngStreams": [
-        "hazards",
-        "rewards",
-        "visuals"
-      ],
-      "speedRampFormula": "SmoothStep(clamp((activeSeconds - 15) / 165, 0, 1))"
-    },
-    "boostInventory": {
-      "maximumOneOfEachTypePerRun": true,
-      "consumeOnceAtActualRunStart": true,
-      "doNotConsumeAgainOnRevive": true,
-      "numericalUmbrellaBoostsAlsoConsumable": true,
-      "appearancePurchaseIsSeparateFromConsumableStock": true
-    },
-    "revive": {
-      "maximumPerRun": 1,
-      "diamondCost": 1,
-      "fanAnimationSeconds": 2.5,
-      "postReviveLifeCapacity": 100,
-      "doNotRegrantInitialHealthBonuses": true,
-      "keepUmbrellaModifiersUntilRunEnds": true,
-      "clearNearbyThreats": true,
-      "resetUmbrellaCooldown": true,
-      "protectionAfterResumeSeconds": 2,
-      "preserveDistanceCoinsAndDifficultyClock": true,
-      "doNotRewindCollectibles": true,
-      "resetLongitudinalOffsetToNeutral": true,
-      "firstNewWaveAfterProtectionHasFullPreparationSeconds": 2.2
-    },
-    "demoEconomyExampleOnly": {
-      "referenceMedianCoinsPerRun": 30,
-      "boostCostsCoins": {
-        "raincoat": 25,
-        "boots": 15,
-        "hat": 10,
-        "umbrellaProtection": 20,
-        "umbrellaCooldown": 20
-      },
-      "realPaymentsEnabled": false,
-      "testStartingDiamonds": 3
-    },
-    "movement": {
-      "horizontalMode": "Adjacent lane targets; not yet playtested",
-      "heldHorizontalRepeatSeconds": 0.28,
-      "automaticForwardRun": true,
-      "longitudinalModel": "playerZ = autoRunBaselineZ + boundedOffset",
-      "offsetMinimumMeters": -1.5,
-      "offsetMaximumMeters": 1,
-      "backwardOffsetSpeedMetersPerSecond": 6,
-      "forwardOffsetSpeedMetersPerSecond": 2,
-      "neutralOffsetReturnSpeedMetersPerSecond": 2,
-      "neutralOffsetTargetMeters": 0,
-      "canBrieflyMoveBackwardInWorld": true,
-      "difficultyClockDoesNotRewind": true,
-      "distanceScore": "maximum forward player position reached",
-      "recollectCoinsOnBacktracking": false,
-      "repeatWaveHitOnBacktracking": false,
-      "retainBehindSegmentsForBackwardEnvelopeAndCamera": true
-    },
-    "touchControls": {
-      "controllerLocation": "lower left",
-      "umbrellaBarLocation": "left above controller; distinct hit area",
-      "pointerOwnershipFixedUntilRelease": true,
-      "simultaneousControlRequiresDistinctPointers": true,
-      "barRange": [
-        -1,
-        1
-      ],
-      "barDeadZone": 0.15,
-      "barSideEnterThreshold": 0.35,
-      "barSideExitThreshold": 0.25,
-      "continuousVisualTilt": true,
-      "protectionIsDirectionalThresholdNotNewAngleDamageFormula": true,
-      "releaseOrCenterReturnsOverhead": true,
-      "requiresCenterOrReleaseThenNewSideEntryAfterCooldown": true,
-      "leftSideErgonomicsUnverified": true
-    },
-    "coinRoutes": {
-      "firstSafeChainCount": [
-        3,
-        5
-      ],
-      "ordinaryChainCount": [
-        3,
-        5
-      ],
-      "optionalRiskRouteExtraCoins": 2,
-      "validateRouteAfterHazardSelection": true,
-      "uniqueCoinIdentityForEntireRun": true
-    }
-  }
+    "version":  "s20-splash-feedback-2026-11-23",
+    "status":  "S20 PC feedback verified329Edit+112Play;3curtains12drops/min0.9cosmetic seconds,physical timing/damage unchanged;6PS224max10audio11clips. FinalFX/device/human feel open,nextIndependentS21.",
+    "scope":  "Endless Android demo only",
+    "userConfirmed":  {
+                          "camera":  "Behind character, looking forward",
+                          "walkLaneCount":  3,
+                          "baseHealth":  100,
+                          "consumableBoosts":  true,
+                          "initialHealthBonuses":  {
+                                                       "raincoat":  50,
+                                                       "boots":  30,
+                                                       "hat":  20
+                                                   },
+                          "bootsAndBootAlternative":  "Only boots; no separate bot item",
+                          "maximumSideHoldSeconds":  5,
+                          "leftRoadDamageByLane":  {
+                                                       "motorcycle":  [
+                                                                          20,
+                                                                          0,
+                                                                          0
+                                                                      ],
+                                                       "car":  [
+                                                                   20,
+                                                                   10,
+                                                                   0
+                                                               ],
+                                                       "minibus":  [
+                                                                       30,
+                                                                       20,
+                                                                       10
+                                                                   ]
+                                                   },
+                          "rightRoadDamageByLane":  {
+                                                        "motorcycle":  [
+                                                                           0,
+                                                                           0,
+                                                                           20
+                                                                       ],
+                                                        "car":  [
+                                                                    0,
+                                                                    10,
+                                                                    20
+                                                                ],
+                                                        "minibus":  [
+                                                                        10,
+                                                                        20,
+                                                                        30
+                                                                    ]
+                                                    },
+                          "onlyAllowedTwoRoadPair":  [
+                                                         "motorcycle",
+                                                         "motorcycle"
+                                                     ],
+                          "oppositeRoadEmptyWhileCarOrMinibusPresent":  true,
+                          "reviveHealth":  100,
+                          "speedHasFiniteCap":  true,
+                          "puddlesAreIntermittent":  true,
+                          "movementControl":  "Automatic forward endless run; horizontal swipe requests one adjacent lane; no joystick and no forward/back offset",
+                          "umbrellaControl":  "Separate horizontal drag bar in lower right"
+                      },
+    "proposedTuning":  {
+                           "orientationFirstCandidate":  "portrait",
+                           "laneChangeSeconds":  0.28,
+                           "umbrella":  {
+                                            "baseSideProtection":  0.7,
+                                            "consumableProtectionBonusPercentagePoints":  10,
+                                            "maximumSideProtection":  0.85,
+                                            "consumableCooldownReduction":  0.2,
+                                            "maximumCooldownReduction":  0.25,
+                                            "cooldownFormula":  "clamp(0.5 + 0.8 * actualSideHoldSeconds, 0.8, 4.5) * (1 - cooldownReduction)",
+                                            "globalSharedCooldown":  true,
+                                            "switchingSideDoesNotResetHoldTimer":  true,
+                                            "requiresReleaseAfterForcedReturn":  true,
+                                            "ordinarySideHoldSecondsForGeneratorValidation":  0.5,
+                                            "heldGestureCrossesCenterWithoutCooldown":  true,
+                                            "centerDoesNotResetSharedSideBudget":  true,
+                                            "releaseOrForcedEndStartsCooldown":  true
+                                        },
+                           "rain":  {
+                                        "exposedHealthLossPerSecond":  1,
+                                        "overheadExposure":  0,
+                                        "sideExposure":  1,
+                                        "implementationStatus":  "S12 enabled in RunLoop/RunHealthRoot; exposure is sampled over each shared step, including5s forced return"
+                                    },
+                           "drying":  {
+                                          "delayAfterLastWetnessSeconds":  6,
+                                          "requiresUmbrellaOverhead":  true,
+                                          "restoredHealthPerSecond":  1,
+                                          "restoresUpToCurrentLifeCapacity":  true,
+                                          "disabledDuringPauseIntroFanAndDefeat":  true,
+                                          "implementationStatus":  "S12 verified; positive loss resets delay; zero loss does not; no healing from zero health",
+                                          "clock":  "Shared active time; sorted wave contacts then ResolvingHealth before producer CompletedStep",
+                                          "sameRunReenable":  "Preserve health; no catchup and restart clean delay at current active time"
+                                      },
+                           "runnerSpeed":  {
+                                               "startMetersPerSecond":  3,
+                                               "maximumMetersPerSecond":  4.5,
+                                               "rampStartsAtSeconds":  15,
+                                               "rampEndsAtSeconds":  180
+                                           },
+                           "trafficSpeedsMetersPerSecond":  {
+                                                                "motorcycle":  {
+                                                                                   "start":  14,
+                                                                                   "maximum":  18
+                                                                               },
+                                                                "car":  {
+                                                                            "start":  12,
+                                                                            "maximum":  16
+                                                                        },
+                                                                "minibus":  {
+                                                                                "start":  10,
+                                                                                "maximum":  14
+                                                                            }
+                                                            },
+                           "encounters":  {
+                                              "firstThreatNotBeforeActiveSeconds":  6,
+                                              "visiblePreparationSeconds":  2.2,
+                                              "minimumWetEncounterGapSeconds":  3,
+                                              "validateWithBaseUmbrellaAndNoBoosts":  true,
+                                              "requiredUmbrellaWaveImpactGapSeconds":  2,
+                                              "trafficReservationIncludesActiveWaterWave":  true,
+                                              "quietWindowEverySecondsRange":  [
+                                                                                   35,
+                                                                                   45
+                                                                               ],
+                                              "quietWindowDurationSecondsRange":  [
+                                                                                      10,
+                                                                                      12
+                                                                                  ],
+                                              "doNotAdaptToActualPlayerCooldownOrPaidLoadout":  true,
+                                              "firstTwoEncounters":  "Alternating single motorcycles",
+                                              "firstMinibusNotBeforeActiveSeconds":  45,
+                                              "maximumIdenticalPatternStreak":  2,
+                                              "maximumSourceSideStreak":  3,
+                                              "maximumMinibusesInLastThreeEvents":  1,
+                                              "maximumCandidateAttempts":  12,
+                                              "invalidCandidateFallback":  "quiet slot",
+                                              "validateFullLongitudinalEnvelopeAndRelativeSpeed":  true,
+                                              "quietWindowsMeasuredStartToStart":  true,
+                                              "quietWindowMustContainNoActiveWave":  true,
+                                              "phaseWeights":  [
+                                                                   {
+                                                                       "activeSeconds":  [
+                                                                                             0,
+                                                                                             15
+                                                                                         ],
+                                                                       "LM":  1,
+                                                                       "RM":  1,
+                                                                       "LC":  0,
+                                                                       "RC":  0,
+                                                                       "LV":  0,
+                                                                       "RV":  0,
+                                                                       "MM":  0,
+                                                                       "targetImpactGapSeconds":  [
+                                                                                                      6,
+                                                                                                      9
+                                                                                                  ]
+                                                                   },
+                                                                   {
+                                                                       "activeSeconds":  [
+                                                                                             15,
+                                                                                             45
+                                                                                         ],
+                                                                       "LM":  3,
+                                                                       "RM":  3,
+                                                                       "LC":  1,
+                                                                       "RC":  1,
+                                                                       "LV":  0,
+                                                                       "RV":  0,
+                                                                       "MM":  1,
+                                                                       "targetImpactGapSeconds":  [
+                                                                                                      6,
+                                                                                                      9
+                                                                                                  ]
+                                                                   },
+                                                                   {
+                                                                       "activeSeconds":  [
+                                                                                             45,
+                                                                                             90
+                                                                                         ],
+                                                                       "LM":  3,
+                                                                       "RM":  3,
+                                                                       "LC":  2,
+                                                                       "RC":  2,
+                                                                       "LV":  1,
+                                                                       "RV":  1,
+                                                                       "MM":  1,
+                                                                       "targetImpactGapSeconds":  [
+                                                                                                      4.5,
+                                                                                                      6.5
+                                                                                                  ]
+                                                                   },
+                                                                   {
+                                                                       "activeSeconds":  [
+                                                                                             90,
+                                                                                             180
+                                                                                         ],
+                                                                       "LM":  2,
+                                                                       "RM":  2,
+                                                                       "LC":  2,
+                                                                       "RC":  2,
+                                                                       "LV":  1,
+                                                                       "RV":  1,
+                                                                       "MM":  2,
+                                                                       "targetImpactGapSeconds":  [
+                                                                                                      3.8,
+                                                                                                      5.5
+                                                                                                  ]
+                                                                   },
+                                                                   {
+                                                                       "activeSeconds":  [
+                                                                                             180,
+                                                                                             null
+                                                                                         ],
+                                                                       "LM":  2,
+                                                                       "RM":  2,
+                                                                       "LC":  2,
+                                                                       "RC":  2,
+                                                                       "LV":  1,
+                                                                       "RV":  1,
+                                                                       "MM":  2,
+                                                                       "targetImpactGapSeconds":  [
+                                                                                                      3.8,
+                                                                                                      5.5
+                                                                                                  ]
+                                                                   }
+                                                               ],
+                                              "rngStreams":  [
+                                                                 "hazards",
+                                                                 "rewards",
+                                                                 "visuals"
+                                                             ],
+                                              "speedRampFormula":  "SmoothStep(clamp((activeSeconds - 15) / 165, 0, 1))",
+                                              "runtimeImplementation":  {
+                                                                            "configVersion":  "s11-aligned-v1",
+                                                                            "seed":  20261122,
+                                                                            "nominalLeadSeconds":  4,
+                                                                            "perceptionSeconds":  0.35,
+                                                                            "twoLaneTransitionSeconds":  0.56,
+                                                                            "extraResponseMarginSeconds":  0.15,
+                                                                            "warningDistanceMarginMeters":  2,
+                                                                            "warningUsesSeparateReadableHud":  true,
+                                                                            "warningLossPausesBeforeClockAdvances":  true,
+                                                                            "finitePreviewSourceEnabled":  false,
+                                                                            "encounterPuddlesPreparedAtLogicalCrossing":  true,
+                                                                            "retainedPatterns":  3,
+                                                                            "retainedDecisions":  64,
+                                                                            "constantSpeedPredictionUntilS11":  false,
+                                                                            "physicalPhoneReadabilityVerified":  false,
+                                                                            "futurePositionsUseSpeedIntegral":  true,
+                                                                            "vehicleEntryTimeUsesInverseDistance":  true,
+                                                                            "productionWaveSpeedMetersPerSecond":  8
+                                                                        },
+                                              "activeLongitudinalOffsetRange":  [
+                                                                                    0,
+                                                                                    0
+                                                                                ],
+                                              "configVersion":  "s15-denser-v1",
+                                              "densityRequestedByUser":  true
+                                          },
+                           "boostInventory":  {
+                                                  "maximumOneOfEachTypePerRun":  true,
+                                                  "consumeOnceAtActualRunStart":  true,
+                                                  "doNotConsumeAgainOnRevive":  true,
+                                                  "numericalUmbrellaBoostsAlsoConsumable":  true,
+                                                  "appearancePurchaseIsSeparateFromConsumableStock":  true
+                                              },
+                           "revive":  {
+                                          "maximumPerRun":  1,
+                                          "diamondCost":  1,
+                                          "fanAnimationSeconds":  2.5,
+                                          "postReviveLifeCapacity":  100,
+                                          "doNotRegrantInitialHealthBonuses":  true,
+                                          "keepUmbrellaModifiersUntilRunEnds":  true,
+                                          "clearNearbyThreats":  true,
+                                          "resetUmbrellaCooldown":  true,
+                                          "protectionAfterResumeSeconds":  2,
+                                          "preserveDistanceCoinsAndDifficultyClock":  true,
+                                          "doNotRewindCollectibles":  true,
+                                          "resetLongitudinalOffsetToNeutral":  true,
+                                          "firstNewWaveAfterProtectionHasFullPreparationSeconds":  2.2
+                                      },
+                           "demoEconomyExampleOnly":  {
+                                                          "referenceMedianCoinsPerRun":  30,
+                                                          "boostCostsCoins":  {
+                                                                                  "raincoat":  25,
+                                                                                  "boots":  15,
+                                                                                  "hat":  10,
+                                                                                  "umbrellaBoostsRemoved2026_11_26":  "Kullanıcı kararı: şemsiye yan koruma ve kısa bekleme boostları oyundan kaldırıldı; kayıt dosyasındaki eski stoklar yok sayılır"
+                                                                              },
+                                                          "realPaymentsEnabled":  false,
+                                                          "testStartingDiamonds":  3
+                                                      },
+                           "movement":  {
+                                            "horizontalMode":  "One adjacent lane per horizontal swipe; no repeat within same gesture",
+                                            "heldHorizontalRepeatSeconds":  0,
+                                            "automaticForwardRun":  true,
+                                            "longitudinalModel":  "playerZ = integral(player speed over active time); no player-controlled offset",
+                                            "offsetMinimumMeters":  0,
+                                            "offsetMaximumMeters":  0,
+                                            "backwardOffsetSpeedMetersPerSecond":  0,
+                                            "forwardOffsetSpeedMetersPerSecond":  0,
+                                            "neutralOffsetReturnSpeedMetersPerSecond":  0,
+                                            "neutralOffsetTargetMeters":  0,
+                                            "canBrieflyMoveBackwardInWorld":  false,
+                                            "difficultyClockDoesNotRewind":  true,
+                                            "distanceScore":  "maximum forward player position reached",
+                                            "recollectCoinsOnBacktracking":  false,
+                                            "repeatWaveHitOnBacktracking":  false,
+                                            "retainBehindSegmentsForBackwardEnvelopeAndCamera":  false,
+                                            "retainBehindSegmentsForCamera":  true
+                                        },
+                           "touchControls":  {
+                                                 "controllerLocation":  "removed",
+                                                 "umbrellaBarLocation":  "lower right",
+                                                 "pointerOwnershipFixedUntilRelease":  true,
+                                                 "simultaneousControlRequiresDistinctPointers":  true,
+                                                 "barRange":  [
+                                                                  -1,
+                                                                  1
+                                                              ],
+                                                 "barDeadZone":  0.15,
+                                                 "barSideEnterThreshold":  0.35,
+                                                 "barSideExitThreshold":  0.25,
+                                                 "continuousVisualTilt":  true,
+                                                 "protectionIsDirectionalThresholdNotNewAngleDamageFormula":  true,
+                                                 "releaseOrCenterReturnsOverhead":  true,
+                                                 "requiresCenterOrReleaseThenNewSideEntryAfterCooldown":  true,
+                                                 "maximumVisualTiltDegrees":  50,
+                                                 "pointerInputButton":  "Left for Down/Drag/Up; touch events map to Left",
+                                                 "keyboardUmbrellaKeys":  [
+                                                                              "Q",
+                                                                              "E"
+                                                                          ],
+                                                 "perChannelTouchPriorityOverKeyboard":  true,
+                                                 "keyboardRequiresNeutralAfterReset":  true,
+                                                 "pcLayoutVerifiedSizes":  [
+                                                                               [
+                                                                                   540,
+                                                                                   960
+                                                                               ],
+                                                                               [
+                                                                                   360,
+                                                                                   800
+                                                                               ],
+                                                                               [
+                                                                                   320,
+                                                                                   960
+                                                                               ],
+                                                                               [
+                                                                                   960,
+                                                                                   540
+                                                                               ]
+                                                                           ],
+                                                 "physicalPhoneTouchVerified":  false,
+                                                 "physicalPhoneErgonomicsUnverified":  true,
+                                                 "swipeThresholdPixels":  "clamp(min(screenWidth,screenHeight)*0.08,24,64)",
+                                                 "horizontalDominanceRatio":  1.3,
+                                                 "maximumLaneRequestsPerGesture":  1,
+                                                 "movementKeyboardRequiresFreshPressAfterReset":  true,
+                                                 "captionBackdropFollowsBar":  true
+                                             },
+                           "coinRoutes":  {
+                                              "firstSafeChainCount":  [
+                                                                          3,
+                                                                          5
+                                                                      ],
+                                              "ordinaryChainCount":  [
+                                                                         3,
+                                                                         5
+                                                                     ],
+                                              "optionalRiskRouteExtraCoins":  2,
+                                              "validateRouteAfterHazardSelection":  true,
+                                              "uniqueCoinIdentityForEntireRun":  true
+                                          },
+                           "prototypeStreet":  {
+                                                   "segmentLengthMeters":  4,
+                                                   "walkwayWidthMeters":  3.6,
+                                                   "laneSpacingMeters":  1.1,
+                                                   "roadWidthMeters":  3.2,
+                                                   "surfaceHeightMeters":  0,
+                                                   "playerHeightMeters":  1.9,
+                                                   "playerRadiusMeters":  0.22,
+                                                   "forwardSpeedMetersPerSecond":  3,
+                                                   "previewDistancePauseMeters":  0,
+                                                   "previewLimitIsGameRule":  false,
+                                                   "note":  "S11 active-time speed ramp15–180s, analytic integral; endless preview guard disabled; no forward/back input.",
+                                                   "maximumForwardSpeedMetersPerSecond":  4.5
+                                               },
+                           "splashPrototype":  {
+                                                   "walkHalfWidthMeters":  1.65,
+                                                   "laneWidthMeters":  1.1,
+                                                   "puddleHalfLengthMeters":  1.5,
+                                                   "waveSpeedMetersPerSecond":  8,
+                                                   "waveThicknessMeters":  0.6,
+                                                   "playerWidthSource":  "CharacterController.radius * world scale",
+                                                   "boundaryRule":  "inclusive; one conservative source-nearest overlapping lane amount",
+                                                   "prototypeOnly":  true,
+                                                   "previewPuddleZ":  [
+                                                                          24,
+                                                                          60
+                                                                      ],
+                                                   "previewCrossingSecondsApprox":  [
+                                                                                        8,
+                                                                                        20
+                                                                                    ],
+                                                   "alignmentRule":  "Every generated active puddle meets vehicle entry and auto-run player baseline at the same active time; lateral front must reach affected lanes before player leaves longitudinal extent."
+                                               },
+                           "trafficRuntime":  {
+                                                  "roadCenterXMeters":  4.25,
+                                                  "minimumVisiblePreparationSeconds":  2.2,
+                                                  "maximumPlayerForwardSpeedForWarning":  6.5,
+                                                  "retirementBehindCrossingMeters":  6,
+                                                  "approachFromCameraFrontOnly":  true,
+                                                  "releaseRequiresAllVehiclesGoneAndLastWavePassed":  true,
+                                                  "motorPairReservationAtomic":  true,
+                                                  "rejectedRequestsNotQueued":  true,
+                                                  "speedsAreConstantUntilS11":  false,
+                                                  "previewRequests":  [
+                                                                          {
+                                                                              "at":  4,
+                                                                              "z":  24,
+                                                                              "pattern":  "MotorcycleLeft"
+                                                                          },
+                                                                          {
+                                                                              "at":  16,
+                                                                              "z":  60,
+                                                                              "pattern":  "MotorcycleRight"
+                                                                          },
+                                                                          {
+                                                                              "at":  24,
+                                                                              "z":  84,
+                                                                              "pattern":  "CarLeft"
+                                                                          }
+                                                                      ],
+                                                  "speedRampImplemented":  true,
+                                                  "passMovement":  "Analytic speed integral and inverse entry/exit times; uses active seconds only"
+                                              },
+                           "streamingPrototype":  {
+                                                      "roadLengthMeters":  4,
+                                                      "environmentLengthMeters":  12,
+                                                      "behindMeters":  36,
+                                                      "aheadMeters":  160,
+                                                      "originThresholdMeters":  256,
+                                                      "originShiftQuantumMeters":  128,
+                                                      "seed":  20261122,
+                                                      "poolCapacityPerSource":  {
+                                                                                    "road":  64,
+                                                                                    "environment":  24,
+                                                                                    "puddle":  24,
+                                                                                    "wave":  32,
+                                                                                    "vehicle":  2
+                                                                                },
+                                                      "firstWetZoneIndices":  [
+                                                                                  2,
+                                                                                  5,
+                                                                                  7
+                                                                              ],
+                                                      "laterWetZonePeriod":  3,
+                                                      "placementIsS10Generator":  true,
+                                                      "activeWavePinsPuddle":  true,
+                                                      "runtimeTrafficTokens":  "run ID + monotonic sequence; live passes only",
+                                                      "initialPoolActivation":  "inactive staging then configure and explicit activation",
+                                                      "physicalPhonePerformanceVerified":  false,
+                                                      "s09FixedWetLayoutDisabledWithDirector":  true
+                                                  },
+                           "coins":  {
+                                         "valuePerCoin":  1,
+                                         "coinsPerLine":  7,
+                                         "timeSpacingSeconds":  0.45,
+                                         "initialLineStartsAtActiveSeconds":  2,
+                                         "quietLineStartsAfterQuietSeconds":  1.5,
+                                         "lookaheadBeforeQuietSeconds":  2.5,
+                                         "pickupAddedRadiusMeters":  0.35,
+                                         "displayHeightMeters":  0.9,
+                                         "poolCapacity":  14,
+                                         "rewardSeed":  73191,
+                                         "placement":  "Only first safe entry and existing quiet windows; read schedule without consuming hazard RNG",
+                                         "identity":  "RunId + increasing sequence + slot; one current7-bit claim ledger; retired sequences rejected",
+                                         "wallet":  "Run-only, resets on new RunId; persistence S16",
+                                         "status":  "S13 verified; initial economy proposal, S23 human measurement pending"
+                                     },
+                           "boostPreparation":  {
+                                                    "starterStockPerType":  3,
+                                                    "maximumSelectedPerType":  1,
+                                                    "baseCapacity":  100,
+                                                    "fullGearCapacity":  200,
+                                                    "umbrellaBaseProtection":  0.7,
+                                                    "umbrellaSelectedProtection":  0.8,
+                                                    "selectedCooldownReduction":  0.2,
+                                                    "selectionSpendsStock":  false,
+                                                    "s14StartSpendsStock":  false,
+                                                    "activeStartConsumptionTask":  "S15 DONE_PC",
+                                                    "persistenceTask":  "S16",
+                                                    "automaticallyReselectPreviousRun":  false,
+                                                    "appearanceChangesStats":  false,
+                                                    "blocksGameplayInputWhileOpen":  true,
+                                                    "sourcePrefab":  "Assets/StayDry/Prefabs/UI/BoostPreparation.prefab",
+                                                    "status":  "S15 entry authorizes pending RunId; atomic debit only at active handoff. S14 no-debit preview is historical.",
+                                                    "activeStartSpendsStock":  true
+                                                },
+                           "entry":  {
+                                         "durationSeconds":  1.8,
+                                         "phaseClock":  "RunSession.StateSeconds",
+                                         "skipUsesSameCommitGate":  true,
+                                         "cancelConsumesStock":  false,
+                                         "ledger":  "One current RunId/mask/committed/cancelled; stock notifications only after Running",
+                                         "source":  "Assets/StayDry/Prefabs/RunEntryRoot.prefab",
+                                         "presentation":  "2026-11-26: two-storey house facade on EntryStage (z=-7.75), door hinge animation kept; Ready shows the character on the porch 7 m behind the start line; Entering runs out (accel .35 s to 4.6 m/s, visual offset only) while the umbrella opens",
+                                         "houseExit":  {
+                                                           "stageInReady":  true,
+                                                           "exitDistanceMetres":  7,
+                                                           "exitSpeed":  4.6,
+                                                           "gameplayRootsMoved":  false
+                                                       }
+                                     },
+                           "streetLayout2026_11_26":  {
+                                                          "note":  "Visual cross-section only; SplashRules.WalkHalfWidth=1.65 still starts water at the curb, damage/reach unchanged",
+                                                          "walkLanes":  "3 x 1.1 m; outer lanes terracotta pavers (same colour), middle lane light stone",
+                                                          "curb":  [
+                                                                       1.65,
+                                                                       1.9
+                                                                   ],
+                                                          "singleRoadLane":  [
+                                                                                 1.9,
+                                                                                 4.9
+                                                                             ],
+                                                          "roadCenterX":  3.4,
+                                                          "roadSurfaceY":  -0.12,
+                                                          "outerPavement":  [
+                                                                                5.1,
+                                                                                7.5
+                                                                            ],
+                                                          "buildingFacadeX":  7.6
+                                                      },
+                           "cameraComposition":  {
+                                                     "offset":  [
+                                                                    0,
+                                                                    4.3,
+                                                                    -7.4
+                                                                ],
+                                                     "verticalFov":  66,
+                                                     "lookAhead":  3.5,
+                                                     "previous2026_11_23":  "offset (0,5.5,-10.5), FOV74, lookAhead2.5 — replaced after single-lane roads freed screen width",
+                                                     "frontIntro":  {
+                                                                        "introOrbit":  true,
+                                                                        "introOffset":  [
+                                                                                            1.2,
+                                                                                            1.3,
+                                                                                            6.8
+                                                                                        ],
+                                                                        "introLookOffset":  [
+                                                                                                0,
+                                                                                                -1.7,
+                                                                                                0
+                                                                                            ],
+                                                                        "introSheetLookOffset":  [
+                                                                                                     0,
+                                                                                                     -2.9,
+                                                                                                     0
+                                                                                                 ],
+                                                                        "introFieldOfView":  60,
+                                                                        "introSeconds":  1.7,
+                                                                        "endsExactlyAtFollowPose":  true
+                                                                    },
+                                                     "waterVisualHeight":  0.8,
+                                                     "waterVisualCenterY":  0.42,
+                                                     "warning":  "Upper right below the HUD card (y -110), separate from coin badge; no wave overlap",
+                                                     "physicsOrDamageChanged":  false
+                                                 },
+                           "localProfile":  {
+                                                "schema":  1,
+                                                "relativePath":  "StayDry/profile.json",
+                                                "initialGold":  0,
+                                                "initialTestGems":  3,
+                                                "initialStockPerBoost":  3,
+                                                "defaultAppearance":  "default",
+                                                "soundEnabled":  true,
+                                                "volume":  1,
+                                                "hapticsEnabled":  true,
+                                                "activeRunPositionResume":  false,
+                                                "atomicReplaceAndPreviousBackup":  true,
+                                                "futureSchemaReadOnly":  true,
+                                                "realMoneySecurity":  false
+                                            },
+                           "shop":  {
+                                        "stockQuantity":  1,
+                                        "stockCostsCoins":  {
+                                                                "raincoat":  25,
+                                                                "boots":  15,
+                                                                "hat":  10,
+                                                                "umbrellaBoostsRemoved2026_11_26":  "Kullanıcı kararı: şemsiye yan koruma ve kısa bekleme boostları oyundan kaldırıldı; kayıt dosyasındaki eski stoklar yok sayılır"
+                                                            },
+                                        "appearance":  {
+                                                           "id":  "mint_umbrella",
+                                                           "title":  "Sarı-beyaz şemsiye",
+                                                           "costCoins":  60,
+                                                           "permanent":  true,
+                                                           "autoEquipOnPurchase":  false,
+                                                           "changesStats":  false,
+                                                           "sourceOpen":  "Assets/StayDryArt_v01/Prefabs/AlternateColours/UM01_UmbrellaOpen_Alt.prefab",
+                                                           "sourceClosed":  "Assets/StayDryArt_v01/Prefabs/AlternateColours/UM02_UmbrellaClosed_Alt.prefab"
+                                                       },
+                                        "defaultAppearanceFree":  true,
+                                        "purchaseRequiresSeparateConfirmation":  true,
+                                        "startAutomaticallyPurchases":  false,
+                                        "tradeAllowed":  "Ready/Lost/Results/PausedRunning with preparation open",
+                                        "oneCurrentOfferMonotonicOperation":  true,
+                                        "realPayments":  false,
+                                        "humanEconomyValidated":  false
+                                    },
+                           "continueFan":  {
+                                               "gemCost":  1,
+                                               "perRunLimit":  1,
+                                               "phaseSeconds":  2.5,
+                                               "capacityAfter":  100,
+                                               "healthAfter":  100,
+                                               "protectionActiveSeconds":  2,
+                                               "minimumNextAttemptAfterResumeSeconds":  2.2,
+                                               "normalWarningSeconds":  4,
+                                               "minimumNextWaveAfterResumeSeconds":  6.2,
+                                               "reconsumeBoosts":  false,
+                                               "sameRunId":  true,
+                                               "preserveActiveClockDistanceGold":  true,
+                                               "secondLoss":  "Results",
+                                               "pauseOnFocusLoss":  true
+                                           },
+                           "encounterEdgeContact":  {
+                                                        "productionEnabled":  true,
+                                                        "puddleHalfLengthMeters":  1.5,
+                                                        "playerEntry":  "near edge",
+                                                        "vehicleEntry":  "front bumper at far edge0.20active seconds before player near-edge arrival",
+                                                        "centerAheadOfPredictedPlayerMeters":  1.5,
+                                                        "vehicleFrontOffsetsMeters":  {
+                                                                                          "motorcycle":  1.04,
+                                                                                          "car":  1.83,
+                                                                                          "minibus":  2.31
+                                                                                      },
+                                                        "runtimeMeshNamesUsed":  false,
+                                                        "damageOrReachChanged":  false,
+                                                        "compensateWaterFlight":  true,
+                                                        "flightLeadSeconds":  0.2,
+                                                        "emissionLeadSeconds":  3.8,
+                                                        "playerArrivalLeadSeconds":  4,
+                                                        "flightLeadClamp":  "min(0.20,WalkHalfWidth/WaveSpeed)",
+                                                        "nextAttemptUsesPlanLeadSeconds":  true
+                                                    },
+                           "splashPresentation":  {
+                                                      "fragmentCount":  12,
+                                                      "colliders":  0,
+                                                      "multipleDamageEvents":  false,
+                                                      "pooled":  true,
+                                                      "curtainCount":  3,
+                                                      "minimumVisualLifeSeconds":  0.9,
+                                                      "afterPhysicalEndSeconds":  0.55,
+                                                      "riseSeconds":  0.1,
+                                                      "shrinkFinalLifeFraction":  0.45,
+                                                      "maximumVisualBaseWidthMeters":  0.95,
+                                                      "physicalEndTimeChanged":  false,
+                                                      "visualRetirementSeparateFromHazard":  true,
+                                                      "waveViewPoolCapacity":  32
+                                                  },
+                           "portraitPreview":  {
+                                                   "width":  540,
+                                                   "height":  960,
+                                                   "orientation":  "Portrait",
+                                                   "restoreOnRunLoopPlay":  true,
+                                                   "landscapeAutoRotation":  false
+                                               },
+                           "characterPresentation":  {
+                                                         "temporaryArt":  true,
+                                                         "outfitCount":  8,
+                                                         "gearMaskToOutfitIndex":  [
+                                                                                       0,
+                                                                                       2,
+                                                                                       3,
+                                                                                       6,
+                                                                                       1,
+                                                                                       4,
+                                                                                       5,
+                                                                                       7
+                                                                                   ],
+                                                         "clipCountPerOutfit":  8,
+                                                         "sharedClockOnly":  true,
+                                                         "rootMotion":  false,
+                                                         "stableGripAnchor":  "Umbrella TiltPivot/GripAnchor",
+                                                         "wetnessSource":  "RunHealthController via CharacterWetnessView MaterialPropertyBlock",
+                                                         "runtimeBoneNameLookup":  false,
+                                                         "activeGearImmutable":  true,
+                                                         "finalArtApproved":  false
+                                                     },
+                           "feedbackPresentation":  {
+                                                        "particleSystems":  6,
+                                                        "maxParticles":  224,
+                                                        "maxAudioSources":  10,
+                                                        "existingAudioClips":  11,
+                                                        "rainStartSizeMeters":  [
+                                                                                    0.65,
+                                                                                    0.95
+                                                                                ],
+                                                        "rainMaxParticles":  96,
+                                                        "eventSystemMaxParticles":  24,
+                                                        "fanMaxParticles":  32,
+                                                        "particleClock":  "Running active/Fan phase common step manual Simulate",
+                                                        "profileGainOwner":  "PlayerProfileController AudioListener.volume",
+                                                        "globalGainLayers":  1,
+                                                        "damageWriterChanged":  false,
+                                                        "contactProtectionCapturedBeforeDamage":  true,
+                                                        "finalFeelAccepted":  false
+                                                    }
+                       },
+    "encounterDensity2026_11_26":  {
+                                       "version":  "s22-dense-v1",
+                                       "date":  "2026-11-26",
+                                       "leadBaseSeconds":  3.15,
+                                       "flightLeadSeconds":  0.2,
+                                       "minVisibleWarningSeconds":  2.2,
+                                       "firstEncounterSeconds":  [
+                                                                     6.5,
+                                                                     9
+                                                                 ],
+                                       "waveGapSeconds":  {
+                                                              "under45":  [
+                                                                              2.8,
+                                                                              3.6
+                                                                          ],
+                                                              "under90":  [
+                                                                              2.2,
+                                                                              2.9
+                                                                          ],
+                                                              "after":  [
+                                                                            1.8,
+                                                                            2.4
+                                                                        ]
+                                                          },
+                                       "recoveryAfterWaterSeconds":  1.5,
+                                       "oppositeMotorcycleAfterWaterEnds":  true,
+                                       "measuredEncountersPer20Min":  {
+                                                                          "before":  226,
+                                                                          "after":  291
+                                                                      },
+                                       "damageReachReservationUnchanged":  true
+                                   },
+    "coinLines2026_11_26":  {
+                                "roadLines":  true,
+                                "lineGapSeconds":  [
+                                                       3.5,
+                                                       6
+                                                   ],
+                                "coinsPerLine":  7,
+                                "skipNearQuietWindow":  true,
+                                "safeLaneWhenSplashAnnounced":  true,
+                                "rewardRngSeparateFromHazard":  true
+                            },
+    "fanAndReach2026_11_26b":  {
+                                 "splashVisualOvershootMetres":  0,
+                                 "splashVisualLandsAtPhysicalReach":  true,
+                                 "fanScale":  2.2,
+                                 "fanOffsetFromRunner":  [1.05, 0, 1.7],
+                                 "fanRotorCentreHeight":  1.3,
+                                 "fanLiftMetres":  0.10,
+                                 "fanLiftIsVisualOnly":  true,
+                                 "measuredVehiclesPerMinute":  17,
+                                 "densityCapReason":  "car/minibus Both-road reservation until exit + wave end (locked)"
+                             },
+    "mobilePerf2026_11_26":  {
+                                 "shadowDistance":  30,
+                                 "rainMaxParticles":  480,
+                                 "streetSurfaceInEnvironmentPiece":  "12 m, one mesh",
+                                 "buildingShadows":  false,
+                                 "cameraLateralFollow":  0.3,
+                                 "cameraFov":  68,
+                                 "cameraFar":  95
+                             }
 }

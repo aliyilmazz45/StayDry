@@ -1,0 +1,13 @@
+{"fullName":"StayDry.Tests.EntryConsumptionTests.AuthorizationDoesNotSpendAndCommitSubtractsAllOnce","status":"Passed","duration":0.0272689,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.EntryConsumptionTests.BoostlessStartIsFreeButStillIdempotent","status":"Passed","duration":0.0009203,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.EntryConsumptionTests.CancelledEntryCannotBeReauthorizedOrCommitted","status":"Passed","duration":0.0004172,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.EntryConsumptionTests.EmptyOrUnauthorizedIdentityCannotSpend","status":"Passed","duration":0.000299,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.EntryConsumptionTests.EntryPoseRejectsInvalidClock","status":"Passed","duration":0.0046983,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.EntryConsumptionTests.EntryPoseStaysInBoundsAndCompletesOnlyAtBoundary(0)","status":"Passed","duration":0.0071573,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.EntryConsumptionTests.EntryPoseStaysInBoundsAndCompletesOnlyAtBoundary(0.8d)","status":"Passed","duration":0.0001648,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.EntryConsumptionTests.EntryPoseStaysInBoundsAndCompletesOnlyAtBoundary(1.8d)","status":"Passed","duration":0.0001116,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.EntryConsumptionTests.EntryPoseStaysInBoundsAndCompletesOnlyAtBoundary(10)","status":"Passed","duration":8.03E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.EntryConsumptionTests.NewRunRetiresOldRequestsWithoutGrowingHistory","status":"Passed","duration":0.0009863,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.EntryConsumptionTests.OneMissingStockRejectsWholeTransaction","status":"Passed","duration":0.0005229,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.EntryConsumptionTests.ReentrantStockNotificationCannotDoubleSpend","status":"Passed","duration":0.0005621,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.EntryConsumptionTests.SameRunCannotChangeFrozenMask","status":"Passed","duration":0.0003409,"message":null,"stackTrace":null}

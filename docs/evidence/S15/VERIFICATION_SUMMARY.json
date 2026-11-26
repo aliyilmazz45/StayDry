@@ -1,0 +1,375 @@
+{
+  "task": "S15",
+  "status": "DONE_PC",
+  "date": "2026-11-23",
+  "next": "S16",
+  "editMode": {
+    "passed": 278,
+    "failed": 0
+  },
+  "playMode": {
+    "total": 74,
+    "passed": 74,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "previousS02S14RegressionIncluded": true,
+  "native": {
+    "entrySeconds": 1.8,
+    "entryClock": 0,
+    "entryScore": 0,
+    "entryDamage": 0,
+    "entryGold": 0,
+    "timedHandoff": true,
+    "stockBefore": 3,
+    "stockAfter": 2,
+    "cancelNoCharge": true,
+    "duplicateNoCharge": true,
+    "staleStockAtomic": true,
+    "freeSkip": true,
+    "fullHealth": 200,
+    "baseHealth": 100,
+    "pausedPose": true,
+    "gestureRightCenterLeft": true,
+    "gestureUsed": 0.4,
+    "rain": 2.4000000000000057,
+    "healthAfterGesture": 97.6,
+    "gestureCooldown": 0.81
+  },
+  "traffic": {
+    "version": "s15-denser-v1",
+    "priorCompleted": 125,
+    "completed": 161,
+    "increasePercent": 28.800000000000004,
+    "priorPlannedVehicleCounts": {
+      "motorcycle": 84,
+      "car": 39,
+      "minibus": 20
+    },
+    "plannedVehicleCounts": {
+      "motorcycle": 103,
+      "car": 55,
+      "minibus": 22
+    },
+    "sameNewSeedReplay": true,
+    "physicsDamageAndSafetyUnchanged": true
+  },
+  "longRun": {
+    "gold": 210,
+    "coinAwards": 210,
+    "maxCoins": 7,
+    "createdCoins": 7,
+    "claimedMask": 127,
+    "method": "24000x.05 common-clock real CharacterController; discrete lane requests and base umbrella, health enabled",
+    "time": 1199.9999999994563,
+    "distance": 5253.749999997028,
+    "speed": 4.5,
+    "rain": 65.69999999997862,
+    "recovered": 131.70000262258299,
+    "missingExposure": 0,
+    "health": 100.0,
+    "hits": 22,
+    "plans": 162,
+    "completed": 161,
+    "waves": 179,
+    "uniquePuddles": 179,
+    "maxPlayerError": 1.2191776477266103e-09,
+    "maxVehicleError": 9.094947017729282e-13,
+    "maxTimingError": 5.684341886080802e-14,
+    "maxRenderedOverlapError": 7.217781870849649e-06,
+    "quietSamples": 6445,
+    "swipes": 239,
+    "groundChecks": 240,
+    "rebases": 20,
+    "maxPuddles": 5,
+    "patterns": {
+      "MotorcycleLeft": 30,
+      "MotorcycleRight": 37,
+      "MinibusLeft": 14,
+      "CarRight": 27,
+      "MotorcyclePair": 18,
+      "CarLeft": 28,
+      "MinibusRight": 8
+    },
+    "created": {
+      "road": 50,
+      "environment": 18,
+      "puddle": 10,
+      "vehicle": 4,
+      "wave": 2
+    }
+  },
+  "water": [
+    {
+      "waveAt": 10.449999999999985,
+      "active": 10.600000000000016,
+      "oldCurb": [
+        0.115119338,
+        0.195649445
+      ],
+      "newCurb": [
+        0.334071338,
+        0.390698642
+      ],
+      "vehicle": [
+        0.0642119646,
+        0.419360638
+      ],
+      "fov": 74.0,
+      "visualHeight": 0.8,
+      "damageUnchanged": true,
+      "waveSpeed": 8.0
+    },
+    {
+      "waveAt": 18.40000000000007,
+      "active": 18.55000000000013,
+      "oldCurb": [
+        0.8848942,
+        0.195625335
+      ],
+      "newCurb": [
+        0.6659325,
+        0.390689582
+      ],
+      "vehicle": [
+        0.9357982,
+        0.4193521
+      ],
+      "fov": 74.0,
+      "visualHeight": 0.8,
+      "damageUnchanged": true,
+      "waveSpeed": 8.0
+    }
+  ],
+  "layouts": [
+    {
+      "width": 540,
+      "height": 960,
+      "entryVisible": true,
+      "textFits": true,
+      "paused": true,
+      "activeSeconds": 0.0,
+      "stock": 2,
+      "visualZ": -0.9196
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "entryVisible": true,
+      "textFits": true,
+      "paused": true,
+      "activeSeconds": 0.0,
+      "stock": 2,
+      "visualZ": -0.9196
+    },
+    {
+      "width": 320,
+      "height": 960,
+      "entryVisible": true,
+      "textFits": true,
+      "paused": true,
+      "activeSeconds": 0.0,
+      "stock": 2,
+      "visualZ": -0.9196
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "entryVisible": true,
+      "textFits": true,
+      "paused": true,
+      "activeSeconds": 0.0,
+      "stock": 2,
+      "visualZ": -0.9196
+    }
+  ],
+  "controls": [
+    {
+      "width": 540,
+      "height": 960,
+      "barBounds": [
+        300.0,
+        33.0,
+        208.0,
+        82.0
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "barBounds": [
+        186.895737,
+        24.1657,
+        149.76,
+        59.0399933
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    },
+    {
+      "width": 320,
+      "height": 960,
+      "barBounds": [
+        164.8424,
+        23.1967964,
+        133.12,
+        52.4800072
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "barBounds": [
+        720.0,
+        33.0,
+        208.0,
+        82.0
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    }
+  ],
+  "scene": {
+    "entryLinks": true,
+    "entryUI": true,
+    "entryOwners": 1,
+    "trafficConfig": "s15-denser-v1",
+    "cameraFov": 74.0,
+    "prepLinks": true,
+    "prepBridge": true,
+    "boostOwners": 1,
+    "prepCanvasOrder": 60,
+    "coinLinks": true,
+    "coinHud": true,
+    "coinVisual": true,
+    "coinOwners": 1,
+    "coinPoolChildren": 0,
+    "weatherSource": true,
+    "weatherLink": true,
+    "weather": true,
+    "healthOwners": 1,
+    "scene": "Assets/StayDry/Scenes/RunLoop.unity",
+    "dirty": false,
+    "playing": false,
+    "missingScripts": 0,
+    "links": true,
+    "clockCount": 1,
+    "trafficCount": 1,
+    "directorCount": 1,
+    "swipeCount": 1,
+    "activeJoystick": false,
+    "swipeOnly": true,
+    "forwardBack": false,
+    "playerRamp": true,
+    "vehicleRamp": true,
+    "waveSpeed": 8.0,
+    "playerSourceRamp": true,
+    "poolChildren": 0,
+    "barAnchor": [
+      1.0,
+      0.0
+    ]
+  },
+  "meta": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "C:/Users/LENOVO/Desktop/Stay Dry/StayDry",
+    "files_checked": 934,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "rain": {
+    "userExplicitlyKeptCost": true,
+    "rawPerExposedSecond": 6,
+    "actualGestureSideSeconds": 0.4,
+    "verifiedLoss": 2.4
+  },
+  "console": {
+    "finalCycleStartCursor": 145,
+    "endCursor": 150,
+    "newErrors": 0,
+    "newWarnings": 0,
+    "groundTruth": {
+      "sampledUtc": "2026-11-23T06:12:53.1249578Z",
+      "ageMs": 148,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 1,
+      "seeded": true
+    },
+    "retainedCounts": {
+      "error": 2,
+      "warn": 0,
+      "log": 148
+    },
+    "notes": "Earlier PlayStop MissingReference and RED test failures retained in evidence; fixed and fresh active-entry PlayStop rechecked. No explicit Console.Clear."
+  },
+  "review": {
+    "importantFindings": 1,
+    "resolved": 1,
+    "remaining": 0,
+    "readOnlyRechecked": true,
+    "regression": "StockNotificationCannotCancelBeforeActivation; deferred notification after Running",
+    "extraRuntimeFix": "Destroyed visual safe on entry teardown; RED then full GREEN and clean native PlayStop"
+  },
+  "editor": {
+    "playing": false,
+    "autoTick": false,
+    "runInBackground": false,
+    "width": 540,
+    "height": 960
+  },
+  "commitPush": false,
+  "limits": [
+    "Entry is a temporary door/umbrella visual presentation, not final shop interior/art",
+    "Inventory and wallet persistence remains S16",
+    "No physical phone/Android/release/FPS or human balance approval",
+    "More traffic is measured for this seed/config; safety/recovery and quiet windows retained"
+  ]
+}

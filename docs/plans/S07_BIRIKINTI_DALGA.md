@@ -1,0 +1,14 @@
+# S07 — birikinti, dalga ve tek isabet planı
+
+Şartname: PROJE_PLANI.md bölüm6/7, S07 ve15.1. Uygulama superpowers:executing-plans; TDD ve tek bağımsız son inceleme. Kullanıcı uygulama yetkisi verdi; mevcut proje/sanat korunur. Unity6000.3.28f1/URP17.3.0 ve mevcut paketler, commit/push yok; scene yedeği alınır.
+
+- [x] Saf SplashRules/Puddle/SplashWave + WaveHit: sabit araç tablosu, aktif birikinti ve zamanlı araç segment kesişiminden tek wave. PassID/puddle/run kimliği tekrar yaymaz. Dalgada tek isabet; parçacık hasar sahibi değildir. Gerçek x ve gövde yarıçapı kullanılır; şerit sınırında kaynak tarafa yakın örtüşen şeridin yüksek tek hasarı, toplam/boşluk yok.
+- [x] Süpürülmüş zamansal temas: tick boyunca oyuncu x/z ve dalga cephesi doğrusal; ortak t aralığının ilk kesişimi. Sadece endpoint/OnTrigger yok. Enine erişim ve boyuna alan sınırlı; aynı dalga geri dönüşte tekrar vurmaz. RED→GREEN tüm tablo/yüksek delta/geri hareket/şerit sınırı/zaman/dry road testleri.
+- [x] RunSessionController.AfterStepped hareket/şemsiye sonuçlarından sonra çözüm sağlar. Runner önceki fiziksel x/z mantıksal örnekleri sunar; origin kayması sahte geçiş üretmez. UmbrellaController.SplashMultiplierAt(time,side) son tick'in5sn bitişinden önceki teması korur. HitDamage tek RunHealthController.ApplyDamage'a gider.
+- [x] PuddleController/SplashWorldController kalıcı kökler, SplashWaveView yalnız sunum. Aktif saat pause/loss/disable/newRun ve yanlış run olayı denetimleri; PlayMode bağ/tek hasar/kalkan/reset testleri.
+- [x] RunLoop'a2 birikinti ve açıkça development iki kontrollü araç geçişi: soldan otomobil24m/t≈8s, sağdan minibüs60m/t≈20s; eşzamanlı karşı araç yok. S08 trafik üreticisi sayılmaz. Mevcut araç sanatı VisualSlot, su VisualRoot'ları değiştirilebilir prefab. İlk dalga basit su şeridi, pahalı fizik yok.
+- [x] Tüm EditMode/PlayMode regresyonları, gerçek sahne korumalı/korumasız/pause/reset/swap ve görüntü kanıtı; meta/script/konsol/bağımsız inceleme. Rapor/ana plan/denge/AGENTS/devam güncelle; sonraki S08. Telefon açık.
+
+Test önerisi ölçüler: yaya yarı genişliği1.65m/şerit1.1m, birikinti boyu3m, dalga hızı4m/s/kalınlığı.6m. Kullanıcı kilidi değil. Yağmur/kuruma S12, stok S14, fan S18, final VFX S20 dışarıda. Gövde sınır hasarı konservatif tek miktardır; çift hasar veya sınır kaçışı oluşturmaz. Süre hesabı aynı zaman ekseninde yapılır.
+
+Son inceleme P2: dış güvenli şeritten tek büyük step'te girerken ilk geometrik temas tam araç erişim sınırına denk geliyordu; Floor hasar sınıflaması bunu0 sayıp aynı step'in sonraki10can temasını kaçırıyordu. İki regresyon RED oldu (uzun step/küçük step eşitliği ve tam menzil teğeti). Hasar aralıkları geometrik erişimle aynı şekilde kapsayıcı yapıldı; teğette kaynak taraftaki tek miktar alınır,1e-9 sayısal tolerans kullanılır. Yeni hasar oranı veya genişlik eklenmedi.

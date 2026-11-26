@@ -1,0 +1,5 @@
+using NUnit.Framework;using StayDry.Health;namespace StayDry.Tests{public class S21DryingTests{
+[Test]public void OneRawAtEachSixSecondBoundaryWithNoAdditionalDelay(){var h=new HealthState();var w=new WeatherTimeline(h);w.Damage(10);w.Advance(5.99,false);Assert.That(h.Current,Is.EqualTo(90));w.Advance(6,false);Assert.That(h.Current,Is.EqualTo(91));w.Advance(11.99,false);Assert.That(h.Current,Is.EqualTo(91));w.Advance(12,false);Assert.That(h.Current,Is.EqualTo(92));}
+[Test]public void LongAndFineStepsRestoreSameTwoRawInTwelveSeconds(){var h=new HealthState();var w=new WeatherTimeline(h);w.Damage(10);w.Advance(12,false);var fine=new HealthState();var wf=new WeatherTimeline(fine);wf.Damage(10);for(int i=1;i<=240;i++)wf.Advance(i*.05,false);Assert.That(h.Current,Is.EqualTo(92));Assert.That(fine.Current,Is.EqualTo(h.Current));}
+[Test]public void ANewSplashResetsIncompleteDryInterval(){var h=new HealthState();var w=new WeatherTimeline(h);w.Damage(10);w.Advance(5,false);w.Damage(2);w.Advance(10.99,false);Assert.That(h.Current,Is.EqualTo(88));w.Advance(11,false);Assert.That(h.Current,Is.EqualTo(89));}
+}}

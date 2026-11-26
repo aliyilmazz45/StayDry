@@ -1,0 +1,394 @@
+{
+  "task": "S18",
+  "status": "PC_DONE",
+  "next": "S19",
+  "date": "2026-11-23",
+  "tests": {
+    "editPassed": 305,
+    "playPassed": 96,
+    "failed": 0,
+    "previousIncluded": "300Edit+90Play"
+  },
+  "redEvidence": {
+    "fan": "4/5 RED then5GREEN",
+    "edge": "4/4 RED thenGREEN",
+    "reviewFocus": "1/1 RED thenGREEN",
+    "reviewSource": "1/1 RED thenGREEN"
+  },
+  "nativeEncounter": {
+    "width": 540,
+    "height": 960,
+    "edgeAligned": true,
+    "playerError": 2.842170943040401e-14,
+    "bumperError": 7.105427357601002e-15,
+    "playerAtWave": 31.349999999999866,
+    "vehicleEdge": 34.3499999999999,
+    "nearEdge": 31.349999999999895,
+    "farEdge": 34.349999999999895,
+    "waveAt": 10.449999999999985,
+    "fragmentCount": 12,
+    "waveColliders": 0,
+    "activeVehicles": 1,
+    "waves": 1
+  },
+  "nativeFanHalf": {
+    "gemBefore": 3,
+    "gemAfter": 2,
+    "duplicateRejected": true,
+    "capacity": 100.0,
+    "health": 50.0,
+    "wetness": 0.5,
+    "fanProgress": 0.5,
+    "activeSeconds": 10.549999999999986,
+    "distance": 31.64999999999987,
+    "runId": "313fa387-67ca-44e6-aef2-d70d3d52cf15",
+    "gold": 7,
+    "clearedVehicles": 0,
+    "clearedWaves": 0,
+    "puddles": 0,
+    "sequence": 1,
+    "sideProtection": 0.8,
+    "stocksUnchanged": true
+  },
+  "nativeFanFinish": {
+    "fullyDry100": true,
+    "pausedFanFrozen": true,
+    "activeSecondsPreserved": 10.549999999999986,
+    "protectionSeconds": 2,
+    "nextWaveAt": 18.400000000000013,
+    "firstWaveAfterReturn": 7.850000000000026,
+    "warningSeconds": 4.0,
+    "secondLoss": "Results",
+    "gems": 2
+  },
+  "cold": {
+    "width": 540,
+    "height": 960,
+    "automaticPortraitAfter4K": true,
+    "gems": 2,
+    "gold": 217,
+    "stocks": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "oldPaidRunRejected": true,
+    "loadStatus": "Loaded",
+    "state": "Ready"
+  },
+  "longRun": {
+    "gold": 210,
+    "coinAwards": 210,
+    "maxCoins": 7,
+    "createdCoins": 7,
+    "claimedMask": 0,
+    "method": "24000x.05 common-clock real CharacterController; discrete lane requests and base umbrella, health enabled",
+    "time": 1199.9999999994563,
+    "distance": 5253.749999997028,
+    "speed": 4.5,
+    "rain": 9.499999999996604,
+    "recovered": 66.5000022649731,
+    "missingExposure": 0,
+    "health": 100.0,
+    "hits": 19,
+    "plans": 157,
+    "completed": 157,
+    "waves": 179,
+    "uniquePuddles": 179,
+    "maxPlayerError": 1.2214513844810426e-09,
+    "maxVehicleError": 5.684341886080801e-13,
+    "maxTimingError": 2.842170943040401e-14,
+    "maxRenderedOverlapError": 7.217781870849649e-06,
+    "quietSamples": 6525,
+    "swipes": 246,
+    "groundChecks": 240,
+    "rebases": 20,
+    "maxPuddles": 5,
+    "patterns": {
+      "MotorcycleLeft": 27,
+      "MotorcycleRight": 35,
+      "MinibusLeft": 12,
+      "CarRight": 28,
+      "MotorcyclePair": 22,
+      "CarLeft": 26,
+      "MinibusRight": 7
+    },
+    "created": {
+      "road": 50,
+      "environment": 18,
+      "puddle": 10,
+      "vehicle": 4,
+      "wave": 2
+    }
+  },
+  "layouts": [
+    {
+      "size": "540x960",
+      "fan": {
+        "width": 540,
+        "height": 960,
+        "fan": true,
+        "insideSafeArea": true,
+        "textFits": true
+      },
+      "choice": {
+        "width": 540,
+        "height": 960,
+        "fan": false,
+        "insideSafeArea": true,
+        "textFits": true
+      },
+      "controls": {
+        "width": 540,
+        "height": 960,
+        "barBounds": [
+          300.0,
+          33.0,
+          208.0,
+          82.0
+        ],
+        "bottomRight": true,
+        "insideSafeArea": true,
+        "captionBackdropAligned": true,
+        "joystickActive": false,
+        "swipeRaycast": "SwipeArea",
+        "barRaycast": "UmbrellaBar",
+        "twoFingers": true,
+        "oneStepPerGesture": true,
+        "staleDragRejected": true,
+        "longitudinalInput": false,
+        "sceneSwipeMode": true
+      }
+    },
+    {
+      "size": "360x800",
+      "fan": {
+        "width": 360,
+        "height": 800,
+        "fan": true,
+        "insideSafeArea": true,
+        "textFits": true
+      },
+      "choice": {
+        "width": 360,
+        "height": 800,
+        "fan": false,
+        "insideSafeArea": true,
+        "textFits": true
+      },
+      "controls": {
+        "width": 360,
+        "height": 800,
+        "barBounds": [
+          186.895737,
+          24.1657,
+          149.76,
+          59.0399933
+        ],
+        "bottomRight": true,
+        "insideSafeArea": true,
+        "captionBackdropAligned": true,
+        "joystickActive": false,
+        "swipeRaycast": "SwipeArea",
+        "barRaycast": "UmbrellaBar",
+        "twoFingers": true,
+        "oneStepPerGesture": true,
+        "staleDragRejected": true,
+        "longitudinalInput": false,
+        "sceneSwipeMode": true
+      }
+    },
+    {
+      "size": "320x960",
+      "fan": {
+        "width": 320,
+        "height": 960,
+        "fan": true,
+        "insideSafeArea": true,
+        "textFits": true
+      },
+      "choice": {
+        "width": 320,
+        "height": 960,
+        "fan": false,
+        "insideSafeArea": true,
+        "textFits": true
+      },
+      "controls": {
+        "width": 320,
+        "height": 960,
+        "barBounds": [
+          164.8424,
+          23.1967964,
+          133.12,
+          52.4800072
+        ],
+        "bottomRight": true,
+        "insideSafeArea": true,
+        "captionBackdropAligned": true,
+        "joystickActive": false,
+        "swipeRaycast": "SwipeArea",
+        "barRaycast": "UmbrellaBar",
+        "twoFingers": true,
+        "oneStepPerGesture": true,
+        "staleDragRejected": true,
+        "longitudinalInput": false,
+        "sceneSwipeMode": true
+      }
+    },
+    {
+      "size": "960x540",
+      "fan": {
+        "width": 960,
+        "height": 540,
+        "fan": true,
+        "insideSafeArea": true,
+        "textFits": true
+      },
+      "choice": {
+        "width": 960,
+        "height": 540,
+        "fan": false,
+        "insideSafeArea": true,
+        "textFits": true
+      },
+      "controls": {
+        "width": 960,
+        "height": 540,
+        "barBounds": [
+          720.0,
+          33.0,
+          208.0,
+          82.0
+        ],
+        "bottomRight": true,
+        "insideSafeArea": true,
+        "captionBackdropAligned": true,
+        "joystickActive": false,
+        "swipeRaycast": "SwipeArea",
+        "barRaycast": "UmbrellaBar",
+        "twoFingers": true,
+        "oneStepPerGesture": true,
+        "staleDragRejected": true,
+        "longitudinalInput": false,
+        "sceneSwipeMode": true
+      }
+    }
+  ],
+  "meta": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "C:/Users/LENOVO/Desktop/Stay Dry/StayDry",
+    "files_checked": 985,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "scene": {
+    "fanOwners": 1,
+    "fanBindings": true,
+    "fanUIBindings": true,
+    "continueButton": true,
+    "sceneEdge": true,
+    "sourceEdge": true,
+    "fragments": 12,
+    "waveColliders": 0,
+    "missingScripts": 0,
+    "width": 540,
+    "height": 960,
+    "orientation": "Portrait",
+    "qaOverride": false,
+    "playing": false,
+    "dirty": false
+  },
+  "previousScene": {
+    "entryLinks": true,
+    "entryUI": true,
+    "entryOwners": 1,
+    "trafficConfig": "s15-denser-v1",
+    "cameraFov": 74.0,
+    "prepLinks": true,
+    "prepBridge": true,
+    "boostOwners": 1,
+    "prepCanvasOrder": 60,
+    "coinLinks": true,
+    "coinHud": true,
+    "coinVisual": true,
+    "coinOwners": 1,
+    "coinPoolChildren": 0,
+    "weatherSource": true,
+    "weatherLink": true,
+    "weather": true,
+    "healthOwners": 1,
+    "scene": "Assets/StayDry/Scenes/RunLoop.unity",
+    "dirty": false,
+    "playing": false,
+    "missingScripts": 0,
+    "links": true,
+    "clockCount": 1,
+    "trafficCount": 1,
+    "directorCount": 1,
+    "swipeCount": 1,
+    "activeJoystick": false,
+    "swipeOnly": true,
+    "forwardBack": false,
+    "playerRamp": true,
+    "vehicleRamp": true,
+    "waveSpeed": 8.0,
+    "playerSourceRamp": true,
+    "poolChildren": 0,
+    "barAnchor": [
+      1.0,
+      0.0
+    ]
+  },
+  "review": {
+    "freshReadOnly": true,
+    "importantFindings": [
+      "Focus loss did not pause Fan",
+      "TrafficRoot source lacked edgeAligned"
+    ],
+    "resolvedWithRegressionTests": true,
+    "reviewerRanTests": false
+  },
+  "console": {
+    "newErrors": 0,
+    "newWarnings": 0,
+    "historyCleared": false,
+    "cursor": 145,
+    "groundTruth": {
+      "sampledUtc": "2026-11-23T14:53:51.201165Z",
+      "ageMs": 182,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 1,
+      "seeded": true
+    }
+  },
+  "editorFinal": {
+    "play": false,
+    "autoTick": false,
+    "runInBackground": false,
+    "gameView": [
+      540,
+      960
+    ],
+    "sceneSaved": true,
+    "qaOverride": false
+  },
+  "open": [
+    "Physical phone/Android/release/FPS",
+    "S19 character/rig/clothing/animation final quality",
+    "S20 final effects/audio",
+    "S21 final menus/settings",
+    "S22 metrics",
+    "S23 human balance"
+  ],
+  "commitPush": false
+}

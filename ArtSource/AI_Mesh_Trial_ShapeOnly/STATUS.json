@@ -1,0 +1,10 @@
+{
+  "provider": "Official tencent/Hunyuan3D-2.1 public demo",
+  "authentication": "anonymous, implicit token disabled",
+  "reference": "CH_Base_A_v02_approval.jpg",
+  "status": "RETURNED",
+  "note": "Optional fidelity experiment; separate from authored rig. No paid API.",
+  "files": [
+    "Downloads\\05302589d75893fa89efbda4d84381182682611b607f1a2640509387937e4730\\white_mesh.glb"
+  ]
+}

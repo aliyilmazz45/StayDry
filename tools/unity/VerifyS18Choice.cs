@@ -1,0 +1,2 @@
+using UnityEngine;
+var b=UnityEngine.Object.FindAnyObjectByType<StayDry.Equipment.RunBoostController>();b.OpenPreparation();b.ClearSelection();b.StartSelected();UnityEngine.Object.FindAnyObjectByType<StayDry.Run.RunEntryController>().Skip();var h=UnityEngine.Object.FindAnyObjectByType<StayDry.Health.RunHealthController>();h.ApplyDamage(h.State.Current);return new{state=UnityEngine.Object.FindAnyObjectByType<StayDry.Run.RunSessionController>().Session.State.ToString()};

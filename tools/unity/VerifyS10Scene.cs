@@ -1,0 +1,20 @@
+using System;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using StayDry.Run;
+using StayDry.World;
+using StayDry.Traffic;
+if(Application.isPlaying)throw new Exception("Stopped scene required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();int missing=0;
+void Inspect(GameObject root){foreach(var t in root.GetComponentsInChildren<Transform>(true))missing+=GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject);}
+foreach(var go in scene.GetRootGameObjects())Inspect(go);
+foreach(var name in new[]{"EncounterDirector","EncounterWarning","EndlessWorld","TrafficRoot","SplashWorld","Puddle"})Inspect(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/StayDry/Prefabs/"+name+".prefab"));
+var source=UnityEngine.Object.FindAnyObjectByType<EncounterDirectorController>();var warning=UnityEngine.Object.FindAnyObjectByType<EncounterWarningView>();var old=UnityEngine.Object.FindAnyObjectByType<TrafficSequencePreview>();var so=new SerializedObject(source);var ui=new SerializedObject(warning);
+bool links=new[]{"session","runner","world","traffic","warning"}.All(f=>so.FindProperty(f).objectReferenceValue!=null)&&new[]{"session","text","panel"}.All(f=>ui.FindProperty(f).objectReferenceValue!=null);
+bool passive=warning.GetComponentsInChildren<UnityEngine.UI.Graphic>().All(g=>!g.raycastTarget)&&!warning.GetComponent<CanvasGroup>().blocksRaycasts;
+int count=UnityEngine.Object.FindObjectsByType<EncounterDirectorController>(FindObjectsSortMode.None).Length;
+if(missing!=0||!links||!passive||old.enabled||count!=1||so.FindProperty("seed").intValue!=20261122)throw new Exception("S10 scene bindings/source conflict");
+EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();
+return new{scene=scene.path,dirty=scene.isDirty,playing=Application.isPlaying,missingScripts=missing,directors=count,trafficManagers=UnityEngine.Object.FindObjectsByType<TrafficController>(FindObjectsSortMode.None).Length,clocks=UnityEngine.Object.FindObjectsByType<RunSessionController>(FindObjectsSortMode.None).Length,links,passiveWarning=passive,finiteSourceEnabled=old.enabled,seed=so.FindProperty("seed").intValue,poolChildrenInSavedWorld=UnityEngine.Object.FindAnyObjectByType<EndlessWorldController>().transform.childCount};

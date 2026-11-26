@@ -1,0 +1,148 @@
+{
+  "task": "S09",
+  "status": "DONE_PC",
+  "date": "2026-11-22",
+  "next": "S10",
+  "editMode": {
+    "passed": 183,
+    "failed": 0
+  },
+  "playMode": {
+    "total": 35,
+    "passed": 35,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "previousS02S08RegressionsIncluded": true,
+  "longRun": {
+    "method": "20000 common-clock steps of .05 seconds, real CharacterController + streamed colliders",
+    "distance": 3000.0000000010887,
+    "score": 3000.0000000010887,
+    "seconds": 999.9999999996382,
+    "renderZ": 184.0,
+    "origin": 2816.0,
+    "rebases": 11,
+    "rebaseWithTraffic": 6,
+    "rebaseWithWave": 2,
+    "maxDistanceError": 1.2207853160361992e-05,
+    "maxCameraJump": 0.1500091552734375,
+    "groundChecks": 1000,
+    "requests": 112,
+    "accepted": 112,
+    "health": 100.0,
+    "created": {
+      "road": 50,
+      "environment": 18,
+      "puddle": 14,
+      "vehicle": 4,
+      "wave": 2
+    },
+    "maximum": {
+      "road": 50,
+      "environment": 18,
+      "puddle": 14,
+      "passes": 2,
+      "waves": 2
+    },
+    "reused": {
+      "puddle": 12,
+      "vehicle": 4,
+      "wave": 2
+    },
+    "rememberedTokens": 0,
+    "closedReplayRejected": true,
+    "oldStreetActive": false
+  },
+  "state": {
+    "pauseFrozen": true,
+    "backstepMinimum": 2999.550000001089,
+    "backstepStart": 3000.0000000010887,
+    "offsetLimit": -1.5,
+    "scorePreserved": true,
+    "playerAndRoadVisualSwap": true,
+    "vehicleVisualSwap": true,
+    "newRunReset": true,
+    "puddleIdsNewRun": true,
+    "carHits": 1,
+    "health": 90.0,
+    "noRepeatDamage": true,
+    "poolsAfterRestart": {
+      "road": 50,
+      "environment": 18,
+      "puddle": 14,
+      "vehicle": 4,
+      "wave": 2
+    }
+  },
+  "scene": {
+    "scene": "Assets/StayDry/Scenes/RunLoop.unity",
+    "dirty": false,
+    "missingScripts": 0,
+    "worlds": 1,
+    "trafficManagers": 1,
+    "referencesBound": true,
+    "previewLimit": 0.0,
+    "editorPreviewActive": true,
+    "editorPreviewTag": "EditorOnly",
+    "finiteTrafficSource": true,
+    "s07FixtureActive": false,
+    "pooledRuntimeObjectsInSavedScene": 0
+  },
+  "meta": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "C:/Users/LENOVO/Desktop/Stay Dry/StayDry",
+    "files_checked": 842,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "finalConsole": {
+    "entries": [],
+    "cursor": 805,
+    "session": "a6e76ef557224b9a88ec3d20c318f9da",
+    "returned": 0,
+    "dropped": false,
+    "reset": false,
+    "counts": {
+      "error": 21,
+      "warn": 20,
+      "log": 764
+    },
+    "groundTruth": {
+      "sampledUtc": "2026-11-22T14:58:33.5690193Z",
+      "ageMs": 234,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 1,
+      "seeded": true
+    }
+  },
+  "review": {
+    "importantFindings": 1,
+    "resolved": 1,
+    "regression": "FirstRentFromActiveSourceDoesNotEnableBeforeConfiguration: RED expected0 actual1; GREEN in 35-test suite",
+    "remainingImportantFindings": 0,
+    "fixRecheckedReadOnly": true
+  },
+  "editor": {
+    "playing": false,
+    "autoTick": false,
+    "runInBackgroundOverride": false
+  },
+  "deferred": [
+    "S01 Android build/physical phone",
+    "S10 pattern generator and route fairness",
+    "S11 speed ramp",
+    "S12 rain/drying",
+    "S13 coins",
+    "S19/S20 final art",
+    "S24 device performance"
+  ],
+  "commitPush": false
+}

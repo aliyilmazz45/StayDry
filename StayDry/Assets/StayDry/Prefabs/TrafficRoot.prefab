@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8513076091637858819
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7798343209335734900}
+  - component: {fileID: 1104257128497083890}
+  - component: {fileID: 6549089661794314643}
+  m_Layer: 0
+  m_Name: TrafficRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7798343209335734900
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8513076091637858819}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1104257128497083890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8513076091637858819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 200a2bdcb282749459bc067ccaa910b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: StayDry.Runtime::StayDry.Traffic.TrafficController
+  session: {fileID: 0}
+  runner: {fileID: 0}
+  splash: {fileID: 0}
+  motorcyclePrefab: {fileID: 1519388290951118042, guid: d78461abc5399bc448fd158d90257664, type: 3}
+  carPrefab: {fileID: 2520084110145602839, guid: 2d55057b2622e154baddd042f6a333ec, type: 3}
+  minibusPrefab: {fileID: 368379000790890266, guid: 5ee4ab172a476b2479a90a216031966f, type: 3}
+  motorcycleSpeed: 14
+  carSpeed: 12
+  minibusSpeed: 10
+  minimumWarningSeconds: 2.2
+  maximumPlayerSpeedForWarning: 6.5
+  retirementBehindCrossing: 6
+  terrain: {fileID: 0}
+  useSpeedRamp: 1
+  edgeAligned: 1
+  compensateWaterFlight: 1
+--- !u!114 &6549089661794314643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8513076091637858819}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d25d3500088dc946aab393fadca42da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: StayDry.Runtime::StayDry.Traffic.TrafficSequencePreview
+  session: {fileID: 0}
+  traffic: {fileID: 1104257128497083890}
+  entries:
+  - SpawnAt: 4
+    CrossingZ: 24
+    Pattern: 0
+  - SpawnAt: 16
+    CrossingZ: 60
+    Pattern: 1
+  - SpawnAt: 24
+    CrossingZ: 84
+    Pattern: 2

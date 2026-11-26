@@ -1,0 +1,1556 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\LENOVO\\Desktop\\Stay Dry\\StayDry"
+    },
+    "server": {
+      "version": "1.0.1",
+      "port": 52577
+    },
+    "commands": [
+      {
+        "command": "capture editor_window",
+        "name": "editor_window",
+        "group": "capture",
+        "description": "Capture an open Editor window of any type (Inspector, Console, Project, a custom window...) as a PNG at the window's size. A window behind another tab is brought to the front while it is read, then the previous tab is put back. Not available in batchmode. Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+        "tags": [
+          "capture"
+        ],
+        "package": "Unity.Pipeline.Editor",
+        "mainThreadRequired": true,
+        "parameters": [
+          {
+            "name": "window",
+            "description": "The window to capture: its title (e.g. Inspector) or its type name (e.g. InspectorWindow).",
+            "type": "String",
+            "required": true,
+            "defaultValue": null
+          },
+          {
+            "name": "output-path",
+            "description": "Optional path to write the PNG: absolute, or relative to the project root (e.g. Screenshots/foo.png, outside Assets/ so no .meta is created). When set, the result omits the inline base64 image unless include-inline-image=true.",
+            "type": "String",
+            "required": false,
+            "defaultValue": null
+          },
+          {
+            "name": "include-inline-image",
+            "description": "Also return the image inline as base64 when output-path is set (default false: path-only result). Only meaningful together with output-path.",
+            "type": "Boolean",
+            "required": false,
+            "defaultValue": false
+          },
+          {
+            "name": "max-resolution",
+            "description": "Cap on the inline image's longest edge (e.g. 512). Only applies when an inline image is returned (no output-path, or output-path + include-inline-image=true); the output-path file keeps the window's resolution.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 0
+          }
+        ],
+        "readOnly": false,
+        "destructive": true,
+        "idempotent": false,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "capture editor_window",
+          "description": "Capture an open Editor window of any type (Inspector, Console, Project, a custom window...) as a PNG at the window's size. A window behind another tab is brought to the front while it is read, then the previous tab is put back. Not available in batchmode. Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+          "properties": {
+            "window": {
+              "type": "string",
+              "description": "The window to capture: its title (e.g. Inspector) or its type name (e.g. InspectorWindow)."
+            },
+            "output-path": {
+              "type": "string",
+              "description": "Optional path to write the PNG: absolute, or relative to the project root (e.g. Screenshots/foo.png, outside Assets/ so no .meta is created). When set, the result omits the inline base64 image unless include-inline-image=true."
+            },
+            "include-inline-image": {
+              "type": "boolean",
+              "description": "Also return the image inline as base64 when output-path is set (default false: path-only result). Only meaningful together with output-path.",
+              "default": false
+            },
+            "max-resolution": {
+              "type": "integer",
+              "description": "Cap on the inline image's longest edge (e.g. 512). Only applies when an inline image is returned (no output-path, or output-path + include-inline-image=true); the output-path file keeps the window's resolution.",
+              "default": 0
+            }
+          },
+          "required": [
+            "window"
+          ],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Editor.Commands.Capture.CaptureCommands.EditorWindow"
+          }
+        }
+      },
+      {
+        "command": "capture game_view",
+        "name": "game_view",
+        "group": "capture",
+        "description": "Capture the game view as a PNG. source=screen (default) captures what the Game window shows, incl. Screen Space - Overlay UI; source=camera renders a single camera instead, with overlay UI drawn on top on URP/HDRP (overlay=auto|true|false). Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+        "tags": [
+          "capture"
+        ],
+        "package": "Unity.Pipeline.Editor",
+        "mainThreadRequired": true,
+        "parameters": [
+          {
+            "name": "width",
+            "description": "Output width in px (default 1280; capped 4096).",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 1280
+          },
+          {
+            "name": "height",
+            "description": "Output height in px (default 720; capped 4096).",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 720
+          },
+          {
+            "name": "camera",
+            "description": "Optional camera name (source=camera only); defaults to Camera.main, else the first enabled camera.",
+            "type": "String",
+            "required": false,
+            "defaultValue": null
+          },
+          {
+            "name": "output-path",
+            "description": "Optional path to write the PNG: absolute, or relative to the project root (e.g. Screenshots/foo.png, outside Assets/ so no .meta is created). When set, the result omits the inline base64 image unless include-inline-image=true.",
+            "type": "String",
+            "required": false,
+            "defaultValue": null
+          },
+          {
+            "name": "include-inline-image",
+            "description": "Also return the image inline as base64 when output-path is set (default false: path-only result). Only meaningful together with output-path.",
+            "type": "Boolean",
+            "required": false,
+            "defaultValue": false
+          },
+          {
+            "name": "max-resolution",
+            "description": "Cap on the inline image's longest edge (e.g. 512). Only applies when an inline image is returned (no output-path, or output-path + include-inline-image=true); the output-path file keeps the requested resolution.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 0
+          },
+          {
+            "name": "source",
+            "description": "What to capture: 'screen' (default) captures the game view's own render target — what the Game window shows, incl. Screen Space - Overlay UI (HUDs) in Play Mode, opening a Game view window when none is open, in batchmode too; 'camera' renders a single camera off-screen instead, with overlay UI drawn on top on URP/HDRP (see overlay). Defaults to 'camera' when a camera name is given, or when a just-opened Game view has not rendered a frame yet; a warning then says so.",
+            "type": "String",
+            "required": false,
+            "defaultValue": null
+          },
+          {
+            "name": "overlay",
+            "description": "Camera captures only: draw Screen Space - Overlay UI on top of the camera image. 'auto' (default) draws it for a camera that renders to the screen, 'true' for any camera, 'false' never. Needs a Scriptable Render Pipeline (URP/HDRP).",
+            "type": "String",
+            "required": false,
+            "defaultValue": null
+          }
+        ],
+        "readOnly": false,
+        "destructive": true,
+        "idempotent": false,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "capture game_view",
+          "description": "Capture the game view as a PNG. source=screen (default) captures what the Game window shows, incl. Screen Space - Overlay UI; source=camera renders a single camera instead, with overlay UI drawn on top on URP/HDRP (overlay=auto|true|false). Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "description": "Output width in px (default 1280; capped 4096).",
+              "default": 1280
+            },
+            "height": {
+              "type": "integer",
+              "description": "Output height in px (default 720; capped 4096).",
+              "default": 720
+            },
+            "camera": {
+              "type": "string",
+              "description": "Optional camera name (source=camera only); defaults to Camera.main, else the first enabled camera."
+            },
+            "output-path": {
+              "type": "string",
+              "description": "Optional path to write the PNG: absolute, or relative to the project root (e.g. Screenshots/foo.png, outside Assets/ so no .meta is created). When set, the result omits the inline base64 image unless include-inline-image=true."
+            },
+            "include-inline-image": {
+              "type": "boolean",
+              "description": "Also return the image inline as base64 when output-path is set (default false: path-only result). Only meaningful together with output-path.",
+              "default": false
+            },
+            "max-resolution": {
+              "type": "integer",
+              "description": "Cap on the inline image's longest edge (e.g. 512). Only applies when an inline image is returned (no output-path, or output-path + include-inline-image=true); the output-path file keeps the requested resolution.",
+              "default": 0
+            },
+            "source": {
+              "type": "string",
+              "description": "What to capture: 'screen' (default) captures the game view's own render target — what the Game window shows, incl. Screen Space - Overlay UI (HUDs) in Play Mode, opening a Game view window when none is open, in batchmode too; 'camera' renders a single camera off-screen instead, with overlay UI drawn on top on URP/HDRP (see overlay). Defaults to 'camera' when a camera name is given, or when a just-opened Game view has not rendered a frame yet; a warning then says so."
+            },
+            "overlay": {
+              "type": "string",
+              "description": "Camera captures only: draw Screen Space - Overlay UI on top of the camera image. 'auto' (default) draws it for a camera that renders to the screen, 'true' for any camera, 'false' never. Needs a Scriptable Render Pipeline (URP/HDRP)."
+            }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Editor.Commands.Capture.CaptureCommands.GameView"
+          }
+        }
+      },
+      {
+        "command": "capture scene_view",
+        "name": "scene_view",
+        "group": "capture",
+        "description": "Capture the active Scene View as a PNG. source=camera (default) renders the Scene view camera: the scene only, at width x height; source=screen captures the Scene window as drawn, with grid, gizmos and toolbars, at the window's size (as capture editor_window does). Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+        "tags": [
+          "capture"
+        ],
+        "package": "Unity.Pipeline.Editor",
+        "mainThreadRequired": true,
+        "parameters": [
+          {
+            "name": "width",
+            "description": "Output width in px (default 1280; capped 4096). source=camera only.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 1280
+          },
+          {
+            "name": "height",
+            "description": "Output height in px (default 720; capped 4096). source=camera only.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 720
+          },
+          {
+            "name": "output-path",
+            "description": "Optional path to write the PNG: absolute, or relative to the project root (e.g. Screenshots/foo.png, outside Assets/ so no .meta is created). When set, the result omits the inline base64 image unless include-inline-image=true.",
+            "type": "String",
+            "required": false,
+            "defaultValue": null
+          },
+          {
+            "name": "include-inline-image",
+            "description": "Also return the image inline as base64 when output-path is set (default false: path-only result). Only meaningful together with output-path.",
+            "type": "Boolean",
+            "required": false,
+            "defaultValue": false
+          },
+          {
+            "name": "max-resolution",
+            "description": "Cap on the inline image's longest edge (e.g. 512). Only applies when an inline image is returned (no output-path, or output-path + include-inline-image=true); the output-path file keeps its full resolution.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 0
+          },
+          {
+            "name": "source",
+            "description": "What to capture: 'camera' (default) renders the Scene view camera, the scene only, at width x height; 'screen' captures the Scene window as drawn, with grid, gizmos, icons, handles and toolbars, at the window's size. Not available in batchmode.",
+            "type": "String",
+            "required": false,
+            "defaultValue": null
+          }
+        ],
+        "readOnly": false,
+        "destructive": true,
+        "idempotent": false,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "capture scene_view",
+          "description": "Capture the active Scene View as a PNG. source=camera (default) renders the Scene view camera: the scene only, at width x height; source=screen captures the Scene window as drawn, with grid, gizmos and toolbars, at the window's size (as capture editor_window does). Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "description": "Output width in px (default 1280; capped 4096). source=camera only.",
+              "default": 1280
+            },
+            "height": {
+              "type": "integer",
+              "description": "Output height in px (default 720; capped 4096). source=camera only.",
+              "default": 720
+            },
+            "output-path": {
+              "type": "string",
+              "description": "Optional path to write the PNG: absolute, or relative to the project root (e.g. Screenshots/foo.png, outside Assets/ so no .meta is created). When set, the result omits the inline base64 image unless include-inline-image=true."
+            },
+            "include-inline-image": {
+              "type": "boolean",
+              "description": "Also return the image inline as base64 when output-path is set (default false: path-only result). Only meaningful together with output-path.",
+              "default": false
+            },
+            "max-resolution": {
+              "type": "integer",
+              "description": "Cap on the inline image's longest edge (e.g. 512). Only applies when an inline image is returned (no output-path, or output-path + include-inline-image=true); the output-path file keeps its full resolution.",
+              "default": 0
+            },
+            "source": {
+              "type": "string",
+              "description": "What to capture: 'camera' (default) renders the Scene view camera, the scene only, at width x height; 'screen' captures the Scene window as drawn, with grid, gizmos, icons, handles and toolbars, at the window's size. Not available in batchmode."
+            }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Editor.Commands.Capture.CaptureCommands.SceneView"
+          }
+        }
+      },
+      {
+        "command": "console clear",
+        "name": "clear",
+        "group": "console",
+        "description": "Clear the captured log buffer and the Unity Editor console.",
+        "tags": [
+          "observability/console"
+        ],
+        "package": "Unity.Pipeline",
+        "mainThreadRequired": true,
+        "parameters": [],
+        "readOnly": false,
+        "destructive": true,
+        "idempotent": false,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "console clear",
+          "description": "Clear the captured log buffer and the Unity Editor console.",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Runtime.Commands.ConsoleCommand.Clear"
+          }
+        }
+      },
+      {
+        "command": "console get",
+        "name": "get",
+        "group": "console",
+        "description": "Get captured Unity console output (Editor or Player; supports tail, level filtering, and follow via a cursor)",
+        "tags": [
+          "observability/console"
+        ],
+        "package": "Unity.Pipeline",
+        "mainThreadRequired": false,
+        "parameters": [
+          {
+            "name": "tail",
+            "description": "Maximum number of most-recent entries to return",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 100
+          },
+          {
+            "name": "level",
+            "description": "Minimum severity to include: log | warn | error",
+            "type": "String",
+            "required": false,
+            "defaultValue": "log"
+          },
+          {
+            "name": "since",
+            "description": "Cursor: only return entries newer than this seq. Use the 'cursor' from a previous response to follow.",
+            "type": "Int64",
+            "required": false,
+            "defaultValue": -1
+          },
+          {
+            "name": "since-session",
+            "description": "Session the 'since' cursor came from: pass the 'session' from a previous response. A cursor from another session is refused and the tail returned with reset=true.",
+            "type": "String",
+            "required": false,
+            "defaultValue": null
+          }
+        ],
+        "readOnly": true,
+        "destructive": false,
+        "idempotent": true,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "console get",
+          "description": "Get captured Unity console output (Editor or Player; supports tail, level filtering, and follow via a cursor)",
+          "properties": {
+            "tail": {
+              "type": "integer",
+              "description": "Maximum number of most-recent entries to return",
+              "default": 100
+            },
+            "level": {
+              "type": "string",
+              "description": "Minimum severity to include: log | warn | error",
+              "default": "log"
+            },
+            "since": {
+              "type": "integer",
+              "description": "Cursor: only return entries newer than this seq. Use the 'cursor' from a previous response to follow.",
+              "default": -1
+            },
+            "since-session": {
+              "type": "string",
+              "description": "Session the 'since' cursor came from: pass the 'session' from a previous response. A cursor from another session is refused and the tail returned with reset=true."
+            }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": false,
+            "methodName": "Unity.Pipeline.Runtime.Commands.ConsoleCommand.Get"
+          }
+        }
+      },
+      {
+        "command": "diagnostics memory_snapshot",
+        "name": "memory_snapshot",
+        "group": "diagnostics",
+        "description": "Capture a memory snapshot (.snap) of whatever the Editor's Profiler is connected to (see diagnostics profiler_connect). Returns immediately; poll diagnostics memory_snapshot_status until status is 'completed', then read the path.",
+        "tags": [
+          "observability/memory"
+        ],
+        "package": "Unity.Pipeline.Editor",
+        "mainThreadRequired": true,
+        "parameters": [
+          {
+            "name": "flags",
+            "description": "Comma-separated capture flags (ManagedObjects,NativeObjects,NativeAllocations,NativeAllocationSites,NativeStackTraces). Default: the Memory Profiler package's configured flags, else ManagedObjects,NativeObjects. NativeStackTraces captures nothing unless the target Editor/Player was launched with -enable-memoryprofiler-callstacks.",
+            "type": "String",
+            "required": false,
+            "defaultValue": ""
+          },
+          {
+            "name": "output-path",
+            "description": "Output .snap path (absolute or relative to the project root). Defaults to <snapshot folder>/<product-name>_<timestamp>_<snapshotId>.snap. Always written on the Editor machine, even for a Player.",
+            "type": "String",
+            "required": false,
+            "defaultValue": ""
+          },
+          {
+            "name": "collect-garbage",
+            "description": "Run GC.Collect before capturing, so that entirely empty managed heap pages get unmapped. Editor only: ignored for a Player, where it would collect the Editor's heap instead.",
+            "type": "Boolean",
+            "required": false,
+            "defaultValue": true
+          },
+          {
+            "name": "timeout-seconds",
+            "description": "Give up waiting for the capture after this long. Default 600. Raise it for slow remote connections.",
+            "type": "Double",
+            "required": false,
+            "defaultValue": 600
+          }
+        ],
+        "readOnly": false,
+        "destructive": true,
+        "idempotent": false,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "diagnostics memory_snapshot",
+          "description": "Capture a memory snapshot (.snap) of whatever the Editor's Profiler is connected to (see diagnostics profiler_connect). Returns immediately; poll diagnostics memory_snapshot_status until status is 'completed', then read the path.",
+          "properties": {
+            "flags": {
+              "type": "string",
+              "description": "Comma-separated capture flags (ManagedObjects,NativeObjects,NativeAllocations,NativeAllocationSites,NativeStackTraces). Default: the Memory Profiler package's configured flags, else ManagedObjects,NativeObjects. NativeStackTraces captures nothing unless the target Editor/Player was launched with -enable-memoryprofiler-callstacks.",
+              "default": ""
+            },
+            "output-path": {
+              "type": "string",
+              "description": "Output .snap path (absolute or relative to the project root). Defaults to <snapshot folder>/<product-name>_<timestamp>_<snapshotId>.snap. Always written on the Editor machine, even for a Player.",
+              "default": ""
+            },
+            "collect-garbage": {
+              "type": "boolean",
+              "description": "Run GC.Collect before capturing, so that entirely empty managed heap pages get unmapped. Editor only: ignored for a Player, where it would collect the Editor's heap instead.",
+              "default": true
+            },
+            "timeout-seconds": {
+              "type": "number",
+              "description": "Give up waiting for the capture after this long. Default 600. Raise it for slow remote connections.",
+              "default": 600
+            }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Editor.Commands.Memory.MemorySnapshotCommands.MemorySnapshot"
+          }
+        }
+      },
+      {
+        "command": "diagnostics profiler_close",
+        "name": "profiler_close",
+        "group": "diagnostics",
+        "description": "Close a capture session, or all of them, releasing its cached frame views and Profiler event subscriptions. The Profiler keeps whatever frames it holds.",
+        "tags": [
+          "observability/profiling"
+        ],
+        "package": "Unity.Pipeline.Editor",
+        "mainThreadRequired": true,
+        "parameters": [
+          {
+            "name": "session",
+            "description": "A sessionId from diagnostics profiler_session, or 'all' to close every session.",
+            "type": "String",
+            "required": true,
+            "defaultValue": ""
+          }
+        ],
+        "readOnly": false,
+        "destructive": false,
+        "idempotent": true,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "diagnostics profiler_close",
+          "description": "Close a capture session, or all of them, releasing its cached frame views and Profiler event subscriptions. The Profiler keeps whatever frames it holds.",
+          "properties": {
+            "session": {
+              "type": "string",
+              "description": "A sessionId from diagnostics profiler_session, or 'all' to close every session.",
+              "default": ""
+            }
+          },
+          "required": [
+            "session"
+          ],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Editor.Commands.Profiling.ProfilerSessionCommands.ProfilerClose"
+          }
+        }
+      },
+      {
+        "command": "diagnostics profiler_counters",
+        "name": "profiler_counters",
+        "group": "diagnostics",
+        "description": "List the counters recorded in a capture session, or summarize chosen counters over a frame range: min, median, p95, max and mean, optionally per frame.",
+        "tags": [
+          "observability/profiling"
+        ],
+        "package": "Unity.Pipeline.Editor",
+        "mainThreadRequired": true,
+        "parameters": [
+          {
+            "name": "session",
+            "description": "A sessionId from diagnostics profiler_session.",
+            "type": "String",
+            "required": true,
+            "defaultValue": ""
+          },
+          {
+            "name": "counters",
+            "description": "Comma-separated counter names, e.g. 'GC Allocated In Frame,CPU Main Thread Active Time'. A name shared by several categories returns each; write 'Category/Name' to pick one. Empty lists the available counters.",
+            "type": "String",
+            "required": false,
+            "defaultValue": ""
+          },
+          {
+            "name": "first-frame",
+            "description": "First frame to analyze. Defaults to the capture's second frame, because the first is usually partial.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": -1
+          },
+          {
+            "name": "last-frame",
+            "description": "Last frame to analyze. Defaults to the capture's last frame.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": -1
+          },
+          {
+            "name": "per-frame",
+            "description": "Also return each counter's value on every analyzed frame.",
+            "type": "Boolean",
+            "required": false,
+            "defaultValue": false
+          }
+        ],
+        "readOnly": false,
+        "destructive": false,
+        "idempotent": true,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "diagnostics profiler_counters",
+          "description": "List the counters recorded in a capture session, or summarize chosen counters over a frame range: min, median, p95, max and mean, optionally per frame.",
+          "properties": {
+            "session": {
+              "type": "string",
+              "description": "A sessionId from diagnostics profiler_session.",
+              "default": ""
+            },
+            "counters": {
+              "type": "string",
+              "description": "Comma-separated counter names, e.g. 'GC Allocated In Frame,CPU Main Thread Active Time'. A name shared by several categories returns each; write 'Category/Name' to pick one. Empty lists the available counters.",
+              "default": ""
+            },
+            "first-frame": {
+              "type": "integer",
+              "description": "First frame to analyze. Defaults to the capture's second frame, because the first is usually partial.",
+              "default": -1
+            },
+            "last-frame": {
+              "type": "integer",
+              "description": "Last frame to analyze. Defaults to the capture's last frame.",
+              "default": -1
+            },
+            "per-frame": {
+              "type": "boolean",
+              "description": "Also return each counter's value on every analyzed frame.",
+              "default": false
+            }
+          },
+          "required": [
+            "session"
+          ],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Editor.Commands.Profiling.ProfilerCountersCommands.ProfilerCounters"
+          }
+        }
+      },
+      {
+        "command": "diagnostics profiler_frame",
+        "name": "profiler_frame",
+        "group": "diagnostics",
+        "description": "Break down one frame of a capture session: timings, bottleneck, the hot path through each thread's call tree, and the samples with the most self time and the most direct GC allocation, each with a sampleId, path and marker description for diagnostics profiler_sample.",
+        "tags": [
+          "observability/profiling"
+        ],
+        "package": "Unity.Pipeline.Editor",
+        "mainThreadRequired": true,
+        "parameters": [
+          {
+            "name": "session",
+            "description": "A sessionId from diagnostics profiler_session.",
+            "type": "String",
+            "required": true,
+            "defaultValue": ""
+          },
+          {
+            "name": "frame",
+            "description": "Frame index. Defaults to the slowest frame (by CPU frame time, or by GPU time with domain gpu) in the default range.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": -1
+          },
+          {
+            "name": "thread",
+            "description": "Thread name, or 'all'. Default 'Main Thread'. With domain gpu the default means every thread that has GPU samples; pass 'all' or a thread name to be explicit.",
+            "type": "String",
+            "required": false,
+            "defaultValue": "Main Thread"
+          },
+          {
+            "name": "domain",
+            "description": "cpu (default) or gpu: rank and trace GPU time per sample instead of CPU time.",
+            "type": "String",
+            "required": false,
+            "defaultValue": "cpu"
+          },
+          {
+            "name": "limit",
+            "description": "How many entries to list in each of hotPaths, topSelf and topGc. Default 10.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 10
+          },
+          {
+            "name": "exclude",
+            "description": "Comma-separated marker names to leave out of hotPaths and topSelf, e.g. 'WaitForTargetFPS,Gfx.WaitForPresentOnGfxThread'. Idle, Semaphore.WaitForSignal and GC.Alloc are always left out.",
+            "type": "String",
+            "required": false,
+            "defaultValue": ""
+          },
+          {
+            "name": "target-frame-ms",
+            "description": "Frame budget in ms. 0 uses the Profiler's Target FPS (60 when unavailable).",
+            "type": "Double",
+            "required": false,
+            "defaultValue": 0
+          }
+        ],
+        "readOnly": false,
+        "destructive": false,
+        "idempotent": true,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "diagnostics profiler_frame",
+          "description": "Break down one frame of a capture session: timings, bottleneck, the hot path through each thread's call tree, and the samples with the most self time and the most direct GC allocation, each with a sampleId, path and marker description for diagnostics profiler_sample.",
+          "properties": {
+            "session": {
+              "type": "string",
+              "description": "A sessionId from diagnostics profiler_session.",
+              "default": ""
+            },
+            "frame": {
+              "type": "integer",
+              "description": "Frame index. Defaults to the slowest frame (by CPU frame time, or by GPU time with domain gpu) in the default range.",
+              "default": -1
+            },
+            "thread": {
+              "type": "string",
+              "description": "Thread name, or 'all'. Default 'Main Thread'. With domain gpu the default means every thread that has GPU samples; pass 'all' or a thread name to be explicit.",
+              "default": "Main Thread"
+            },
+            "domain": {
+              "type": "string",
+              "description": "cpu (default) or gpu: rank and trace GPU time per sample instead of CPU time.",
+              "default": "cpu"
+            },
+            "limit": {
+              "type": "integer",
+              "description": "How many entries to list in each of hotPaths, topSelf and topGc. Default 10.",
+              "default": 10
+            },
+            "exclude": {
+              "type": "string",
+              "description": "Comma-separated marker names to leave out of hotPaths and topSelf, e.g. 'WaitForTargetFPS,Gfx.WaitForPresentOnGfxThread'. Idle, Semaphore.WaitForSignal and GC.Alloc are always left out.",
+              "default": ""
+            },
+            "target-frame-ms": {
+              "type": "number",
+              "description": "Frame budget in ms. 0 uses the Profiler's Target FPS (60 when unavailable).",
+              "default": 0
+            }
+          },
+          "required": [
+            "session"
+          ],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Editor.Commands.Profiling.ProfilerFrameCommands.ProfilerFrame"
+          }
+        }
+      },
+      {
+        "command": "diagnostics profiler_markers",
+        "name": "profiler_markers",
+        "group": "diagnostics",
+        "description": "Aggregate CPU (default) or GPU (domain gpu) markers over a frame range of a capture session, as the Profile Analyzer does: per-frame self and total time, calls and GC allocation, with marker descriptions.",
+        "tags": [
+          "observability/profiling"
+        ],
+        "package": "Unity.Pipeline.Editor",
+        "mainThreadRequired": true,
+        "parameters": [
+          {
+            "name": "session",
+            "description": "A sessionId from diagnostics profiler_session.",
+            "type": "String",
+            "required": true,
+            "defaultValue": ""
+          },
+          {
+            "name": "first-frame",
+            "description": "First frame to analyze. Defaults to the capture's second frame, because the first is usually partial.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": -1
+          },
+          {
+            "name": "last-frame",
+            "description": "Last frame to analyze. Defaults to the capture's last frame.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": -1
+          },
+          {
+            "name": "thread",
+            "description": "Thread name, or 'all' to rank leaf cost across every thread. Default 'Main Thread'; with domain gpu the default means every thread that has GPU samples. Pass 'all' or a thread name to be explicit.",
+            "type": "String",
+            "required": false,
+            "defaultValue": "Main Thread"
+          },
+          {
+            "name": "sort",
+            "description": "Rank markers by: self (default) | total | gc | calls; with domain gpu, self or total. Self, total and gc rank by cost per analyzed frame.",
+            "type": "String",
+            "required": false,
+            "defaultValue": "self"
+          },
+          {
+            "name": "filter",
+            "description": "Case-insensitive substring of the marker name.",
+            "type": "String",
+            "required": false,
+            "defaultValue": ""
+          },
+          {
+            "name": "exclude",
+            "description": "Comma-separated marker names to leave out of the ranking and of selfPercent, e.g. 'WaitForTargetFPS,Gfx.WaitForPresentOnGfxThread'. Idle, Semaphore.WaitForSignal and GC.Alloc are always left out.",
+            "type": "String",
+            "required": false,
+            "defaultValue": ""
+          },
+          {
+            "name": "limit",
+            "description": "Maximum markers to return. Default 25.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 25
+          },
+          {
+            "name": "domain",
+            "description": "cpu (default) or gpu: aggregate GPU time per marker instead of CPU time. GPU needs a capture recorded with the GPU module (see diagnostics profiler_record areas).",
+            "type": "String",
+            "required": false,
+            "defaultValue": "cpu"
+          }
+        ],
+        "readOnly": false,
+        "destructive": false,
+        "idempotent": true,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "diagnostics profiler_markers",
+          "description": "Aggregate CPU (default) or GPU (domain gpu) markers over a frame range of a capture session, as the Profile Analyzer does: per-frame self and total time, calls and GC allocation, with marker descriptions.",
+          "properties": {
+            "session": {
+              "type": "string",
+              "description": "A sessionId from diagnostics profiler_session.",
+              "default": ""
+            },
+            "first-frame": {
+              "type": "integer",
+              "description": "First frame to analyze. Defaults to the capture's second frame, because the first is usually partial.",
+              "default": -1
+            },
+            "last-frame": {
+              "type": "integer",
+              "description": "Last frame to analyze. Defaults to the capture's last frame.",
+              "default": -1
+            },
+            "thread": {
+              "type": "string",
+              "description": "Thread name, or 'all' to rank leaf cost across every thread. Default 'Main Thread'; with domain gpu the default means every thread that has GPU samples. Pass 'all' or a thread name to be explicit.",
+              "default": "Main Thread"
+            },
+            "sort": {
+              "type": "string",
+              "description": "Rank markers by: self (default) | total | gc | calls; with domain gpu, self or total. Self, total and gc rank by cost per analyzed frame.",
+              "default": "self"
+            },
+            "filter": {
+              "type": "string",
+              "description": "Case-insensitive substring of the marker name.",
+              "default": ""
+            },
+            "exclude": {
+              "type": "string",
+              "description": "Comma-separated marker names to leave out of the ranking and of selfPercent, e.g. 'WaitForTargetFPS,Gfx.WaitForPresentOnGfxThread'. Idle, Semaphore.WaitForSignal and GC.Alloc are always left out.",
+              "default": ""
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Maximum markers to return. Default 25.",
+              "default": 25
+            },
+            "domain": {
+              "type": "string",
+              "description": "cpu (default) or gpu: aggregate GPU time per marker instead of CPU time. GPU needs a capture recorded with the GPU module (see diagnostics profiler_record areas).",
+              "default": "cpu"
+            }
+          },
+          "required": [
+            "session"
+          ],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Editor.Commands.Profiling.ProfilerMarkersCommands.ProfilerMarkers"
+          }
+        }
+      },
+      {
+        "command": "diagnostics profiler_sample",
+        "name": "profiler_sample",
+        "group": "diagnostics",
+        "description": "Read one sample of a capture session (diagnostics profiler_session), found by marker name path or sampleId: its total/self ms, calls, GC alloc and share of the thread, and its children with their share of it, with marker descriptions, for one frame and thread.",
+        "tags": [
+          "observability/profiling"
+        ],
+        "package": "Unity.Pipeline.Editor",
+        "mainThreadRequired": true,
+        "parameters": [
+          {
+            "name": "session",
+            "description": "A sessionId from diagnostics profiler_session.",
+            "type": "String",
+            "required": true,
+            "defaultValue": ""
+          },
+          {
+            "name": "frame",
+            "description": "Frame index to read. Defaults to the last frame. An out-of-range value fails, and the error gives the available frame range.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": -1
+          },
+          {
+            "name": "thread",
+            "description": "Thread name to read (e.g. 'Main Thread'). Defaults to the first (main) thread; an unknown name fails, and the error lists the available thread names.",
+            "type": "String",
+            "required": false,
+            "defaultValue": ""
+          },
+          {
+            "name": "marker",
+            "description": "Marker name path to drill into, '/'-separated (e.g. 'PlayerLoop/Update.ScriptRunBehaviourUpdate'). Defaults to the thread root, returning the top-level markers.",
+            "type": "String",
+            "required": false,
+            "defaultValue": ""
+          },
+          {
+            "name": "max-children",
+            "description": "Maximum child markers to return under the selected node, sorted by total time descending. Default 25.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 25
+          },
+          {
+            "name": "sample-id",
+            "description": "A sampleId (raw sample index) from diagnostics profiler_frame, diagnostics profiler_markers or an earlier diagnostics profiler_sample, for the same frame and thread. Overrides marker.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": -1
+          },
+          {
+            "name": "callstacks",
+            "description": "Also return the GC allocations (bytes and callstack) made directly under the selected marker. Needs a capture recorded with GC.Alloc call stacks enabled.",
+            "type": "Boolean",
+            "required": false,
+            "defaultValue": false
+          },
+          {
+            "name": "related-thread",
+            "description": "Also return the samples on this thread that overlap in time with the selected marker's instances. Needs a marker or sample-id.",
+            "type": "String",
+            "required": false,
+            "defaultValue": ""
+          }
+        ],
+        "readOnly": false,
+        "destructive": false,
+        "idempotent": true,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "diagnostics profiler_sample",
+          "description": "Read one sample of a capture session (diagnostics profiler_session), found by marker name path or sampleId: its total/self ms, calls, GC alloc and share of the thread, and its children with their share of it, with marker descriptions, for one frame and thread.",
+          "properties": {
+            "session": {
+              "type": "string",
+              "description": "A sessionId from diagnostics profiler_session.",
+              "default": ""
+            },
+            "frame": {
+              "type": "integer",
+              "description": "Frame index to read. Defaults to the last frame. An out-of-range value fails, and the error gives the available frame range.",
+              "default": -1
+            },
+            "thread": {
+              "type": "string",
+              "description": "Thread name to read (e.g. 'Main Thread'). Defaults to the first (main) thread; an unknown name fails, and the error lists the available thread names.",
+              "default": ""
+            },
+            "marker": {
+              "type": "string",
+              "description": "Marker name path to drill into, '/'-separated (e.g. 'PlayerLoop/Update.ScriptRunBehaviourUpdate'). Defaults to the thread root, returning the top-level markers.",
+              "default": ""
+            },
+            "max-children": {
+              "type": "integer",
+              "description": "Maximum child markers to return under the selected node, sorted by total time descending. Default 25.",
+              "default": 25
+            },
+            "sample-id": {
+              "type": "integer",
+              "description": "A sampleId (raw sample index) from diagnostics profiler_frame, diagnostics profiler_markers or an earlier diagnostics profiler_sample, for the same frame and thread. Overrides marker.",
+              "default": -1
+            },
+            "callstacks": {
+              "type": "boolean",
+              "description": "Also return the GC allocations (bytes and callstack) made directly under the selected marker. Needs a capture recorded with GC.Alloc call stacks enabled.",
+              "default": false
+            },
+            "related-thread": {
+              "type": "string",
+              "description": "Also return the samples on this thread that overlap in time with the selected marker's instances. Needs a marker or sample-id.",
+              "default": ""
+            }
+          },
+          "required": [
+            "session"
+          ],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Editor.Commands.Profiling.ProfilerSampleCommands.ProfilerSample"
+          }
+        }
+      },
+      {
+        "command": "diagnostics profiler_session",
+        "name": "profiler_session",
+        "group": "diagnostics",
+        "description": "Open a capture session on a saved Profiler .data capture and return its sessionId, which every analysis command takes. Reopening the same file returns its existing session. Without capture, lists the open sessions. Loads the capture into this Editor's Profiler, replacing what it holds: a capture open in the Profiler window or an unsaved recording is discarded, so loading requires confirm=true (use dry-run to preview).",
+        "tags": [
+          "observability/profiling"
+        ],
+        "package": "Unity.Pipeline.Editor",
+        "mainThreadRequired": true,
+        "parameters": [
+          {
+            "name": "capture",
+            "description": "Path to a .data capture (absolute or relative to the project root), from diagnostics profiler_record or the Profiler window's Save. Omit to list the open sessions.",
+            "type": "String",
+            "required": false,
+            "defaultValue": ""
+          },
+          {
+            "name": "confirm",
+            "description": "Apply the load, replacing the Editor's current Profiler history. Without it the call is refused. Not needed when the capture is already loaded.",
+            "type": "Boolean",
+            "required": false,
+            "defaultValue": false
+          },
+          {
+            "name": "dry-run",
+            "description": "Preview the capture to load and the Profiler history it would replace, without loading anything.",
+            "type": "Boolean",
+            "required": false,
+            "defaultValue": false
+          }
+        ],
+        "readOnly": false,
+        "destructive": true,
+        "idempotent": false,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "diagnostics profiler_session",
+          "description": "Open a capture session on a saved Profiler .data capture and return its sessionId, which every analysis command takes. Reopening the same file returns its existing session. Without capture, lists the open sessions. Loads the capture into this Editor's Profiler, replacing what it holds: a capture open in the Profiler window or an unsaved recording is discarded, so loading requires confirm=true (use dry-run to preview).",
+          "properties": {
+            "capture": {
+              "type": "string",
+              "description": "Path to a .data capture (absolute or relative to the project root), from diagnostics profiler_record or the Profiler window's Save. Omit to list the open sessions.",
+              "default": ""
+            },
+            "confirm": {
+              "type": "boolean",
+              "description": "Apply the load, replacing the Editor's current Profiler history. Without it the call is refused. Not needed when the capture is already loaded.",
+              "default": false
+            },
+            "dry-run": {
+              "type": "boolean",
+              "description": "Preview the capture to load and the Profiler history it would replace, without loading anything.",
+              "default": false
+            }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Editor.Commands.Profiling.ProfilerSessionCommands.ProfilerSession"
+          }
+        }
+      },
+      {
+        "command": "diagnostics profiler_summary",
+        "name": "profiler_summary",
+        "group": "diagnostics",
+        "description": "Summarize a capture session over a frame range: frame-time and GC statistics, frames over budget, hiccups (frames far above the median CPU time), the median frame, and the frames ranked by CPU, GC, GPU or thread active time. Break one down with diagnostics profiler_frame.",
+        "tags": [
+          "observability/profiling"
+        ],
+        "package": "Unity.Pipeline.Editor",
+        "mainThreadRequired": true,
+        "parameters": [
+          {
+            "name": "session",
+            "description": "A sessionId from diagnostics profiler_session.",
+            "type": "String",
+            "required": true,
+            "defaultValue": ""
+          },
+          {
+            "name": "first-frame",
+            "description": "First frame to analyze. Defaults to the capture's second frame, because the first is usually partial.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": -1
+          },
+          {
+            "name": "last-frame",
+            "description": "Last frame to analyze. Defaults to the capture's last frame.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": -1
+          },
+          {
+            "name": "target-frame-ms",
+            "description": "Frame budget in ms. 0 uses the Profiler's Target FPS (60 when unavailable).",
+            "type": "Double",
+            "required": false,
+            "defaultValue": 0
+          },
+          {
+            "name": "spikes",
+            "description": "How many frames to list, ranked by sort. Default 5.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 5
+          },
+          {
+            "name": "sort",
+            "description": "Rank the listed frames by: cpu (default) | gc | gpu | main | render.",
+            "type": "String",
+            "required": false,
+            "defaultValue": "cpu"
+          },
+          {
+            "name": "hiccup-factor",
+            "description": "A frame is a hiccup when its CPU time is at least this many times the median. Default 2.",
+            "type": "Double",
+            "required": false,
+            "defaultValue": 2
+          }
+        ],
+        "readOnly": false,
+        "destructive": false,
+        "idempotent": true,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "diagnostics profiler_summary",
+          "description": "Summarize a capture session over a frame range: frame-time and GC statistics, frames over budget, hiccups (frames far above the median CPU time), the median frame, and the frames ranked by CPU, GC, GPU or thread active time. Break one down with diagnostics profiler_frame.",
+          "properties": {
+            "session": {
+              "type": "string",
+              "description": "A sessionId from diagnostics profiler_session.",
+              "default": ""
+            },
+            "first-frame": {
+              "type": "integer",
+              "description": "First frame to analyze. Defaults to the capture's second frame, because the first is usually partial.",
+              "default": -1
+            },
+            "last-frame": {
+              "type": "integer",
+              "description": "Last frame to analyze. Defaults to the capture's last frame.",
+              "default": -1
+            },
+            "target-frame-ms": {
+              "type": "number",
+              "description": "Frame budget in ms. 0 uses the Profiler's Target FPS (60 when unavailable).",
+              "default": 0
+            },
+            "spikes": {
+              "type": "integer",
+              "description": "How many frames to list, ranked by sort. Default 5.",
+              "default": 5
+            },
+            "sort": {
+              "type": "string",
+              "description": "Rank the listed frames by: cpu (default) | gc | gpu | main | render.",
+              "default": "cpu"
+            },
+            "hiccup-factor": {
+              "type": "number",
+              "description": "A frame is a hiccup when its CPU time is at least this many times the median. Default 2.",
+              "default": 2
+            }
+          },
+          "required": [
+            "session"
+          ],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Editor.Commands.Profiling.ProfilerSummaryCommands.ProfilerSummary"
+          }
+        }
+      },
+      {
+        "command": "diagnostics profiler_targets",
+        "name": "profiler_targets",
+        "group": "diagnostics",
+        "description": "List what the Editor's Profiler can connect to: this Editor plus any connected development Players. 'current' marks what diagnostics profiler_record and diagnostics memory_snapshot capture from; change it with diagnostics profiler_connect.",
+        "tags": [
+          "observability/profiling"
+        ],
+        "package": "Unity.Pipeline.Editor",
+        "mainThreadRequired": true,
+        "parameters": [],
+        "readOnly": true,
+        "destructive": false,
+        "idempotent": true,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "diagnostics profiler_targets",
+          "description": "List what the Editor's Profiler can connect to: this Editor plus any connected development Players. 'current' marks what diagnostics profiler_record and diagnostics memory_snapshot capture from; change it with diagnostics profiler_connect.",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Editor.Commands.Profiling.ProfilerTargetCommands.ProfilerTargets"
+          }
+        }
+      }
+    ],
+    "count": 14,
+    "total": 14,
+    "offset": 0,
+    "limit": null,
+    "search": {
+      "pattern": "capture",
+      "count": 14,
+      "matches": [
+        {
+          "kind": "pipeline",
+          "name": "capture editor_window",
+          "path": "capture editor_window",
+          "description": "Capture an open Editor window of any type (Inspector, Console, Project, a custom window...) as a PNG at the window's size. A window behind another tab is brought to the front while it is read, then the previous tab is put back. Not available in batchmode. Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+          "matchedOn": "name",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command capture editor_window --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "capture game_view",
+          "path": "capture game_view",
+          "description": "Capture the game view as a PNG. source=screen (default) captures what the Game window shows, incl. Screen Space - Overlay UI; source=camera renders a single camera instead, with overlay UI drawn on top on URP/HDRP (overlay=auto|true|false). Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+          "matchedOn": "name",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command capture game_view --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "capture scene_view",
+          "path": "capture scene_view",
+          "description": "Capture the active Scene View as a PNG. source=camera (default) renders the Scene view camera: the scene only, at width x height; source=screen captures the Scene window as drawn, with grid, gizmos and toolbars, at the window's size (as capture editor_window does). Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+          "matchedOn": "name",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command capture scene_view --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "console clear",
+          "path": "console clear",
+          "description": "Clear the captured log buffer and the Unity Editor console.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command console clear --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "console get",
+          "path": "console get",
+          "description": "Get captured Unity console output (Editor or Player; supports tail, level filtering, and follow via a cursor)",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command console get --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics memory_snapshot",
+          "path": "diagnostics memory_snapshot",
+          "description": "Capture a memory snapshot (.snap) of whatever the Editor's Profiler is connected to (see diagnostics profiler_connect). Returns immediately; poll diagnostics memory_snapshot_status until status is 'completed', then read the path.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics memory_snapshot --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_close",
+          "path": "diagnostics profiler_close",
+          "description": "Close a capture session, or all of them, releasing its cached frame views and Profiler event subscriptions. The Profiler keeps whatever frames it holds.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_close --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_counters",
+          "path": "diagnostics profiler_counters",
+          "description": "List the counters recorded in a capture session, or summarize chosen counters over a frame range: min, median, p95, max and mean, optionally per frame.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_counters --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_frame",
+          "path": "diagnostics profiler_frame",
+          "description": "Break down one frame of a capture session: timings, bottleneck, the hot path through each thread's call tree, and the samples with the most self time and the most direct GC allocation, each with a sampleId, path and marker description for diagnostics profiler_sample.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_frame --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_markers",
+          "path": "diagnostics profiler_markers",
+          "description": "Aggregate CPU (default) or GPU (domain gpu) markers over a frame range of a capture session, as the Profile Analyzer does: per-frame self and total time, calls and GC allocation, with marker descriptions.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_markers --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_sample",
+          "path": "diagnostics profiler_sample",
+          "description": "Read one sample of a capture session (diagnostics profiler_session), found by marker name path or sampleId: its total/self ms, calls, GC alloc and share of the thread, and its children with their share of it, with marker descriptions, for one frame and thread.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_sample --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_session",
+          "path": "diagnostics profiler_session",
+          "description": "Open a capture session on a saved Profiler .data capture and return its sessionId, which every analysis command takes. Reopening the same file returns its existing session. Without capture, lists the open sessions. Loads the capture into this Editor's Profiler, replacing what it holds: a capture open in the Profiler window or an unsaved recording is discarded, so loading requires confirm=true (use dry-run to preview).",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_session --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_summary",
+          "path": "diagnostics profiler_summary",
+          "description": "Summarize a capture session over a frame range: frame-time and GC statistics, frames over budget, hiccups (frames far above the median CPU time), the median frame, and the frames ranked by CPU, GC, GPU or thread active time. Break one down with diagnostics profiler_frame.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_summary --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_targets",
+          "path": "diagnostics profiler_targets",
+          "description": "List what the Editor's Profiler can connect to: this Editor plus any connected development Players. 'current' marks what diagnostics profiler_record and diagnostics memory_snapshot capture from; change it with diagnostics profiler_connect.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_targets --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        }
+      ],
+      "hint": "",
+      "items": [
+        {
+          "kind": "pipeline",
+          "name": "capture editor_window",
+          "path": "capture editor_window",
+          "description": "Capture an open Editor window of any type (Inspector, Console, Project, a custom window...) as a PNG at the window's size. A window behind another tab is brought to the front while it is read, then the previous tab is put back. Not available in batchmode. Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+          "matchedOn": "name",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command capture editor_window --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "capture game_view",
+          "path": "capture game_view",
+          "description": "Capture the game view as a PNG. source=screen (default) captures what the Game window shows, incl. Screen Space - Overlay UI; source=camera renders a single camera instead, with overlay UI drawn on top on URP/HDRP (overlay=auto|true|false). Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+          "matchedOn": "name",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command capture game_view --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "capture scene_view",
+          "path": "capture scene_view",
+          "description": "Capture the active Scene View as a PNG. source=camera (default) renders the Scene view camera: the scene only, at width x height; source=screen captures the Scene window as drawn, with grid, gizmos and toolbars, at the window's size (as capture editor_window does). Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+          "matchedOn": "name",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command capture scene_view --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "console clear",
+          "path": "console clear",
+          "description": "Clear the captured log buffer and the Unity Editor console.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command console clear --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "console get",
+          "path": "console get",
+          "description": "Get captured Unity console output (Editor or Player; supports tail, level filtering, and follow via a cursor)",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command console get --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics memory_snapshot",
+          "path": "diagnostics memory_snapshot",
+          "description": "Capture a memory snapshot (.snap) of whatever the Editor's Profiler is connected to (see diagnostics profiler_connect). Returns immediately; poll diagnostics memory_snapshot_status until status is 'completed', then read the path.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics memory_snapshot --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_close",
+          "path": "diagnostics profiler_close",
+          "description": "Close a capture session, or all of them, releasing its cached frame views and Profiler event subscriptions. The Profiler keeps whatever frames it holds.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_close --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_counters",
+          "path": "diagnostics profiler_counters",
+          "description": "List the counters recorded in a capture session, or summarize chosen counters over a frame range: min, median, p95, max and mean, optionally per frame.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_counters --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_frame",
+          "path": "diagnostics profiler_frame",
+          "description": "Break down one frame of a capture session: timings, bottleneck, the hot path through each thread's call tree, and the samples with the most self time and the most direct GC allocation, each with a sampleId, path and marker description for diagnostics profiler_sample.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_frame --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_markers",
+          "path": "diagnostics profiler_markers",
+          "description": "Aggregate CPU (default) or GPU (domain gpu) markers over a frame range of a capture session, as the Profile Analyzer does: per-frame self and total time, calls and GC allocation, with marker descriptions.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_markers --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_sample",
+          "path": "diagnostics profiler_sample",
+          "description": "Read one sample of a capture session (diagnostics profiler_session), found by marker name path or sampleId: its total/self ms, calls, GC alloc and share of the thread, and its children with their share of it, with marker descriptions, for one frame and thread.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_sample --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_session",
+          "path": "diagnostics profiler_session",
+          "description": "Open a capture session on a saved Profiler .data capture and return its sessionId, which every analysis command takes. Reopening the same file returns its existing session. Without capture, lists the open sessions. Loads the capture into this Editor's Profiler, replacing what it holds: a capture open in the Profiler window or an unsaved recording is discarded, so loading requires confirm=true (use dry-run to preview).",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_session --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_summary",
+          "path": "diagnostics profiler_summary",
+          "description": "Summarize a capture session over a frame range: frame-time and GC statistics, frames over budget, hiccups (frames far above the median CPU time), the median frame, and the frames ranked by CPU, GC, GPU or thread active time. Break one down with diagnostics profiler_frame.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_summary --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        },
+        {
+          "kind": "pipeline",
+          "name": "diagnostics profiler_targets",
+          "path": "diagnostics profiler_targets",
+          "description": "List what the Editor's Profiler can connect to: this Editor plus any connected development Players. 'current' marks what diagnostics profiler_record and diagnostics memory_snapshot capture from; change it with diagnostics profiler_connect.",
+          "matchedOn": "description",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command diagnostics profiler_targets --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        }
+      ],
+      "total": 14,
+      "nextPage": null,
+      "partial": false
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,179 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\LENOVO\\Desktop\\Stay Dry\\StayDry"
+    },
+    "server": {
+      "version": "1.0.1",
+      "port": 64031
+    },
+    "commands": [
+      {
+        "command": "capture game_view",
+        "name": "game_view",
+        "group": "capture",
+        "description": "Capture the game view as a PNG. source=screen (default) captures what the Game window shows, incl. Screen Space - Overlay UI; source=camera renders a single camera instead, with overlay UI drawn on top on URP/HDRP (overlay=auto|true|false). Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+        "tags": [
+          "capture"
+        ],
+        "package": "Unity.Pipeline.Editor",
+        "mainThreadRequired": true,
+        "parameters": [
+          {
+            "name": "width",
+            "description": "Output width in px (default 1280; capped 4096).",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 1280
+          },
+          {
+            "name": "height",
+            "description": "Output height in px (default 720; capped 4096).",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 720
+          },
+          {
+            "name": "camera",
+            "description": "Optional camera name (source=camera only); defaults to Camera.main, else the first enabled camera.",
+            "type": "String",
+            "required": false,
+            "defaultValue": null
+          },
+          {
+            "name": "output-path",
+            "description": "Optional path to write the PNG: absolute, or relative to the project root (e.g. Screenshots/foo.png, outside Assets/ so no .meta is created). When set, the result omits the inline base64 image unless include-inline-image=true.",
+            "type": "String",
+            "required": false,
+            "defaultValue": null
+          },
+          {
+            "name": "include-inline-image",
+            "description": "Also return the image inline as base64 when output-path is set (default false: path-only result). Only meaningful together with output-path.",
+            "type": "Boolean",
+            "required": false,
+            "defaultValue": false
+          },
+          {
+            "name": "max-resolution",
+            "description": "Cap on the inline image's longest edge (e.g. 512). Only applies when an inline image is returned (no output-path, or output-path + include-inline-image=true); the output-path file keeps the requested resolution.",
+            "type": "Int32",
+            "required": false,
+            "defaultValue": 0
+          },
+          {
+            "name": "source",
+            "description": "What to capture: 'screen' (default) captures the game view's own render target — what the Game window shows, incl. Screen Space - Overlay UI (HUDs) in Play Mode, opening a Game view window when none is open, in batchmode too; 'camera' renders a single camera off-screen instead, with overlay UI drawn on top on URP/HDRP (see overlay). Defaults to 'camera' when a camera name is given, or when a just-opened Game view has not rendered a frame yet; a warning then says so.",
+            "type": "String",
+            "required": false,
+            "defaultValue": null
+          },
+          {
+            "name": "overlay",
+            "description": "Camera captures only: draw Screen Space - Overlay UI on top of the camera image. 'auto' (default) draws it for a camera that renders to the screen, 'true' for any camera, 'false' never. Needs a Scriptable Render Pipeline (URP/HDRP).",
+            "type": "String",
+            "required": false,
+            "defaultValue": null
+          }
+        ],
+        "readOnly": false,
+        "destructive": true,
+        "idempotent": false,
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "title": "capture game_view",
+          "description": "Capture the game view as a PNG. source=screen (default) captures what the Game window shows, incl. Screen Space - Overlay UI; source=camera renders a single camera instead, with overlay UI drawn on top on URP/HDRP (overlay=auto|true|false). Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "description": "Output width in px (default 1280; capped 4096).",
+              "default": 1280
+            },
+            "height": {
+              "type": "integer",
+              "description": "Output height in px (default 720; capped 4096).",
+              "default": 720
+            },
+            "camera": {
+              "type": "string",
+              "description": "Optional camera name (source=camera only); defaults to Camera.main, else the first enabled camera."
+            },
+            "output-path": {
+              "type": "string",
+              "description": "Optional path to write the PNG: absolute, or relative to the project root (e.g. Screenshots/foo.png, outside Assets/ so no .meta is created). When set, the result omits the inline base64 image unless include-inline-image=true."
+            },
+            "include-inline-image": {
+              "type": "boolean",
+              "description": "Also return the image inline as base64 when output-path is set (default false: path-only result). Only meaningful together with output-path.",
+              "default": false
+            },
+            "max-resolution": {
+              "type": "integer",
+              "description": "Cap on the inline image's longest edge (e.g. 512). Only applies when an inline image is returned (no output-path, or output-path + include-inline-image=true); the output-path file keeps the requested resolution.",
+              "default": 0
+            },
+            "source": {
+              "type": "string",
+              "description": "What to capture: 'screen' (default) captures the game view's own render target — what the Game window shows, incl. Screen Space - Overlay UI (HUDs) in Play Mode, opening a Game view window when none is open, in batchmode too; 'camera' renders a single camera off-screen instead, with overlay UI drawn on top on URP/HDRP (see overlay). Defaults to 'camera' when a camera name is given, or when a just-opened Game view has not rendered a frame yet; a warning then says so."
+            },
+            "overlay": {
+              "type": "string",
+              "description": "Camera captures only: draw Screen Space - Overlay UI on top of the camera image. 'auto' (default) draws it for a camera that renders to the screen, 'true' for any camera, 'false' never. Needs a Scriptable Render Pipeline (URP/HDRP)."
+            }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "x-command-metadata": {
+            "mainThreadRequired": true,
+            "methodName": "Unity.Pipeline.Editor.Commands.Capture.CaptureCommands.GameView"
+          }
+        }
+      }
+    ],
+    "count": 1,
+    "total": 1,
+    "offset": 0,
+    "limit": null,
+    "search": {
+      "pattern": "game view",
+      "count": 1,
+      "matches": [
+        {
+          "kind": "pipeline",
+          "name": "capture game_view",
+          "path": "capture game_view",
+          "description": "Capture the game view as a PNG. source=screen (default) captures what the Game window shows, incl. Screen Space - Overlay UI; source=camera renders a single camera instead, with overlay UI drawn on top on URP/HDRP (overlay=auto|true|false). Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+          "matchedOn": "name",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command capture game_view --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        }
+      ],
+      "hint": "",
+      "items": [
+        {
+          "kind": "pipeline",
+          "name": "capture game_view",
+          "path": "capture game_view",
+          "description": "Capture the game view as a PNG. source=screen (default) captures what the Game window shows, incl. Screen Space - Overlay UI; source=camera renders a single camera instead, with overlay UI drawn on top on URP/HDRP (overlay=auto|true|false). Returns it inline as base64, unless output-path is set (path-only result; pass include-inline-image=true to get both).",
+          "matchedOn": "name",
+          "state": null,
+          "installed": null,
+          "installCommand": null,
+          "invoke": "unity command capture game_view --project-path 'C:/Users/LENOVO/Desktop/Stay Dry/StayDry'"
+        }
+      ],
+      "total": 1,
+      "nextPage": null,
+      "partial": false
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

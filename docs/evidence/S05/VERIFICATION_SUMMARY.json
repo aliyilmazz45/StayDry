@@ -1,0 +1,112 @@
+{
+  "task": "S05",
+  "status": "DONE_PC",
+  "date": "2026-11-22",
+  "next": "S06",
+  "editMode": {
+    "passed": 58,
+    "failed": 0
+  },
+  "playMode": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "metaAudit": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "C:/Users/LENOVO/Desktop/Stay Dry/StayDry",
+    "files_checked": 761,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "scene": {
+    "scene": "Assets/StayDry/Scenes/RunLoop.unity",
+    "playing": false,
+    "dirty": false,
+    "missingScripts": 0,
+    "health": 1,
+    "input": 1,
+    "sessions": 1
+  },
+  "actualFrames": {
+    "state": "met",
+    "met": true,
+    "timedOut": false,
+    "member": "UnityEngine.Time.frameCount",
+    "op": "changed",
+    "value": 293,
+    "initialValue": 286,
+    "elapsedMs": 162,
+    "framesObserved": 2
+  },
+  "uiButtonCycle": [
+    "RestartRun",
+    "Damage25",
+    "Soak",
+    "ShowResults",
+    "LossRestart"
+  ],
+  "partialHealth": {
+    "state": "Running",
+    "health": 75.0,
+    "capacity": 100.0,
+    "wetness": 0.25,
+    "healthLabel": "CAN 75 / 100",
+    "wetnessLabel": "%25 ISLAK",
+    "fill": 0.75,
+    "overlay": false,
+    "title": "",
+    "body": "",
+    "inputActive": true,
+    "time": 26.574781760107726,
+    "distance": 79.72434528032318,
+    "score": 79.72434528032318,
+    "healthRunMatches": true
+  },
+  "lossClockAndPositionFrozen": true,
+  "modalRaycastBlocksMovement": true,
+  "visualSwap": {
+    "health": 75.0,
+    "wetness": 0.25,
+    "model": "TemporaryCharacter",
+    "sharedMaterialUnchanged": true,
+    "wetnessReapplied": true,
+    "colliderAndAnchorPreserved": true,
+    "baseColor": [
+      0.874509752,
+      0.6470588,
+      0.458823383
+    ],
+    "wetColor": [
+      0.8089215,
+      0.598529458,
+      0.4244116
+    ]
+  },
+  "layoutProfiles": [
+    "540x960",
+    "360x800",
+    "320x960",
+    "960x540"
+  ],
+  "newConsoleErrors": 0,
+  "independentReadOnlyReview": "No critical/important findings",
+  "physicalDeviceTested": false,
+  "androidBuildTested": false,
+  "releaseBuildTested": false,
+  "committedOrPushed": false,
+  "deferred": [
+    "S01 Android/device",
+    "S06 umbrella timing/protection",
+    "S12 rain/drying",
+    "S14 stock/boost consumption",
+    "S18 revive",
+    "S19/S20 final art"
+  ]
+}

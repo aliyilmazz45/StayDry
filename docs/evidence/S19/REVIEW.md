@@ -1,0 +1,3 @@
+# S19 inceleme kaydı
+
+Taze salt okunur reviewer: review_s19. Kaynak değişikliği/test/Unity işlemi yapmadı. Tek P2 bulgu: CharacterPresentation disable sırasında RunStarted kaçırırsa impactUntil eski koşunun aktif saatinde kalıyor. Yeni koşu sunumu uzun süre WetReaction seçebiliyordu. ReenableAfterMissedNewRunClearsOldImpactPose testi RED; observedRun karşılaştırmasıyla yeni kimlikte lane/impact zamanları temizlendi. Final Play100/100,Edit329/329 geçti. İnceleme su avansı/aralık/Fan ertelemesi/kök hareketi/clock/pause/tutuşta başka önemli bulgu bildirmedi. Gerçek rig ve sekiz kıyafet ayrıca native kontrol edildi. Sanatsal kabul açık.

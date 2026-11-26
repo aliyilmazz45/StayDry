@@ -1,0 +1,591 @@
+[
+  {
+    "id": "VH01_Car",
+    "files": [
+      "Models_v01\\VH01_Car\\VH01_Car.blend",
+      "Models_v01\\VH01_Car\\VH01_Car.fbx",
+      "Models_v01\\VH01_Car\\VH01_Car.glb",
+      "Models_v01\\VH01_Car\\VH01_Car_preview.png"
+    ],
+    "meshObjects": 31,
+    "triangles": 5678,
+    "dimensionsMeters": [
+      1.936000108718872,
+      3.375,
+      1.5749999284744263
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Stylized authored first-pass vehicle. Separate wheel transforms; visual only, no gameplay script."
+  },
+  {
+    "id": "VH02_Minibus",
+    "files": [
+      "Models_v01\\VH02_Minibus\\VH02_Minibus.blend",
+      "Models_v01\\VH02_Minibus\\VH02_Minibus.fbx",
+      "Models_v01\\VH02_Minibus\\VH02_Minibus.glb",
+      "Models_v01\\VH02_Minibus\\VH02_Minibus_preview.png"
+    ],
+    "meshObjects": 40,
+    "triangles": 7896,
+    "dimensionsMeters": [
+      2.2799999713897705,
+      5.291500091552734,
+      2.6399998664855957
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Stylized authored first-pass vehicle. Separate wheel transforms; visual only, no gameplay script."
+  },
+  {
+    "id": "VH03_Motorcycle_Rider",
+    "files": [
+      "Models_v01\\VH03_Motorcycle_Rider\\VH03_Motorcycle_Rider.blend",
+      "Models_v01\\VH03_Motorcycle_Rider\\VH03_Motorcycle_Rider.fbx",
+      "Models_v01\\VH03_Motorcycle_Rider\\VH03_Motorcycle_Rider.glb",
+      "Models_v01\\VH03_Motorcycle_Rider\\VH03_Motorcycle_Rider_preview.png"
+    ],
+    "meshObjects": 29,
+    "triangles": 9800,
+    "dimensionsMeters": [
+      0.6699999570846558,
+      1.8399999141693115,
+      1.6800000667572021
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Motorcycle plus separate decorative rider pieces; no rider rig."
+  },
+  {
+    "id": "IT03_Fan",
+    "files": [
+      "Models_v01\\IT03_Fan\\IT03_Fan.blend",
+      "Models_v01\\IT03_Fan\\IT03_Fan.fbx",
+      "Models_v01\\IT03_Fan\\IT03_Fan.glb",
+      "Models_v01\\IT03_Fan\\IT03_Fan_preview.png"
+    ],
+    "meshObjects": 24,
+    "triangles": 7792,
+    "dimensionsMeters": [
+      0.6840000152587891,
+      0.36000001430511475,
+      1.002000093460083
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "IT01_Coin",
+    "files": [
+      "Models_v01\\IT01_Coin\\IT01_Coin.blend",
+      "Models_v01\\IT01_Coin\\IT01_Coin.fbx",
+      "Models_v01\\IT01_Coin\\IT01_Coin.glb",
+      "Models_v01\\IT01_Coin\\IT01_Coin_preview.png"
+    ],
+    "meshObjects": 3,
+    "triangles": 1660,
+    "dimensionsMeters": [
+      0.4399999976158142,
+      0.08400003612041473,
+      0.44000008702278137
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "IT02_Diamond",
+    "files": [
+      "Models_v01\\IT02_Diamond\\IT02_Diamond.blend",
+      "Models_v01\\IT02_Diamond\\IT02_Diamond.fbx",
+      "Models_v01\\IT02_Diamond\\IT02_Diamond.glb",
+      "Models_v01\\IT02_Diamond\\IT02_Diamond_preview.png"
+    ],
+    "meshObjects": 1,
+    "triangles": 30,
+    "dimensionsMeters": [
+      0.4000000059604645,
+      0.4000000059604645,
+      0.3199999928474426
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "RD_Asphalt",
+    "files": [
+      "Models_v01\\RD_Asphalt\\RD_Asphalt.blend",
+      "Models_v01\\RD_Asphalt\\RD_Asphalt.fbx",
+      "Models_v01\\RD_Asphalt\\RD_Asphalt.glb",
+      "Models_v01\\RD_Asphalt\\RD_Asphalt_preview.png"
+    ],
+    "meshObjects": 3,
+    "triangles": 564,
+    "dimensionsMeters": [
+      3.200000047683716,
+      4.0,
+      0.11800000071525574
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Visual module. Collider and spawn rules are attached to parent prefab later."
+  },
+  {
+    "id": "RD_Walkway",
+    "files": [
+      "Models_v01\\RD_Walkway\\RD_Walkway.blend",
+      "Models_v01\\RD_Walkway\\RD_Walkway.fbx",
+      "Models_v01\\RD_Walkway\\RD_Walkway.glb",
+      "Models_v01\\RD_Walkway\\RD_Walkway_preview.png"
+    ],
+    "meshObjects": 49,
+    "triangles": 9212,
+    "dimensionsMeters": [
+      3.5999999046325684,
+      4.0,
+      0.18950000405311584
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Visual module. Collider and spawn rules are attached to parent prefab later."
+  },
+  {
+    "id": "RD_CurbStraight",
+    "files": [
+      "Models_v01\\RD_CurbStraight\\RD_CurbStraight.blend",
+      "Models_v01\\RD_CurbStraight\\RD_CurbStraight.fbx",
+      "Models_v01\\RD_CurbStraight\\RD_CurbStraight.glb",
+      "Models_v01\\RD_CurbStraight\\RD_CurbStraight_preview.png"
+    ],
+    "meshObjects": 1,
+    "triangles": 188,
+    "dimensionsMeters": [
+      0.2199999988079071,
+      1.0,
+      0.18000000715255737
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Visual module. Collider and spawn rules are attached to parent prefab later."
+  },
+  {
+    "id": "RD_CurbInner",
+    "files": [
+      "Models_v01\\RD_CurbInner\\RD_CurbInner.blend",
+      "Models_v01\\RD_CurbInner\\RD_CurbInner.fbx",
+      "Models_v01\\RD_CurbInner\\RD_CurbInner.glb",
+      "Models_v01\\RD_CurbInner\\RD_CurbInner_preview.png"
+    ],
+    "meshObjects": 2,
+    "triangles": 376,
+    "dimensionsMeters": [
+      1.0,
+      1.0,
+      0.18000000715255737
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Visual module. Collider and spawn rules are attached to parent prefab later."
+  },
+  {
+    "id": "RD_CurbOuter",
+    "files": [
+      "Models_v01\\RD_CurbOuter\\RD_CurbOuter.blend",
+      "Models_v01\\RD_CurbOuter\\RD_CurbOuter.fbx",
+      "Models_v01\\RD_CurbOuter\\RD_CurbOuter.glb",
+      "Models_v01\\RD_CurbOuter\\RD_CurbOuter_preview.png"
+    ],
+    "meshObjects": 2,
+    "triangles": 376,
+    "dimensionsMeters": [
+      1.0,
+      1.0,
+      0.18000000715255737
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Visual module. Collider and spawn rules are attached to parent prefab later."
+  },
+  {
+    "id": "RD_CurbEnd",
+    "files": [
+      "Models_v01\\RD_CurbEnd\\RD_CurbEnd.blend",
+      "Models_v01\\RD_CurbEnd\\RD_CurbEnd.fbx",
+      "Models_v01\\RD_CurbEnd\\RD_CurbEnd.glb",
+      "Models_v01\\RD_CurbEnd\\RD_CurbEnd_preview.png"
+    ],
+    "meshObjects": 1,
+    "triangles": 188,
+    "dimensionsMeters": [
+      0.2199999988079071,
+      1.0,
+      0.18000000715255737
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Visual module. Collider and spawn rules are attached to parent prefab later."
+  },
+  {
+    "id": "RD_Gutter",
+    "files": [
+      "Models_v01\\RD_Gutter\\RD_Gutter.blend",
+      "Models_v01\\RD_Gutter\\RD_Gutter.fbx",
+      "Models_v01\\RD_Gutter\\RD_Gutter.glb",
+      "Models_v01\\RD_Gutter\\RD_Gutter_preview.png"
+    ],
+    "meshObjects": 1,
+    "triangles": 188,
+    "dimensionsMeters": [
+      0.25,
+      1.0,
+      0.03999999910593033
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Visual module. Collider and spawn rules are attached to parent prefab later."
+  },
+  {
+    "id": "RD_Drain",
+    "files": [
+      "Models_v01\\RD_Drain\\RD_Drain.blend",
+      "Models_v01\\RD_Drain\\RD_Drain.fbx",
+      "Models_v01\\RD_Drain\\RD_Drain.glb",
+      "Models_v01\\RD_Drain\\RD_Drain_preview.png"
+    ],
+    "meshObjects": 8,
+    "triangles": 1504,
+    "dimensionsMeters": [
+      0.47999998927116394,
+      0.699999988079071,
+      0.08449999988079071
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Visual module. Collider and spawn rules are attached to parent prefab later."
+  },
+  {
+    "id": "RD_Puddle1",
+    "files": [
+      "Models_v01\\RD_Puddle1\\RD_Puddle1.blend",
+      "Models_v01\\RD_Puddle1\\RD_Puddle1.fbx",
+      "Models_v01\\RD_Puddle1\\RD_Puddle1.glb",
+      "Models_v01\\RD_Puddle1\\RD_Puddle1_preview.png"
+    ],
+    "meshObjects": 1,
+    "triangles": 36,
+    "dimensionsMeters": [
+      1.6755203008651733,
+      2.216610908508301,
+      0.0009999996982514858
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Visual module. Collider and spawn rules are attached to parent prefab later."
+  },
+  {
+    "id": "RD_Puddle2",
+    "files": [
+      "Models_v01\\RD_Puddle2\\RD_Puddle2.blend",
+      "Models_v01\\RD_Puddle2\\RD_Puddle2.fbx",
+      "Models_v01\\RD_Puddle2\\RD_Puddle2.glb",
+      "Models_v01\\RD_Puddle2\\RD_Puddle2_preview.png"
+    ],
+    "meshObjects": 1,
+    "triangles": 36,
+    "dimensionsMeters": [
+      1.732928991317749,
+      2.194167137145996,
+      0.0009999996982514858
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Visual module. Collider and spawn rules are attached to parent prefab later."
+  },
+  {
+    "id": "RD_Puddle3",
+    "files": [
+      "Models_v01\\RD_Puddle3\\RD_Puddle3.blend",
+      "Models_v01\\RD_Puddle3\\RD_Puddle3.fbx",
+      "Models_v01\\RD_Puddle3\\RD_Puddle3.glb",
+      "Models_v01\\RD_Puddle3\\RD_Puddle3_preview.png"
+    ],
+    "meshObjects": 1,
+    "triangles": 36,
+    "dimensionsMeters": [
+      1.6218180656433105,
+      2.225926399230957,
+      0.0009999996982514858
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Visual module. Collider and spawn rules are attached to parent prefab later."
+  },
+  {
+    "id": "EN_House_01",
+    "files": [
+      "Models_v01\\EN_House_01\\EN_House_01.blend",
+      "Models_v01\\EN_House_01\\EN_House_01.fbx",
+      "Models_v01\\EN_House_01\\EN_House_01.glb",
+      "Models_v01\\EN_House_01\\EN_House_01_preview.png"
+    ],
+    "meshObjects": 39,
+    "triangles": 7204,
+    "dimensionsMeters": [
+      4.0,
+      1.8050000667572021,
+      7.360000133514404
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "EN_House_02",
+    "files": [
+      "Models_v01\\EN_House_02\\EN_House_02.blend",
+      "Models_v01\\EN_House_02\\EN_House_02.fbx",
+      "Models_v01\\EN_House_02\\EN_House_02.glb",
+      "Models_v01\\EN_House_02\\EN_House_02_preview.png"
+    ],
+    "meshObjects": 39,
+    "triangles": 7204,
+    "dimensionsMeters": [
+      4.0,
+      1.8050000667572021,
+      7.360000133514404
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "EN_House_03",
+    "files": [
+      "Models_v01\\EN_House_03\\EN_House_03.blend",
+      "Models_v01\\EN_House_03\\EN_House_03.fbx",
+      "Models_v01\\EN_House_03\\EN_House_03.glb",
+      "Models_v01\\EN_House_03\\EN_House_03_preview.png"
+    ],
+    "meshObjects": 39,
+    "triangles": 7204,
+    "dimensionsMeters": [
+      4.0,
+      1.8050000667572021,
+      7.360000133514404
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "EN_Shop_01",
+    "files": [
+      "Models_v01\\EN_Shop_01\\EN_Shop_01.blend",
+      "Models_v01\\EN_Shop_01\\EN_Shop_01.fbx",
+      "Models_v01\\EN_Shop_01\\EN_Shop_01.glb",
+      "Models_v01\\EN_Shop_01\\EN_Shop_01_preview.png"
+    ],
+    "meshObjects": 46,
+    "triangles": 8520,
+    "dimensionsMeters": [
+      4.0,
+      2.5325000286102295,
+      5.760000228881836
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "EN_Shop_02",
+    "files": [
+      "Models_v01\\EN_Shop_02\\EN_Shop_02.blend",
+      "Models_v01\\EN_Shop_02\\EN_Shop_02.fbx",
+      "Models_v01\\EN_Shop_02\\EN_Shop_02.glb",
+      "Models_v01\\EN_Shop_02\\EN_Shop_02_preview.png"
+    ],
+    "meshObjects": 46,
+    "triangles": 8520,
+    "dimensionsMeters": [
+      4.0,
+      2.5325000286102295,
+      5.760000228881836
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "EN_Lamp",
+    "files": [
+      "Models_v01\\EN_Lamp\\EN_Lamp.blend",
+      "Models_v01\\EN_Lamp\\EN_Lamp.fbx",
+      "Models_v01\\EN_Lamp\\EN_Lamp.glb",
+      "Models_v01\\EN_Lamp\\EN_Lamp_preview.png"
+    ],
+    "meshObjects": 8,
+    "triangles": 656,
+    "dimensionsMeters": [
+      0.6200000047683716,
+      0.6200000047683716,
+      3.2299997806549072
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "EN_Bench",
+    "files": [
+      "Models_v01\\EN_Bench\\EN_Bench.blend",
+      "Models_v01\\EN_Bench\\EN_Bench.fbx",
+      "Models_v01\\EN_Bench\\EN_Bench.glb",
+      "Models_v01\\EN_Bench\\EN_Bench_preview.png"
+    ],
+    "meshObjects": 13,
+    "triangles": 2220,
+    "dimensionsMeters": [
+      1.600000023841858,
+      0.5649999976158142,
+      1.100000023841858
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "EN_Bin",
+    "files": [
+      "Models_v01\\EN_Bin\\EN_Bin.blend",
+      "Models_v01\\EN_Bin\\EN_Bin.fbx",
+      "Models_v01\\EN_Bin\\EN_Bin.glb",
+      "Models_v01\\EN_Bin\\EN_Bin_preview.png"
+    ],
+    "meshObjects": 3,
+    "triangles": 840,
+    "dimensionsMeters": [
+      0.550000011920929,
+      0.550000011920929,
+      0.7200000286102295
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "EN_Planter",
+    "files": [
+      "Models_v01\\EN_Planter\\EN_Planter.blend",
+      "Models_v01\\EN_Planter\\EN_Planter.fbx",
+      "Models_v01\\EN_Planter\\EN_Planter.glb",
+      "Models_v01\\EN_Planter\\EN_Planter_preview.png"
+    ],
+    "meshObjects": 5,
+    "triangles": 1912,
+    "dimensionsMeters": [
+      0.5400000214576721,
+      0.5400000214576721,
+      1.159999966621399
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "EN_Door",
+    "files": [
+      "Models_v01\\EN_Door\\EN_Door.blend",
+      "Models_v01\\EN_Door\\EN_Door.fbx",
+      "Models_v01\\EN_Door\\EN_Door.glb",
+      "Models_v01\\EN_Door\\EN_Door_preview.png"
+    ],
+    "meshObjects": 5,
+    "triangles": 828,
+    "dimensionsMeters": [
+      1.399999976158142,
+      0.5850000381469727,
+      2.359999895095825
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "EN_Window",
+    "files": [
+      "Models_v01\\EN_Window\\EN_Window.blend",
+      "Models_v01\\EN_Window\\EN_Window.fbx",
+      "Models_v01\\EN_Window\\EN_Window.glb",
+      "Models_v01\\EN_Window\\EN_Window_preview.png"
+    ],
+    "meshObjects": 5,
+    "triangles": 940,
+    "dimensionsMeters": [
+      1.0299999713897705,
+      0.32999998331069946,
+      1.4299999475479126
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "EN_Sign",
+    "files": [
+      "Models_v01\\EN_Sign\\EN_Sign.blend",
+      "Models_v01\\EN_Sign\\EN_Sign.fbx",
+      "Models_v01\\EN_Sign\\EN_Sign.glb",
+      "Models_v01\\EN_Sign\\EN_Sign_preview.png"
+    ],
+    "meshObjects": 1,
+    "triangles": 188,
+    "dimensionsMeters": [
+      1.7999999523162842,
+      0.11999999731779099,
+      0.6000000238418579
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "EN_Awning",
+    "files": [
+      "Models_v01\\EN_Awning\\EN_Awning.blend",
+      "Models_v01\\EN_Awning\\EN_Awning.fbx",
+      "Models_v01\\EN_Awning\\EN_Awning.glb",
+      "Models_v01\\EN_Awning\\EN_Awning_preview.png"
+    ],
+    "meshObjects": 8,
+    "triangles": 1504,
+    "dimensionsMeters": [
+      2.0,
+      0.8999999761581421,
+      0.06999999284744263
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": ""
+  },
+  {
+    "id": "FX_SplashSculpt",
+    "files": [
+      "Models_v01\\FX_SplashSculpt\\FX_SplashSculpt.blend",
+      "Models_v01\\FX_SplashSculpt\\FX_SplashSculpt.fbx",
+      "Models_v01\\FX_SplashSculpt\\FX_SplashSculpt.glb",
+      "Models_v01\\FX_SplashSculpt\\FX_SplashSculpt_preview.png"
+    ],
+    "meshObjects": 15,
+    "triangles": 13680,
+    "dimensionsMeters": [
+      1.6281614303588867,
+      0.5820000171661377,
+      1.3250406980514526
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Editable visual splash motif; not a validated particle system or hitbox."
+  }
+]

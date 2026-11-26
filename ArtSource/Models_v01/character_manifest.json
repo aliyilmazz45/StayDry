@@ -1,0 +1,294 @@
+[
+  {
+    "id": "CL01_Raincoat",
+    "files": [
+      "Models_v01\\CL01_Raincoat\\CL01_Raincoat.blend",
+      "Models_v01\\CL01_Raincoat\\CL01_Raincoat.blend1",
+      "Models_v01\\CL01_Raincoat\\CL01_Raincoat.fbx",
+      "Models_v01\\CL01_Raincoat\\CL01_Raincoat.glb",
+      "Models_v01\\CL01_Raincoat\\CL01_Raincoat_preview.png"
+    ],
+    "meshObjects": 5,
+    "triangles": 20250,
+    "dimensionsMeters": [
+      1.0668232440948486,
+      0.32366856932640076,
+      0.6806433200836182
+    ],
+    "rigged": true,
+    "stage": "MODELED_V01",
+    "notes": "Shares CH_A rig and bind positions. Independently replaceable equipment."
+  },
+  {
+    "id": "CL02_Boots",
+    "files": [
+      "Models_v01\\CL02_Boots\\CL02_Boots.blend",
+      "Models_v01\\CL02_Boots\\CL02_Boots.blend1",
+      "Models_v01\\CL02_Boots\\CL02_Boots.fbx",
+      "Models_v01\\CL02_Boots\\CL02_Boots.glb",
+      "Models_v01\\CL02_Boots\\CL02_Boots_preview.png"
+    ],
+    "meshObjects": 8,
+    "triangles": 3640,
+    "dimensionsMeters": [
+      0.38399994373321533,
+      0.35099995136260986,
+      0.40379998087882996
+    ],
+    "rigged": true,
+    "stage": "MODELED_V01",
+    "notes": "Shares CH_A rig and bind positions. Independently replaceable equipment."
+  },
+  {
+    "id": "CL03_Cap",
+    "files": [
+      "Models_v01\\CL03_Cap\\CL03_Cap.blend",
+      "Models_v01\\CL03_Cap\\CL03_Cap.blend1",
+      "Models_v01\\CL03_Cap\\CL03_Cap.fbx",
+      "Models_v01\\CL03_Cap\\CL03_Cap.glb",
+      "Models_v01\\CL03_Cap\\CL03_Cap_preview.png"
+    ],
+    "meshObjects": 4,
+    "triangles": 2268,
+    "dimensionsMeters": [
+      0.3599998950958252,
+      0.42905741930007935,
+      0.1659998893737793
+    ],
+    "rigged": true,
+    "stage": "MODELED_V01",
+    "notes": "Shares CH_A rig and bind positions. Independently replaceable equipment."
+  },
+  {
+    "id": "UM01_UmbrellaOpen",
+    "files": [
+      "Models_v01\\UM01_UmbrellaOpen\\UM01_UmbrellaOpen.blend",
+      "Models_v01\\UM01_UmbrellaOpen\\UM01_UmbrellaOpen.blend1",
+      "Models_v01\\UM01_UmbrellaOpen\\UM01_UmbrellaOpen.fbx",
+      "Models_v01\\UM01_UmbrellaOpen\\UM01_UmbrellaOpen.glb",
+      "Models_v01\\UM01_UmbrellaOpen\\UM01_UmbrellaOpen_preview.png"
+    ],
+    "meshObjects": 27,
+    "triangles": 14588,
+    "dimensionsMeters": [
+      1.2999999523162842,
+      1.2999999523162842,
+      1.0665788650512695
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Separate canopy, shaft and handle. Grip point retained as custom metadata."
+  },
+  {
+    "id": "UM02_UmbrellaClosed",
+    "files": [
+      "Models_v01\\UM02_UmbrellaClosed\\UM02_UmbrellaClosed.blend",
+      "Models_v01\\UM02_UmbrellaClosed\\UM02_UmbrellaClosed.blend1",
+      "Models_v01\\UM02_UmbrellaClosed\\UM02_UmbrellaClosed.fbx",
+      "Models_v01\\UM02_UmbrellaClosed\\UM02_UmbrellaClosed.glb",
+      "Models_v01\\UM02_UmbrellaClosed\\UM02_UmbrellaClosed_preview.png"
+    ],
+    "meshObjects": 12,
+    "triangles": 2364,
+    "dimensionsMeters": [
+      0.1594071090221405,
+      0.10400000214576721,
+      1.0665788650512695
+    ],
+    "rigged": false,
+    "stage": "MODELED_V01",
+    "notes": "Separate canopy, shaft and handle. Grip point retained as custom metadata."
+  },
+  {
+    "id": "CH04_01",
+    "files": [
+      "Models_v01\\CH04_01\\CH04_01.blend",
+      "Models_v01\\CH04_01\\CH04_01.blend1",
+      "Models_v01\\CH04_01\\CH04_01.fbx",
+      "Models_v01\\CH04_01\\CH04_01.glb",
+      "Models_v01\\CH04_01\\CH04_01_preview.png",
+      "Models_v01\\CH04_01\\CH04_01_Wet025.png",
+      "Models_v01\\CH04_01\\CH04_01_Wet050.png",
+      "Models_v01\\CH04_01\\CH04_01_Wet075.png",
+      "Models_v01\\CH04_01\\CH04_01_Wet100.png"
+    ],
+    "meshObjects": 1,
+    "triangles": 24000,
+    "dimensionsMeters": [
+      1.0955092906951904,
+      0.3475900888442993,
+      1.8500019311904907
+    ],
+    "rigged": true,
+    "stage": "MODELED_V01",
+    "notes": "Image-derived body plus authored separate garments; shared rig, basic weights. Projection and cloth fit still first-pass."
+  },
+  {
+    "id": "CH04_02",
+    "files": [
+      "Models_v01\\CH04_02\\CH04_02.blend",
+      "Models_v01\\CH04_02\\CH04_02.blend1",
+      "Models_v01\\CH04_02\\CH04_02.fbx",
+      "Models_v01\\CH04_02\\CH04_02.glb",
+      "Models_v01\\CH04_02\\CH04_02_preview.png",
+      "Models_v01\\CH04_02\\CH04_02_Wet025.png",
+      "Models_v01\\CH04_02\\CH04_02_Wet050.png",
+      "Models_v01\\CH04_02\\CH04_02_Wet075.png",
+      "Models_v01\\CH04_02\\CH04_02_Wet100.png"
+    ],
+    "meshObjects": 5,
+    "triangles": 24765,
+    "dimensionsMeters": [
+      1.0955092906951904,
+      0.4479166567325592,
+      1.9140019416809082
+    ],
+    "rigged": true,
+    "stage": "MODELED_V01",
+    "notes": "Image-derived body plus authored separate garments; shared rig, basic weights. Projection and cloth fit still first-pass."
+  },
+  {
+    "id": "CH04_03",
+    "files": [
+      "Models_v01\\CH04_03\\CH04_03.blend",
+      "Models_v01\\CH04_03\\CH04_03.blend1",
+      "Models_v01\\CH04_03\\CH04_03.fbx",
+      "Models_v01\\CH04_03\\CH04_03.glb",
+      "Models_v01\\CH04_03\\CH04_03_preview.png",
+      "Models_v01\\CH04_03\\CH04_03_Wet025.png",
+      "Models_v01\\CH04_03\\CH04_03_Wet050.png",
+      "Models_v01\\CH04_03\\CH04_03_Wet075.png",
+      "Models_v01\\CH04_03\\CH04_03_Wet100.png"
+    ],
+    "meshObjects": 6,
+    "triangles": 36903,
+    "dimensionsMeters": [
+      1.0955092906951904,
+      0.3475900888442993,
+      1.8500019311904907
+    ],
+    "rigged": true,
+    "stage": "MODELED_V01",
+    "notes": "Image-derived body plus authored separate garments; shared rig, basic weights. Projection and cloth fit still first-pass."
+  },
+  {
+    "id": "CH04_04",
+    "files": [
+      "Models_v01\\CH04_04\\CH04_04.blend",
+      "Models_v01\\CH04_04\\CH04_04.blend1",
+      "Models_v01\\CH04_04\\CH04_04.fbx",
+      "Models_v01\\CH04_04\\CH04_04.glb",
+      "Models_v01\\CH04_04\\CH04_04_preview.png",
+      "Models_v01\\CH04_04\\CH04_04_Wet025.png",
+      "Models_v01\\CH04_04\\CH04_04_Wet050.png",
+      "Models_v01\\CH04_04\\CH04_04_Wet075.png",
+      "Models_v01\\CH04_04\\CH04_04_Wet100.png"
+    ],
+    "meshObjects": 9,
+    "triangles": 22861,
+    "dimensionsMeters": [
+      1.0955092906951904,
+      0.415859192609787,
+      1.8509999513626099
+    ],
+    "rigged": true,
+    "stage": "MODELED_V01",
+    "notes": "Image-derived body plus authored separate garments; shared rig, basic weights. Projection and cloth fit still first-pass."
+  },
+  {
+    "id": "CH04_05",
+    "files": [
+      "Models_v01\\CH04_05\\CH04_05.blend",
+      "Models_v01\\CH04_05\\CH04_05.blend1",
+      "Models_v01\\CH04_05\\CH04_05.fbx",
+      "Models_v01\\CH04_05\\CH04_05.glb",
+      "Models_v01\\CH04_05\\CH04_05_preview.png",
+      "Models_v01\\CH04_05\\CH04_05_Wet025.png",
+      "Models_v01\\CH04_05\\CH04_05_Wet050.png",
+      "Models_v01\\CH04_05\\CH04_05_Wet075.png",
+      "Models_v01\\CH04_05\\CH04_05_Wet100.png"
+    ],
+    "meshObjects": 10,
+    "triangles": 37668,
+    "dimensionsMeters": [
+      1.0955092906951904,
+      0.4479166567325592,
+      1.9140019416809082
+    ],
+    "rigged": true,
+    "stage": "MODELED_V01",
+    "notes": "Image-derived body plus authored separate garments; shared rig, basic weights. Projection and cloth fit still first-pass."
+  },
+  {
+    "id": "CH04_06",
+    "files": [
+      "Models_v01\\CH04_06\\CH04_06.blend",
+      "Models_v01\\CH04_06\\CH04_06.blend1",
+      "Models_v01\\CH04_06\\CH04_06.fbx",
+      "Models_v01\\CH04_06\\CH04_06.glb",
+      "Models_v01\\CH04_06\\CH04_06_preview.png",
+      "Models_v01\\CH04_06\\CH04_06_Wet025.png",
+      "Models_v01\\CH04_06\\CH04_06_Wet050.png",
+      "Models_v01\\CH04_06\\CH04_06_Wet075.png",
+      "Models_v01\\CH04_06\\CH04_06_Wet100.png"
+    ],
+    "meshObjects": 13,
+    "triangles": 23626,
+    "dimensionsMeters": [
+      1.0955092906951904,
+      0.4479166567325592,
+      1.9149999618530273
+    ],
+    "rigged": true,
+    "stage": "MODELED_V01",
+    "notes": "Image-derived body plus authored separate garments; shared rig, basic weights. Projection and cloth fit still first-pass."
+  },
+  {
+    "id": "CH04_07",
+    "files": [
+      "Models_v01\\CH04_07\\CH04_07.blend",
+      "Models_v01\\CH04_07\\CH04_07.blend1",
+      "Models_v01\\CH04_07\\CH04_07.fbx",
+      "Models_v01\\CH04_07\\CH04_07.glb",
+      "Models_v01\\CH04_07\\CH04_07_preview.png",
+      "Models_v01\\CH04_07\\CH04_07_Wet025.png",
+      "Models_v01\\CH04_07\\CH04_07_Wet050.png",
+      "Models_v01\\CH04_07\\CH04_07_Wet075.png",
+      "Models_v01\\CH04_07\\CH04_07_Wet100.png"
+    ],
+    "meshObjects": 14,
+    "triangles": 35764,
+    "dimensionsMeters": [
+      1.0955092906951904,
+      0.415859192609787,
+      1.8509999513626099
+    ],
+    "rigged": true,
+    "stage": "MODELED_V01",
+    "notes": "Image-derived body plus authored separate garments; shared rig, basic weights. Projection and cloth fit still first-pass."
+  },
+  {
+    "id": "CH04_08",
+    "files": [
+      "Models_v01\\CH04_08\\CH04_08.blend",
+      "Models_v01\\CH04_08\\CH04_08.blend1",
+      "Models_v01\\CH04_08\\CH04_08.fbx",
+      "Models_v01\\CH04_08\\CH04_08.glb",
+      "Models_v01\\CH04_08\\CH04_08_preview.png",
+      "Models_v01\\CH04_08\\CH04_08_Wet025.png",
+      "Models_v01\\CH04_08\\CH04_08_Wet050.png",
+      "Models_v01\\CH04_08\\CH04_08_Wet075.png",
+      "Models_v01\\CH04_08\\CH04_08_Wet100.png"
+    ],
+    "meshObjects": 18,
+    "triangles": 36529,
+    "dimensionsMeters": [
+      1.0955092906951904,
+      0.4479166567325592,
+      1.9149999618530273
+    ],
+    "rigged": true,
+    "stage": "MODELED_V01",
+    "notes": "Image-derived body plus authored separate garments; shared rig, basic weights. Projection and cloth fit still first-pass."
+  }
+]

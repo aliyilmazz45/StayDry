@@ -1,0 +1,13 @@
+using System;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using StayDry.Health;
+using StayDry.Run;
+using StayDry.Runner;
+using StayDry.Input;
+var health=UnityEngine.Object.FindAnyObjectByType<RunHealthController>();var session=UnityEngine.Object.FindAnyObjectByType<RunSessionController>();var runner=UnityEngine.Object.FindAnyObjectByType<RunnerController>();var input=UnityEngine.Object.FindAnyObjectByType<RunInputRouter>();var hud=UnityEngine.Object.FindAnyObjectByType<HealthHudView>();
+var so=new SerializedObject(hud);
+string Text(string field)=>((UnityEngine.UI.Text)so.FindProperty(field).objectReferenceValue).text;
+var overlay=(GameObject)so.FindProperty("lossOverlay").objectReferenceValue;var fill=(RectTransform)so.FindProperty("fill").objectReferenceValue;
+return new{state=session.Session.State.ToString(),health=health.State.Current,capacity=health.State.Capacity,wetness=health.State.Wetness01,healthLabel=Text("healthText"),wetnessLabel=Text("wetnessText"),fill=fill.anchorMax.x,overlay=overlay.activeSelf,title=Text("lossTitle"),body=Text("lossBody"),inputActive=input.State.Active,time=session.Session.ActiveSeconds,distance=runner.Motion.Distance,score=runner.Motion.FurthestDistance,healthRunMatches=health.RunId==session.Session.RunId};

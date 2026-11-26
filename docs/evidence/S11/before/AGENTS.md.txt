@@ -1,0 +1,119 @@
+# Kuru Kal proje çalışma kuralları
+
+- Bu projede kullanıcı AI yardımıyla oyunu üretir. Ayrı ders programı, kurs veya kullanıcının elle kod yazması gereken ödevler verme. Gerekli kodu, sahneyi ve ayarları uygula; yapılanı kısa ve anlaşılır açıkla.
+- Her yeni oturumda önce `PROJE_PLANI.md` dosyasını oku. Oyun şartnamesi, görev sırası ve kalıcı ilerleme kaydı oradadır.
+- “Sırada ne var?”, “devam” ve “sonraki adım” isteklerinde ilerleme kaydını ve gerçek proje dosyalarını kontrol et; bağımlılıkları tamamlanmış ilk bitmemiş görevi ele al. Kullanıcı sadece bilgi isterse uygulama yapma.
+- İlk görev S00'dır: Temple Run, Subway Surfers ve Minion Rush için kanıta dayalı tersine mühendislik ve oyuncu geri dönüşü analizi. Ayrıntılı araştırma talimatı ana plandadır.
+- Uygun hedef dosyası veya çalışma zamanı kanıtı bulunduğunda kurulu `reverse-engineer-anything` becerisini kullan. Kaynak, APK veya araç yokken kapalı algoritmayı çıkarmış gibi konuşma; gözlem, çıkarım ve bilinmeyeni ayır.
+- Unity işi öncesinde mevcut Unity beceri indeksini ve ilgili rehberi kullan. Gerçek editör ve paket sürümünü oku; tahminle sürüm yükseltme.
+- Mevcut Unity projesi varsa onu sürdür. Yoksa S01'de uygun proje kur. Kullanıcının başka projesini, dosyalarını veya ayarlarını üzerine yazma.
+- Kilitli oyun kararlarını ana plandan uygula. Demo yalnızca sonsuz koşudur; bölüm, challenge, multiplayer veya gerçek ödeme sistemi ekleme.
+- `denge-ayarlari.json` ilk ayarların makine okunabilir kopyasıdır. Kural değişikliği olursa ana planla birlikte güncelle. Sayısal önerileri ölçümle ayarla; kilitli kuralları sessizce değiştirme.
+- Kod, Inspector bağlantısı, sahne ve prefab birlikte çalışan sonuç oluşturmalı. Derlemeden veya gerçekten koşmadan test edildiğini söyleme.
+- Davranışa uygun anlamlı kontrolleri tamamla. Yapılmayan cihaz/oynanış testini başarılı diye yazma; gerçek engeli kaydet.
+- Rutin ve geri alınabilir uygulama için tekrar izin isteme. Hesap/lisans, gerçek para, kamuya yayın veya kullanıcının yapması gereken fiziksel işlem gerekiyorsa somut ihtiyacı açıkla.
+- Her tamamlanan görevden sonra ana plandaki görev durumu, kanıt, sonraki görev ve oturum günlüğünü güncelle. Yalnızca plan yazılmış olması görevin uygulandığı anlamına gelmez.
+- Yarım kalan işi `IN_PROGRESS` bırak; gerçek engeli ve devam noktasını yaz. Sırayı hafızadan tahmin etme. Dosya ile gerçek proje çelişirse durumu uzlaştır ve kaydet.
+- Yanıt sonunda kısaca yapılan iş, doğrulama, kalan engel ve sonraki görev kimliğini belirt. Kullanıcıya yapılmamış işlemi olmuş gibi sunma.
+
+## 22 Kasım 2026 güncel devam kuralları
+
+- S00 tamamlandı; önce docs/REFERANS_ANALIZI.md ve ana plandaki gerçek ilerlemeyi oku. Sıradaki görevi güncel ilerleme kaydından seç; araştırmayı veya başlangıç dosyalarını baştan üretme.
+- Kullanıcı Unity projesini C:/Users/LENOVO/Desktop/Stay Dry/StayDry içinde oluşturdu; mevcut projeyi sürdür. S00 sırasında proje/kod oluşturulmamıştı; gelecekteki görevlerde ana planın ilerleme kaydını izle. Sonraki aktif belge kökü Stay Dry; Downloads/KuruKal-Yeni-Proje güncellenmiş teslim kopyasıdır.
+- Yeni kontrol: solda dört yönlü hareket controller'ı ve yine solda ayrı yatay sürüklemeli şemsiye barı. Geri hareket kısa mesafeyle sınırlı; eski swipe/yan basılı alanları ana kontrol olarak geri getirme. Kesin offset/hız/bar eşiği değerleri kullanıcı kararı değil test önerisidir.
+- Sınırlı geri adımda aktif saat, trafik ve dalgalar geri sarılmaz. Skor en uzak ileri konumdur; aynı altın/dalga geri dönüşle tekrar işlenmez. Tüm hareket zarfında adalet denetlenir.
+- İki kontrolün de solda oluşunu telefonda erişim/çoklu dokunma açısından doğrula. Kullanıcı kararını sessizce sağ tarafa taşıma. Gerekli açıklamaları yapılan işin yanında ver; ayrı ders programı oluşturma.
+
+- S01 devam ediyor: özel GitHub reposu https://github.com/aliyilmazz45/StayDry.git bağlı, Git kökü üst Stay Dry, Unity kökü StayDry alt klasörü. Android build/cihaz doğrulaması yapılmadan S01 tamamlandı sayılmaz. Kanıt: docs/evidence/S01_PROJE_REPO.md.
+
+- 22 Kasım devam düzeltmesi: Kullanıcı iOS telefon kullandığını ve PC'de test istediğini belirtti. PC Play Mode başlangıç kontrolü geçti. S01 Android build/cihaz kontrolü ertelenmiş IN_PROGRESS işidir; belgelenmiş bağımlılık istisnasıyla sıradaki bağımsız uygulama S02'dir. Android kontrolünü tamamlandı sayma veya cihaz yokluğunda her devam isteğini aynı noktada durdurma. Kanıt: docs/evidence/S01_CODEX_PC.md.
+- Unity CLI'nin önerdiği resmi Codex entegrasyonu unity@unity-agent-plugin 0.1.10-beta kullanıcı isteğiyle kuruldu; her oturum yeniden kurma. Yeni kurulum sonraki Codex oturumunda yüklenir. Unity içindeki AI Assistant ayrı araçtır.
+
+- Model/prefab kuralı: PROJE_PLANI.md 15.1 bölümünü uygula. Davranış/fizik kökü ve VisualRoot ayrımı ilk prefablardan itibaren kurulmalı; karakter, kıyafet, araç ve modüler çevre görselleri sonra değiştirilebilmeli. S03 Player/StreetSegment ve VisualSlot uygulandı; S06/S08/S09 diğer davranış ailelerinde, S19/S20 final sanatında aynı sözleşme doğrulanır.
+
+- Görsel üretim siparişleri için docs/GORSEL_MODEL_URETIM_REHBERI.md kullan. Sekiz kıyafet kombinasyonu ortak karakter/rig parçalarından oluşur; 0/25/50/75/100 ıslaklık çizimleri aynı modelin materyal referanslarıdır, ayrı mesh gerektirmez. Gelen AI çizim/3D dosyası rig/UV/pivot/lisans ve Unity uyumu incelenmeden hazır varlık sayılmaz. İlk seti doğrulamadan büyük üretim isteme.
+
+## S02 sonrası güncel devam
+
+- Kullanıcı mevcut modelleri geçici kullanmaya karar verdi; karakter/araç/sokak tasarımlarını şimdi yeniden üretme. S19/S20 final sanat düzeltmeleri ertelendi.
+- S02 tamamlandı. Sıradaki bağımsız uygulama S03; ana plan ve docs/evidence/S02_SAAT_DURUM.md kaydını esas al. Assets/StayDry/Scenes/RunLoop.unity ve Prefabs/SessionRoot.prefab mevcut; bunları sürdür, başlangıç sistemini yeniden oluşturma.
+- RunSession saf durum/saat sahibidir. Scene'de tek RunSessionController bulunur. Hareket/trafik/hasar/zorluk RunSessionController.Stepped içindeki ActiveDeltaSeconds kullanır; yeni bağımsız oyun saatleri ekleme. RunStarted yeni koşu kimliği ve tüketici sıfırlama sinyalidir. PhaseDeltaSeconds yalnız giriş/fan sunumu için; duraklama hepsini dondurur.
+- S03/S06/S08/S09 davranış kökleri sabit kalır; model referansları VisualRoot altında değişir. Collider, kamera hedefi, şemsiye pivotu ve segment uçları görselin çocuk adına/indeksine bağlanmaz. Yeni modelde rig/tutuş/pivot/ölçü uyumu ayrıca kontrol edilir.
+- RunLoop'taki S02CheckCanvas geçici test panelidir; final menü/para harcama veya gerçek fan-can sistemi değildir. S03'te geliştirme paneli korunabilir veya test amacıyla ayrılabilir; runtime oyun kurallarını UI içine taşıma.
+
+## S03 sonrası güncel devam
+
+- S03 DONE; sıradaki S04. RunLoop mevcut Player, CameraTarget, UmbrellaPivot, VisualSlot ve StreetSegment yapısıyla sürdürülür. S02CheckCanvas kapalı korunmuştur, S03PreviewCanvas geçici PC bilgisi verir. Başlangıcı veya modelleri yeniden üretme.
+- Hareketin tek sahibi RunnerController, verisi RunnerMotion'dır. S04 sol controller komutunu SetMoveInput'a bağlar; yeni pozisyon sahibi ekleme. RunnerKeyboardInput geçici PC köprüsüdür; boş klavye girdisi dokunmatik girdiyi ezmesin, kaynakları aynı komut sahibinde uzlaştır. Aynı pointer iki sol kontrolü birden yönetmez.
+- Mantıksal Distance/FurthestDistance origin'den bağımsız double değerlerdir; render koordinatı Distance-OriginDistance. Origin API mevcut; bütün dünya/segment/kamera koordinatlarını birlikte otomatik kaydırma S09 işi. Skoru transform.position.z'den yeniden hesaplama.
+- Kısa test sokağında 100m duraklama koruması vardır; bölüm/bitirme kuralı değildir. S09 sonsuz üretim geldiğinde kaldır. 3m/sn sabit temel hız S03 testidir; S11 rampası henüz uygulanmadı.
+- Sokak kaplamasının düzenlenebilir nested kaynağı StreetArtSource.prefab, ortak birleştirilmiş görünümü StreetArt.prefab. Görseli değiştirirken kalıcı yürünebilir collider ve Entry/Exit uçlarını koru; yeni sanatın üst yüzeyini y=0'a uyarla. Model binding kontrolü yalnız üretim/denetim araçlarındadır; runtime mesh adına/çocuk sırasına bağımlı değildir.
+
+## S04 sonrası güncel devam
+
+- S04 PC uygulaması DONE; sonraki S05. Mevcut RunLoop, RunInputRoot/RunInputRouter, LeftControlsCanvas ve Player'ın UmbrellaPivot altındaki UmbrellaRoot korunur. Soldaki iki kontrolü veya başlangıç sahnesini yeniden oluşturma.
+- Hareket girdisinin tek birleştiricisi RunInputRouter'dır. Klavye köprüsü inputRouter'a yazar; doğrudan RunnerController'a ikinci girdi döngüsü kurma. Her kanalda touch sahibinin önceliği vardır, aynı pointer iki kanalı sahiplenmez. Down/Drag/Up yalnız sol button olayını işler; Input System mouse button'ları aynı pointerId'yi paylaşır.
+- Pause/aşama/restart/focus/disable resetlerinden sonra eski Drag yeniden sahiplenemez; yeni Down gerekir. Klavye de nötr görmeden yeniden kurulmaz. ClearKeyboard yalnız klavye kaynağını temizler ve disarm eder; diğer parmağın şemsiye/move sahipliğini silmez.
+- UmbrellaAimView yalnız S04 yön/eğim sunumudur; koruma/5sn/bekleme uygulanmış sayılmaz. S06'da mekanik durum makinesi hazır/yanda/bekleme/forced-return durumunda görünümü yönetecek; raw input'a bağımsız ikinci koruma sahibi ekleme. S04 görüntüsünü S06 tamamlandı diye sunma.
+- Kontroller 540x960/360x800/320x960/960x540 PC Canvas boyutlarında solda, ayrı, safeArea içinde ve raycast hedefi doğru doğrulandı. Bu gerçek cihaz/ergonomi testi değildir. Fiziksel iki parmak ve sol el erişimi S01/S24 açık kontrolüdür; leftSideErgonomicsUnverified true kalır.
+
+## S05 sonrası güncel devam
+
+- S05 PC DONE; sıradaki S06. docs/evidence/S05_CAN_ISLANMA.md ve ana planı oku. Sağlık/HUD/RunLoop veya sanatı baştan üretme. Eski tarihli başlangıç notları güncel durum değildir.
+- Canın tek yazıcısı RunHealthController.ApplyDamage'dır; tüketiciler IReadOnlyHealth okur. Islaklık1-H/C'dir. Hasar yalnız Running'de işler; H0 Lost'u tetikler, yeni koşu100 can/0 ıslaklık verir. Otomatik yağmur/kuruma S12, stok bonusları S14, fan/elmas devamı S18 henüz yok.
+- HealthHud.prefab pause/hasar/kayıp/sonuç/restart zincirine bağlıdır. S03PreviewCanvas kapalı korunur. H/K ve sağ alt test düğmeleri yalnız development hasarıdır; gerçek trafik/yağmur diye sunma. LossOverlay kontrollerin üstünde raycast engelidir; router Lost sırasında pasiftir.
+- CharacterWetnessView VisualSlot değişimini dinler ve MaterialPropertyBlock ile ıslak görünümü yeni modele uygular. SharedMaterial varlıklarını değiştirme. Native MaterialPropertyBlock'u MonoBehaviour alan başlatıcısında oluşturma; Awake kullan. Bu sunum final ıslak doku/rig kalitesi değildir.
+- S06 mekanik şemsiye durumunu mevcut ortak RunStep üzerinden sürdür;5sn, yön değişiminde süreyi koruma, merkezden yeniden giriş ve ortak kullanım bazlı bekleme kurallarını uygula. UmbrellaAimView raw yön yerine bu durumu göstermeli. Sol iki kontrolü veya VisualRoot/collider/anchor sözleşmesini bozma.
+- Son kanıt58 EditMode +14 PlayMode; dört PC oranı ve gerçek sahne düğmesi çağrıları başarılı. Fiziksel telefon testi, Android build ve final sanat açık. S01'i veya S19/S20'yi tamamlanmış sayma. Yerel dosyalar commit/push edilmedi.
+
+## S06 sonrası güncel devam
+
+- S06 PC DONE; sıradaki S07 birikinti/dalga/tek hasar. docs/evidence/S06_SEMSIYE.md ve ana planı esas al. Kontrolleri, şemsiye sistemini veya sanatı baştan üretme.
+- UmbrellaController tek şemsiye mekanik sahibidir, saf UmbrellaState verisini IReadOnlyUmbrella olarak sunar. Yalnız ortak RunSessionController.Stepped aktif deltası ilerletir.5s kullanım/yön değişiminde toplam bütçe/ortak cooldown/forced dönüş/nötr yeniden giriş korunur. Pause/focus/input reset/disable beklemeyi ücretsiz silmez; yeni koşu kimliği resetler.
+- Koruma kaynağın sol/sağ tarafıyla State.SplashMultiplier(-1/+1) üzerinden sorgulanır; tam temel oran .30, %80 korumada .20. Ters yön1; overhead/cooldown BlocksRain=true. S07 filtreden geçen ham kaybı RunHealthController.ApplyDamage'a gönderir. Parçacık sayısı, mesh adı veya UI bu hesapların sahibi olamaz. Gerçek yağmur maliyeti S12 henüz yok; H/K test hasarı filtresiz ham geliştirme testidir.
+- Sürekli görsel açı şartını koru: controller.VisualAxis ortak step sonunda raw axis'i mekanik durumla sınırlar; UmbrellaAimView yalnız bunu gösterir. Koruma yönü eşiklidir, kısmi açı yeni hasar yüzdesi değildir. Cooldown/RequiresNeutral/reset'te VisualAxis0. Doğrudan EffectiveSide'ı ±50dereceye çevirmek eski P2 regresyonunu geri getirir.
+- Bar thumb'u girdi niyeti, caption gerçek hazır/yanda/bekle/merkeze getir durumudur. Koyu caption arka planı raycastTarget=false. Tek UmbrellaController mevcut Umbrella.prefab kökünde; TiltPivot/VisualRoot/VisualSlot ve kaynak view/controller bağı sabit, sahne bar/session/input override'ları bağlıdır.
+- S07 dalga kimliği ile tek vuruş denetimini sınırlı geri hareket ve şerit geçişi dahil kur. Kuru yoldaki araç hasar vermez; aktif birikinti/araç zamanı/oyuncu alanı kesişmelidir. Gerçek trafik üretimi S08, sonsuz yol S09; mevcut100m test korumasını şimdi bölüm sonuna dönüştürme.
+- Son kanıt84 EditMode +20 PlayMode; gerçek pointer/aktif saat/forced dönüş/pause/rearm/model swap ve4PC ekran oranı geçti.772 dosya meta denetimi ve final prefab/sahne bağları hatasız. Fiziksel cihaz, Android build ve final sanat açık; commit/push yok.
+
+## S07 sonrası güncel devam
+
+- S07 PC DONE; sıradaki S08 trafik ve rezervasyon. docs/evidence/S07_BIRIKINTI_DALGA.md ve ana planı esas al. Mevcut dalga/sağlık/şemsiye/VisualRoot sistemlerini veya sanatı baştan üretme.
+- Puddle passID başına bir kez dalga üretir; SplashWave tek tüketim kaydıyla geri/şerit geçişinde tekrarlanmaz. Araç hasar tablosu SplashRules'dadır. Gerçek gövde yarıçapı ve swept x/z/zaman kesişimi kullanılır. Hasar ve erişim sınırları kapsayıcıdır; teğette kaynak tarafa yakın tek miktarı al. Floor tabanlı dış0 bölge sınıflaması P2 isabet kaçırma regresyonunu geri getirir.
+- RunSessionController.AfterStepped hareket/şemsiye Stepped abonelerinden sonra teması çözer. S08 araç üreticisi SubmitVehicleSweep'i Stepped sırasında çağırmalı; runId, her geçişe yeni passID, önceki/yeni mantıksal z ve aynı aktif saat aralığını vermeli. Model adı veya havuza dönen nesnenin eski kimliği passID olamaz.
+- SplashWorldController tek dalga/sahne çözüm sahibidir; aynı koşu disable/enable kayıtları silmez, yeni/missed RunId temizler. Son çözülen zamandan eski ve yabancı koşu olayları reddedilir. World.Waves consumed olsa bile EndTime'a kadar kalır. Araç gitse bile dalga bitmeden S08 yol rezervasyonu açılmaz.
+- UmbrellaController.SplashMultiplierAt(hit.Time,side)5sn sınırından önce/sonra doğru korumayı seçer; yalnız tick sonu State.SplashMultiplier'ını kullanıp erken teması korumasız sayma. Son ham kayıp RunHealthController.ApplyDamage'a gider. Parçacık/renderer callback'i hasar sahibi değildir.
+- Puddle/SplashWave/SplashWorld prefab kökleri ve ShapeRoot/VisualSlot kalıcıdır; kaynak modeller değişebilir. S07DevelopmentScenario ve S07PreviewScenario.prefab yalnız iki kontrollü geçiş fixture'ıdır. S08'de normal trafik bunu devralır; aynı anda ikinci üretici olarak bırakma. Kaynak fixture'ı regresyon için kapalı koruyabilirsin. Otomobil/minibüs iki yolu, tek motor kendi yolunu, motor çifti iki yolu rezerve eder.
+- Son kanıt116 EditMode +25 PlayMode; gerçek sahnede otomobil10→10/3, yanlışyan10, minibüs20→6, kuru geçiş0dalga ve geri adımda tek hasar geçti.799 dosyada meta hata/uyarı0; final source/sahne eksik script0 ve su collider0. Play durmuş, geçici tick/background kapalı. Yağmur/kuruma S12, stok S14, fan S18, telefon/Android ve final sanat açık; commit/push yok.
+
+## S08 sonrası güncel devam
+
+- S08 PC DONE; sıradaki S09 sonsuz yol/pool/origin. docs/evidence/S08_TRAFIK_REZERVASYON.md ve kullanıcının ek kontrol isteği için S08_ONCEKI_ADIM_KONTROLU.md'yi oku. Mevcut sistemleri/sanatı baştan üretme. S00 belge araştırması sınırı, S01/S24 cihaz ve S19/S20 final sanat açık durumları korundu.
+- TrafficController tek trafik sahibidir. TrafficReservations: otomobil/minibüs Both, tek motor kendi tarafı, motor çifti atomik Both. Bütün araçlar gittikten VE ilişkili son wave.EndTime geçtikten sonra açılır. Tam wave son anı kapalıdır. Reddedilen spawn istekleri kuyruklanmaz. S10 aday seçicisi henüz yok.
+- TrafficPass analitik sabit hız ve mantıksal z sahibidir; TrafficVehicleView ortak aktif saat/origin üzerinden yalnız görünümü taşır. Modeller VisualRoot/VisualSlot altında, collider0. Motor14/otomobil12/minibüs10 başlangıç hızları sabittir; S11 rampası diye sunma. Mevcut yaklaşma kamera önünden; kapsamlı görünürlük/rota/offset adaleti S10/S23'te kalır.
+- SplashWave.PassId ile pass→grup→dalga ilişkisi tutulur. Araç model adı veya pool nesnesinin eski instance kimliği yeni passID olamaz. Görsel pool'a dönse bile aktif dalga rezervasyonunun eşlemesi korunur. S09 görünüm havuzu yeni geçişte yeni kimlik ve temiz view sahibiyle kurulmalı; aynı wave tekrar hasar vermez.
+- Eski S07DevelopmentScenario sahnede kapalı korunur. TrafficRoot üzerindeki TrafficSequencePreview yalnız sonlu development istek kaynağı:4s/24m solmotor,16s/60m sağmotor,24s/84m solotomobil. S10 üretici gelince ikinci kaynak olarak bırakma. S09 yol sonsuz olsa bile bu finite kaynağı sınırsız üretici yapıldı diye sunma.
+- S09'da100m test duraklama korumasını gerçek sonsuz yol/pool doğrulandıktan sonra kaldır. Yol/çevre/puddle, araç ve dalga aktif/pool sayısını sınırlı tut; geri erişim+kamera payındaki segmentleri erken toplama. Mantıksal z/skor/ID/rezervasyon aktif saatini origin kaymasında sıfırlama. Puddle.Definition önbellekli/sabit veridir; yeni segmentte açık yeniden yapılandırma ve benzersiz mantıksal ID gerekir. World'un şu an5 sabit puddle referansı var; yeni segment kaydı/çıkarımı açık bağlanmalı.
+- Kullanıcının isteğiyle önceki S02–S07'nin116 EditMode +25 PlayMode regresyonu tekrar geçti; toplam176+31. Gerçek HUD kayıp/restart, şemsiye5sn/rearm/pause/swap, iki pointer ve4Canvas oranı da tekrar kontrol edildi.822 dosyada meta0 hata/uyarı; sahne/source bağlı, eskiS07kaynağı kapalı. S08 incelemesi kritik/önemli bulgu bulmadı. Play durmuş, tick/background kapalı, commit/push yok. Android/telefon veya release build test edildiğini söyleme.
+
+## S09 sonrası güncel devam
+
+- S09 PC DONE; sıradaki S10 desen üretici. docs/evidence/S09_SONSUZ_YOL.md ve ana planı esas al. Mevcut yol/havuz/kamera/su/trafik sistemlerini ve sanatı baştan üretme.100m koruması artık0; eski notlar tarihseldir.
+- EndlessWorldController ortak PreparingStep/CompletedStep ile4m yol,12m çevre/puddle,36m arka160m ön pencereyi yönetir. Kaynak görünüm VisualSlot altında, yürünebilir collider/Entry/Exit davranış kökündedir. StreetRoot EditorOnly editör önizlemesidir; runtime kapanır. Kaydedilmiş sahnede pooled runtime nesneleri olmamalı.
+- Origin render256m eşiğinde128m katıyla oyuncu+kamera+dünya görünümünü taşır; mantıksal double z/score/aktif saat/pass/wave/run kimlikleri korunur. S10 tüm konumları mutlak mantıksal z ile istemeli, render transform z'yi kalıcı mesafe saymamalı.
+- PrefabPool ilk üretimde inactive staging kullanır; TryRent etkinleştirmez. Önce owner/ID/pose/Configure/Initialize, sonra SetActive(true). Source aktifken doğrudan Instantiate(root) erken OnEnable P2 regresyonunu geri getirir. Return/reset görünüm temizler; canlı saf wave/pass kimliğini reuse etme.
+- Dinamik puddle Configure öncesi unregister gerektirir; aktif wave puddle'ı pin eder. SplashWorld tek TrafficController'dan RegisterTrafficPass/CloseTrafficPass kabul eder; kapanmış pass'in replay'i reddedilir. Runtime trafik sırası run+monoton sequence'dir; generic test API'sinin issued kümesini sonsuz runtime geçmişi için kullanma.
+- Yol64/çevre24/puddle24/wave32/profilbaşına2 kapak test ayarıdır. TrafficController.CanAcceptJourney yüklü zemini ve6.5m/s ileri zarfı aşan isteği reddeder; S10 red sonrası güvenli alternatif/sakin aralık seçmeli. Rejected request kuyruklanmaz. İlk24/60/84m ve sonrası seed'li su yerleşimi S10 karşılaşma/rota adaleti sayılmaz.
+- S08 TrafficSequencePreview hâlâ sonlu development kaynağıdır. S10 üreticiye geçince ikinci kaynak olarak açık bırakma. Mevcut tek trafik/sağlık/şemsiye/temas sahiplerini koru; para S13/kurumaS12/fanS18 henüz yok.
+- 183 EditMode +35 PlayMode, önceki176+31 dahil geçti. Gerçek sahne küçük ortak adımlarla3000m/11rebase/112QAisteği/1000zemin kontrolü geçti,50yol/18çevre/14puddle/4araç/2dalga sabit kaldı. Pause/geri/restart/visual swap/replay doğrulandı.842meta/script0hata/uyarı; Play durmuş, tick/background kapalı. Bu gerçek telefon veya17dakika gerçek zaman performans ölçümü değildir; S01/S24 açık. Commit/push yok.
+
+## S10 sonrası güncel devam
+
+- S10 PC DONE; sıradaki S11 koşu/araç hız rampası. docs/evidence/S10_URETICI.md ve ana planı oku. Mevcut üretici/su/havuz/UI veya modelleri baştan üretme. Eski finite TrafficSequencePreview artık kapalıdır; ikinci kaynak olarak açma.
+- EncounterDirector özel seedli tehlike RNG'si/5evre ağırlığı/ilk2ters tek motor/tekrar sınırları/35–45sstart-to-start,10–12squiet ile çalışır. İlkminibüs>=45s/MMiki taraf geçmişi/son3'te1minibüs/ençok12aday ve sakinfallback korunur. Gerçek can/boost/harcama/cooldown seçime verilmez. Ödül/görsel RNG tehlike akışından ayrı kurulmalı.
+- EncounterDirectorController CompletedStep'te tek TrafficController'a istek verir. World.UseEncounterPuddles sabitS09ıslak haritasını kapatır; TryPrepareEncounter mevcuthavuzda yeni ID'li açık kayıt kurar. Mutlak z kullanılır; VisualRoot/collider/uç ayrımı ve aktifwavepin korunur. Retired su tekrar kiralanınca eski geçiş kimliği taşınmaz.
+- EncounterSafety en kötü2şerit/algı/pay,öndeki+1offset ve6.5m/s bağıl zarfı,>=2.2s hazırlığı,öncekisu sonu+2s vequiettemizliğini doğrular. Minibüs uzak rota10ham/.5s temel savunma6can bütçesi sıfırhasar garantisi değildir; yağmurS12henüz yok.
+- Önemli S11 bağımlılığı: plan şu an4s boyunca mevcut oyuncu/araç hızını sabit varsayar; gelecektekiCrossingZ=baseline+v*4 ve wave/retirement/quiet zamanları buna göre hesaplanır. İvme eklenince gerçek gelecekteki baseline/analitik araç integralini bu tahminlere birlikte bağla; sabit hız varsayımını gizlice bırakma. Uyarı zarfı6.5m/s üst sınırına ve gerçek güncel tuning'e göre yeniden sınanmalı; hasar/menzil değişmez.
+- RunSessionController.BeforeAdvance uyarı guard'ının saati ilerletmeden pause etmesini sağlar. Bunu post-clock PreparingStep/CompletedStep'e taşıma;10s gecikmede görünmeyen dalga aralığını yutan P2geri gelir. Uyarı geri geldiğinde aynı araç/saat/mesafe devam eder. Diğer oyun tüketicileri aynı Stepped/AfterStepped saatindedir.
+- EncounterWarning sağdaki boş HUD alanındadır; iki kontrol solda kalır. Warning raycast almaz; gizli/şeffaf/font yok/safeArea dışı sunum trafik yetkilendiremez. Bu PCgörünürlük kontrolüdür; fizikseltelefon/ergonomi hâlâS01/S24açık.
+- Son202EditMode+42PlayMode; önceki183+35dahil geçti. Gerçek ortak küçük adımlarla3600m/14origin/126olay/6525quietörneği,aynıseedtamreplay/farklıseed ve üretilenotomobiltek10hasar doğrulandı. DörtPCoranı uyarı+solkontrol/raycast geçti;858meta0/0,source/sahnebağlı,Playdurmuş,tick/backgroundkapalı. S11rampa/S12yağmur/S13para/S14stok/S18fan/finalsanat/Android/telefon yapılmış sayılmaz. Commit/push yok.

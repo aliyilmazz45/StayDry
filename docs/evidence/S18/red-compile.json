@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "command": "recompile",
+  "data": {
+    "status": "completed",
+    "compiling": false,
+    "failed": false,
+    "compilationFailed": false,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\Run\\RunContinueController.cs(24,33): warning CS0414: The field 'RunContinueController.requireWorldBindings' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\Run\\RunContinueController.cs",
+        "line": 24,
+        "column": 33,
+        "code": "CS0414",
+        "message": "The field 'RunContinueController.requireWorldBindings' is assigned but its value is never used"
+      }
+    ],
+    "summary": {
+      "errors": 0,
+      "warnings": 1
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "Assets\\StayDry\\Runtime\\Run\\RunContinueController.cs(24,33): The field 'RunContinueController.requireWorldBindings' is assigned but its value is never used"
+  ]
+}

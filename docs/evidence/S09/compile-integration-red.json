@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "command": "recompile",
+  "data": {
+    "status": "completed",
+    "compiling": false,
+    "failed": false,
+    "compilationFailed": false,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs(19,41): warning CS0414: The field 'EndlessWorldController.behind' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs",
+        "line": 19,
+        "column": 41,
+        "code": "CS0414",
+        "message": "The field 'EndlessWorldController.behind' is assigned but its value is never used"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs(19,51): warning CS0414: The field 'EndlessWorldController.ahead' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs",
+        "line": 19,
+        "column": 51,
+        "code": "CS0414",
+        "message": "The field 'EndlessWorldController.ahead' is assigned but its value is never used"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs(20,38): warning CS0414: The field 'EndlessWorldController.seed' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs",
+        "line": 20,
+        "column": 38,
+        "code": "CS0414",
+        "message": "The field 'EndlessWorldController.seed' is assigned but its value is never used"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs(19,61): warning CS0414: The field 'EndlessWorldController.environmentLength' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs",
+        "line": 19,
+        "column": 61,
+        "code": "CS0414",
+        "message": "The field 'EndlessWorldController.environmentLength' is assigned but its value is never used"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs(19,82): warning CS0414: The field 'EndlessWorldController.originThreshold' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs",
+        "line": 19,
+        "column": 82,
+        "code": "CS0414",
+        "message": "The field 'EndlessWorldController.originThreshold' is assigned but its value is never used"
+      }
+    ],
+    "summary": {
+      "errors": 0,
+      "warnings": 5
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs(19,41): The field 'EndlessWorldController.behind' is assigned but its value is never used",
+    "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs(19,51): The field 'EndlessWorldController.ahead' is assigned but its value is never used",
+    "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs(20,38): The field 'EndlessWorldController.seed' is assigned but its value is never used",
+    "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs(19,61): The field 'EndlessWorldController.environmentLength' is assigned but its value is never used",
+    "Assets\\StayDry\\Runtime\\World\\EndlessWorldController.cs(19,82): The field 'EndlessWorldController.originThreshold' is assigned but its value is never used"
+  ]
+}

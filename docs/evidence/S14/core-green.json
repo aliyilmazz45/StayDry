@@ -1,0 +1,11 @@
+{"fullName":"StayDry.Tests.BoostSelectionTests.AllThirtyTwoCombinationsHaveExactCapacityAndUmbrellaRates","status":"Passed","duration":0.0829011,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.BoostSelectionTests.ClearMakesNextRunFreeBaseWithoutRestoringOrSpendingStock","status":"Passed","duration":0.0005827,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.BoostSelectionTests.InvalidInputsFailWithoutChangingStock","status":"Passed","duration":0.0695532,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.BoostSelectionTests.SnapshotDoesNotChangeWhenSelectionOrStockChanges","status":"Passed","duration":0.0005194,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.BoostSelectionTests.StaleSelectionBlocksSnapshotButCanBeDeselected","status":"Passed","duration":0.0007254,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.BoostSelectionTests.ToggleIsOnePerKindAndNeverSpends","status":"Passed","duration":0.0002496,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.BoostSelectionTests.ZeroStockCannotBeSelected(0)","status":"Passed","duration":0.0004984,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.BoostSelectionTests.ZeroStockCannotBeSelected(1)","status":"Passed","duration":0.0001442,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.BoostSelectionTests.ZeroStockCannotBeSelected(2)","status":"Passed","duration":6.06E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.BoostSelectionTests.ZeroStockCannotBeSelected(3)","status":"Passed","duration":6.18E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.BoostSelectionTests.ZeroStockCannotBeSelected(4)","status":"Passed","duration":6.35E-05,"message":null,"stackTrace":null}

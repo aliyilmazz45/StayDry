@@ -1,0 +1,11 @@
+using System;
+using UnityEngine;
+using UnityEditor;
+using StayDry.Run;
+using StayDry.Health;
+var session=UnityEngine.Object.FindAnyObjectByType<RunSessionController>();session.Resume();UnityEngine.Object.FindAnyObjectByType<RunHealthController>().ApplyDamage(UnityEngine.Object.FindAnyObjectByType<RunHealthController>().State.Current);Canvas.ForceUpdateCanvases();
+var hud=new SerializedObject(UnityEngine.Object.FindAnyObjectByType<HealthHudView>());var coin=(UnityEngine.UI.Text)hud.FindProperty("coinText").objectReferenceValue;var body=(UnityEngine.UI.Text)hud.FindProperty("lossBody").objectReferenceValue;var corners=new Vector3[4];((RectTransform)coin.transform.parent).GetWorldCorners(corners);var safe=Screen.safeArea;
+bool inside=corners[0].x>=safe.xMin-1&&corners[2].x<=safe.xMax+1&&corners[0].y>=safe.yMin-1&&corners[2].y<=safe.yMax+1;
+bool fit=coin.preferredWidth<=coin.rectTransform.rect.width+1&&body.preferredHeight<=body.rectTransform.rect.height+1;
+if(!inside||!fit||coin.raycastTarget||coin.transform.parent.GetComponent<UnityEngine.UI.Image>().raycastTarget||!body.text.Contains("Altın:"))throw new Exception("Coin HUD visibility/fit/raycast failure");
+return new{width=Screen.width,height=Screen.height,safeArea=true,coin=coin.text,result=body.text,coinTextFits=true,resultTextFits=true,bodyPreferredHeight=body.preferredHeight,bodyHeight=body.rectTransform.rect.height,nonBlocking=true};

@@ -1,0 +1,2 @@
+{"fullName":"StayDry.Tests.UmbrellaGestureTests.CenterPauseCannotResetGestureBudgetOrBypassFiveSeconds","status":"Passed","duration":0.0185409,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.UmbrellaGestureTests.OneHeldDragCrossesCenterToOtherSideWithoutCooldown","status":"Passed","duration":0.001471,"message":null,"stackTrace":null}

@@ -1,0 +1,8 @@
+{
+  "name": "StayDry.PlayModeTests",
+  "references": ["StayDry.Runtime", "UnityEngine.TestRunner", "Unity.ugui"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

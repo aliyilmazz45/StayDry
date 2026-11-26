@@ -1,0 +1,272 @@
+{
+  "task": "S11",
+  "status": "DONE_PC",
+  "date": "2026-11-23",
+  "next": "S12",
+  "editMode": {
+    "passed": 231,
+    "failed": 0
+  },
+  "playMode": {
+    "total": 46,
+    "passed": 46,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "previousS02S10RegressionIncluded": true,
+  "longRun": {
+    "method": "24000x.05 common-clock real CharacterController; discrete lane requests and base umbrella, health enabled",
+    "time": 1199.9999999994563,
+    "distance": 5253.749999997028,
+    "speed": 4.5,
+    "health": 39.99999761581421,
+    "hits": 20,
+    "plans": 126,
+    "completed": 125,
+    "waves": 141,
+    "uniquePuddles": 141,
+    "maxPlayerError": 1.2005330063402653e-09,
+    "maxVehicleError": 6.821210263296962e-13,
+    "maxTimingError": 5.684341886080802e-14,
+    "maxRenderedOverlapError": 1.5083385960679152e-05,
+    "quietSamples": 6525,
+    "swipes": 148,
+    "groundChecks": 240,
+    "rebases": 20,
+    "maxPuddles": 5,
+    "patterns": {
+      "MotorcycleLeft": 22,
+      "MotorcycleRight": 28,
+      "MotorcyclePair": 17,
+      "MinibusLeft": 11,
+      "CarRight": 17,
+      "CarLeft": 22,
+      "MinibusRight": 9
+    },
+    "created": {
+      "road": 50,
+      "environment": 18,
+      "puddle": 10,
+      "vehicle": 4,
+      "wave": 2
+    }
+  },
+  "sameSeedExactReplay": true,
+  "defense": [
+    {
+      "mode": 0,
+      "pattern": "MinibusLeft",
+      "ActiveSeconds": 61.74999999999863,
+      "WaveAt": 61.399999999998876,
+      "CrossingZ": 188.9300921209416,
+      "playerZ": 190.08197021484375,
+      "raw": 10.0,
+      "applied": 10.0,
+      "health": 90.0,
+      "lane": 2,
+      "barFingerUsed": false,
+      "speed": 3.293013888888874
+    },
+    {
+      "mode": 1,
+      "pattern": "MinibusLeft",
+      "ActiveSeconds": 61.74999999999863,
+      "WaveAt": 61.399999999998876,
+      "CrossingZ": 188.9300921209416,
+      "playerZ": 190.08197021484375,
+      "raw": 10.0,
+      "applied": 3.0000001192092896,
+      "health": 96.99999988079071,
+      "lane": 2,
+      "barFingerUsed": true,
+      "speed": 3.293013888888874
+    },
+    {
+      "mode": 2,
+      "pattern": "MinibusLeft",
+      "ActiveSeconds": 61.74999999999863,
+      "WaveAt": 61.399999999998876,
+      "CrossingZ": 188.9300921209416,
+      "playerZ": 190.08197021484375,
+      "raw": 10.0,
+      "applied": 10.0,
+      "health": 90.0,
+      "lane": 2,
+      "barFingerUsed": true,
+      "speed": 3.293013888888874
+    }
+  ],
+  "priorNative": {
+    "healthAndWetness": true,
+    "lostStopsClockAndMotion": true,
+    "resultsAndRestart": true,
+    "visualSwapPreservesBodyAndAnchors": true,
+    "umbrellaFiveSecondForcedReturn": true,
+    "pauseFreezesCooldown": true,
+    "noStaleReactivation": true,
+    "newRunClearsHealthOriginWaterAndUmbrella": true
+  },
+  "layouts": [
+    {
+      "width": 540,
+      "height": 960,
+      "barBounds": [
+        300.0,
+        33.0,
+        208.0,
+        82.0
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "barBounds": [
+        186.895737,
+        24.1657,
+        149.76,
+        59.0399933
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    },
+    {
+      "width": 320,
+      "height": 960,
+      "barBounds": [
+        164.8424,
+        23.1967964,
+        133.12,
+        52.4800072
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "barBounds": [
+        720.0,
+        33.0,
+        208.0,
+        82.0
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    }
+  ],
+  "scene": {
+    "scene": "Assets/StayDry/Scenes/RunLoop.unity",
+    "dirty": false,
+    "playing": false,
+    "missingScripts": 0,
+    "links": true,
+    "clockCount": 1,
+    "trafficCount": 1,
+    "directorCount": 1,
+    "swipeCount": 1,
+    "activeJoystick": false,
+    "swipeOnly": true,
+    "forwardBack": false,
+    "playerRamp": true,
+    "vehicleRamp": true,
+    "waveSpeed": 8.0,
+    "playerSourceRamp": true,
+    "poolChildren": 0,
+    "barAnchor": [
+      1.0,
+      0.0
+    ]
+  },
+  "meta": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "C:/Users/LENOVO/Desktop/Stay Dry/StayDry",
+    "files_checked": 876,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "console": {
+    "entries": [],
+    "cursor": 1161,
+    "session": "a6e76ef557224b9a88ec3d20c318f9da",
+    "returned": 0,
+    "dropped": false,
+    "reset": false,
+    "counts": {
+      "error": 21,
+      "warn": 23,
+      "log": 1117
+    },
+    "groundTruth": {
+      "sampledUtc": "2026-11-22T22:25:21.5766696Z",
+      "ageMs": 204,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 1,
+      "seeded": true
+    }
+  },
+  "review": {
+    "importantFindings": 1,
+    "resolved": 1,
+    "fixRecheckedReadOnly": true,
+    "remainingImportantFindings": 0,
+    "regression": "Swipe surface disable clears pending lane request, preserving umbrella pointer"
+  },
+  "additionalPriorFix": "100x.05 umbrella precision boundary: RED HeldRight at4.99999999999999, GREEN UsedSeconds5/Cooldown4.5 using1e-9 clamp",
+  "editor": {
+    "playing": false,
+    "autoTick": false,
+    "runInBackgroundOverride": false
+  },
+  "commitPush": false,
+  "limits": [
+    "Fixed-step PC simulation, not20minute wall-time/FPS measurement",
+    "Phone/notch/human swipe feel and Android/release remain open",
+    "S12 rain/drying, S13 coins, S14 stock, S18 real revive and S19/S20 final art pending"
+  ]
+}

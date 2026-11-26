@@ -1,0 +1,7 @@
+{"fullName":"StayDry.Tests.WaterFlightTests.EarlierEmissionStillHitsEveryAffectedLaneAtBothPlayerSpeeds(Motorcycle,3)","status":"Passed","duration":0.0369564,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WaterFlightTests.EarlierEmissionStillHitsEveryAffectedLaneAtBothPlayerSpeeds(Motorcycle,4.5d)","status":"Passed","duration":0.0006896,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WaterFlightTests.EarlierEmissionStillHitsEveryAffectedLaneAtBothPlayerSpeeds(Car,3)","status":"Passed","duration":0.0004708,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WaterFlightTests.EarlierEmissionStillHitsEveryAffectedLaneAtBothPlayerSpeeds(Car,4.5d)","status":"Passed","duration":0.000327,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WaterFlightTests.EarlierEmissionStillHitsEveryAffectedLaneAtBothPlayerSpeeds(Minibus,3)","status":"Passed","duration":0.0005107,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WaterFlightTests.EarlierEmissionStillHitsEveryAffectedLaneAtBothPlayerSpeeds(Minibus,4.5d)","status":"Passed","duration":0.0003891,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WaterFlightTests.VehicleEmitsBeforePlayerEntryByWaterFlightAllowance","status":"Failed","duration":0.0195483,"message":"  Expected: 0.20000000000000001d\r\n  But was:  0.0d\r\n","stackTrace":"at StayDry.Tests.WaterFlightTests.VehicleEmitsBeforePlayerEntryByWaterFlightAllowance () [0x00057] in C:\\Users\\LENOVO\\Desktop\\Stay Dry\\StayDry\\Assets\\StayDry\\Tests\\EditMode\\WaterFlightTests.cs:12\r\n"}

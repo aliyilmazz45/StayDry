@@ -1,0 +1,26 @@
+using System;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using StayDry.Run;
+using StayDry.Runner;
+using StayDry.World;
+using StayDry.Traffic;
+using StayDry.Health;
+if(Application.isPlaying)throw new Exception("Stop Play before building");
+if(UnityEngine.Object.FindAnyObjectByType<EncounterDirectorController>()!=null)throw new Exception("S10 already exists");
+void Link(UnityEngine.Object target,string field,UnityEngine.Object value){var so=new SerializedObject(target);so.FindProperty(field).objectReferenceValue=value;so.ApplyModifiedPropertiesWithoutUndo();}
+const string pref="Assets/StayDry/Prefabs/";
+var session=UnityEngine.Object.FindAnyObjectByType<RunSessionController>();var runner=UnityEngine.Object.FindAnyObjectByType<RunnerController>();var traffic=UnityEngine.Object.FindAnyObjectByType<TrafficController>();var world=UnityEngine.Object.FindAnyObjectByType<EndlessWorldController>();
+var hud=UnityEngine.Object.FindAnyObjectByType<HealthHudView>();var safe=(RectTransform)new SerializedObject(hud).FindProperty("safeArea").objectReferenceValue;
+if(safe==null)throw new Exception("Missing existing HUD safe area");
+var go=new GameObject("EncounterWarning",typeof(RectTransform),typeof(CanvasGroup),typeof(UnityEngine.UI.Image));var rect=(RectTransform)go.transform;rect.SetParent(safe,false);rect.anchorMin=new Vector2(.52f,.28f);rect.anchorMax=new Vector2(.98f,.40f);rect.offsetMin=rect.offsetMax=Vector2.zero;
+var group=go.GetComponent<CanvasGroup>();group.alpha=0;group.blocksRaycasts=false;group.interactable=false;var bg=go.GetComponent<UnityEngine.UI.Image>();bg.color=new Color(.15f,.105f,.025f,.94f);bg.raycastTarget=false;
+var label=new GameObject("WarningText",typeof(RectTransform),typeof(UnityEngine.UI.Text));var lr=(RectTransform)label.transform;lr.SetParent(rect,false);lr.anchorMin=Vector2.zero;lr.anchorMax=Vector2.one;lr.offsetMin=new Vector2(8,4);lr.offsetMax=new Vector2(-8,-4);
+var text=label.GetComponent<UnityEngine.UI.Text>();text.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");text.fontSize=18;text.fontStyle=FontStyle.Bold;text.alignment=TextAnchor.MiddleCenter;text.color=new Color(1,.9f,.56f,1);text.raycastTarget=false;text.horizontalOverflow=HorizontalWrapMode.Wrap;text.verticalOverflow=VerticalWrapMode.Truncate;
+var view=go.AddComponent<EncounterWarningView>();Link(view,"text",text);Link(view,"panel",group);PrefabUtility.SaveAsPrefabAssetAndConnect(go,pref+"EncounterWarning.prefab",InteractionMode.AutomatedAction);Link(view,"session",session);
+var owner=new GameObject("EncounterDirectorRoot");owner.SetActive(false);var director=owner.AddComponent<EncounterDirectorController>();owner.SetActive(true);PrefabUtility.SaveAsPrefabAssetAndConnect(owner,pref+"EncounterDirector.prefab",InteractionMode.AutomatedAction);
+Link(director,"session",session);Link(director,"runner",runner);Link(director,"traffic",traffic);Link(director,"world",world);Link(director,"warning",view);
+var old=UnityEngine.Object.FindAnyObjectByType<TrafficSequencePreview>();old.enabled=false;EditorUtility.SetDirty(old);
+EditorSceneManager.MarkSceneDirty(owner.scene);EditorSceneManager.SaveScene(owner.scene);AssetDatabase.SaveAssets();
+return new{scene=owner.scene.path,source="EncounterDirector.prefab",warning="EncounterWarning.prefab",finiteSourceEnabled=old.enabled,warningSide="right HUD; both gameplay controls remain left",seed=20261122};

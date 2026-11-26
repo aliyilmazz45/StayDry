@@ -1,5 +1,10 @@
 # Kuru Kal çizim ve 3D model üretim rehberi
 
+> S11 güncel UI: hareket controllerı aktif oyundan kaldırıldı; sağ/sol swipe görünmez tam ekran gesture alanıdır. Şemsiye barı sağ alttadır. Eski controller çizimleri arşivdir; mevcut karakter/araç/yol modellerinin VisualRoot ayrımı korunur.
+
+
+**22 Kasım üretim durumu:** Kullanıcı sanat üretimini Codex'e devretti. İlk v01 model/görsel paketi üretildi; gerçek envanter ve kalite sınırları `../ArtSource/Production/TESLIM_NOTLARI.md`, önizlemeler `../ArtSource/INDEX.html` içinde. Ana karakter A v02 seçildi: kırmızı üst, daha bol lacivert pantolon. Aşağıdaki sipariş rehberinin eski "henüz seçilmedi/üretilmedi" ifadeleri hazırlık aşamasının kaydıdır; güncel ilerleme için ana plan ve teslim notları esas alınır. Final karakter/rig/oynanış entegrasyonu hâlâ tamamlanmadı.
+
 Tarih: 22 Kasım 2026. Hedef: Unity 6000.3.28f1, URP 17.3.0, Android için arkadan kameralı stilize 3D sonsuz koşu. Mevcut geliştirme/test ortamı PC Editor. Bu belge çizim/model sipariş listesi ve teslim kurallarıdır; varlıkların üretilmiş veya oyuna aktarılmış olduğu anlamına gelmez.
 
 ## 1. Önce doğru üretim yolunu seç

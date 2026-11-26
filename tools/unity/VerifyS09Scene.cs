@@ -1,0 +1,20 @@
+using System;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using StayDry.World;
+using StayDry.Runner;
+using StayDry.Traffic;
+using StayDry.Splash;
+if(Application.isPlaying)throw new Exception("Stopped scene required");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();int missing=0;
+void Inspect(GameObject root){foreach(var tr in root.GetComponentsInChildren<Transform>(true))missing+=GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(tr.gameObject);}
+foreach(var root in scene.GetRootGameObjects())Inspect(root);
+foreach(var name in new[]{"EndlessWorld","EnvironmentSegment","StreetSegment","VehicleMotorcycle","VehicleCar","VehicleMinibus","TrafficRoot","SplashWorld","Puddle","SplashWave"})Inspect(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/StayDry/Prefabs/"+name+".prefab"));
+var stream=UnityEngine.Object.FindAnyObjectByType<EndlessWorldController>();var traffic=UnityEngine.Object.FindAnyObjectByType<TrafficController>();var keyboard=UnityEngine.Object.FindAnyObjectByType<RunnerKeyboardInput>();
+var so=new SerializedObject(stream);var fields=new[]{"session","runner","cameraRig","roadPrefab","environmentPrefab","puddlePrefab","splash","traffic","editorPreviewStreet"};
+bool refs=fields.All(f=>so.FindProperty(f).objectReferenceValue!=null);var old=GameObject.Find("StreetRoot");float limit=new SerializedObject(keyboard).FindProperty("previewDistanceLimit").floatValue;
+if(missing!=0||!refs||limit!=0||old.tag!="EditorOnly"||!old.activeSelf||new SerializedObject(traffic).FindProperty("terrain").objectReferenceValue!=stream)throw new Exception("Scene/prefab validation failed");
+EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();
+return new{scene=scene.path,dirty=scene.isDirty,missingScripts=missing,worlds=UnityEngine.Object.FindObjectsByType<EndlessWorldController>(FindObjectsSortMode.None).Length,trafficManagers=UnityEngine.Object.FindObjectsByType<TrafficController>(FindObjectsSortMode.None).Length,referencesBound=refs,previewLimit=limit,editorPreviewActive=old.activeSelf,editorPreviewTag=old.tag,finiteTrafficSource=UnityEngine.Object.FindAnyObjectByType<TrafficSequencePreview>().enabled,s07FixtureActive=GameObject.Find("S07DevelopmentScenario")!=null,pooledRuntimeObjectsInSavedScene=stream.transform.childCount};

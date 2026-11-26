@@ -1,0 +1,10 @@
+using System;
+using System.Reflection;
+using UnityEngine;
+using UnityEditor;
+using StayDry.Run;
+using StayDry.Health;
+using StayDry.Traffic;
+using StayDry.Persistence;
+var s=UnityEngine.Object.FindAnyObjectByType<RunSessionController>();var flow=UnityEngine.Object.FindAnyObjectByType<RunContinueController>();var h=UnityEngine.Object.FindAnyObjectByType<RunHealthController>();var source=UnityEngine.Object.FindAnyObjectByType<EncounterDirectorController>();var p=UnityEngine.Object.FindAnyObjectByType<PlayerProfileController>();void Check(bool ok,string m){if(!ok)throw new Exception(m);}void Tick(double dt)=>typeof(RunSessionController).GetMethod("AdvanceFrame",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(s,new object[]{dt});
+double loss=double.Parse(SessionState.GetString("S18.LossTime","0"),System.Globalization.CultureInfo.InvariantCulture);Tick(50);Check(Math.Abs(flow.Progress-.5)<1e-8,"Paused fan frozen");s.Resume();Tick(1.25);Check(s.Session.State==RunState.Running&&h.State.Capacity==100&&h.State.Current==100&&h.State.Wetness01==0,"Fully dry return");Check(s.Session.ActiveSeconds==loss,"No active time spent in fan");Check(h.ApplyDamage(100)==0,"Initial protection");Tick(1.95);Check(h.ApplyDamage(100)==0,"Protection lasts two active seconds");Tick(.05);Check(h.ApplyDamage(5)==5,"Damage resumes after two seconds");for(int i=0;i<2000&&source.LastPlan==null;i++)Tick(.05);Check(source.LastPlan!=null&&source.LastPlan.WaveAt>=loss+6.2-1e-7&&source.LastPlan.LeadSeconds>=2.2,"Full visible warning after protection");double nextWave=source.LastPlan.WaveAt;h.ApplyDamage(h.State.Current);Check(s.Session.State==RunState.Results&&!flow.TryContinue(),"Second loss results");Check(p.Store.Current.gems==2,"No second charge");return new{fullyDry100=true,pausedFanFrozen=true,activeSecondsPreserved=loss,protectionSeconds=2,nextWaveAt=nextWave,firstWaveAfterReturn=nextWave-loss,warningSeconds=source.LastPlan.LeadSeconds,secondLoss=s.Session.State.ToString(),gems=p.Store.Current.gems};

@@ -1,0 +1,2 @@
+{"fullName":"StayDry.Tests.InputOwnershipTests.DisablingKeyboardSourceKeepsTouchButRequiresNewKeyboardNeutral","status":"Failed","duration":0.0202757,"message":"  Expected: 0\r\n  But was:  1.0d\r\n","stackTrace":"at StayDry.Tests.InputOwnershipTests.DisablingKeyboardSourceKeepsTouchButRequiresNewKeyboardNeutral () [0x00069] in C:\\Users\\LENOVO\\Desktop\\Stay Dry\\StayDry\\Assets\\StayDry\\Tests\\EditMode\\InputOwnershipTests.cs:78\r\n"}
+error: Tests Failed: 1 of 1 tests failed: StayDry.Tests.InputOwnershipTests.DisablingKeyboardSourceKeepsTouchButRequiresNewKeyboardNeutral

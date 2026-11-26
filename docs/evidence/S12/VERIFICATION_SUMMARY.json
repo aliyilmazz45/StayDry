@@ -1,0 +1,207 @@
+{
+  "task": "S12",
+  "status": "DONE_PC",
+  "date": "2026-11-23",
+  "next": "S13",
+  "editMode": {
+    "passed": 240,
+    "failed": 0
+  },
+  "playMode": {
+    "total": 53,
+    "passed": 53,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "previousS02S11RegressionIncluded": true,
+  "native": {
+    "capacity200SameRawRates": true,
+    "halfSecondRain": 3,
+    "cleanDelay": 6,
+    "oneSecondHealing": 1,
+    "wetHud": "CAN 97 / 100",
+    "dryHud": "CAN 98 / 100",
+    "wetnessColor": [
+      0.866639137,
+      0.641235232,
+      0.454693973,
+      1.0
+    ],
+    "forcedTenSecondFrameRain": 30,
+    "pause": true,
+    "introFrozen": true,
+    "fanFrozen": true,
+    "disableNoCatchup": true,
+    "lethalNoRevival": true,
+    "newRunReset": true,
+    "missingExposure": 0,
+    "weather": true,
+    "method": "Saved RunLoop; actual right-bar pointer handlers and shared frame kernel"
+  },
+  "defense": [
+    {
+      "mode": 0,
+      "pattern": "MinibusLeft",
+      "ActiveSeconds": 61.74999999999863,
+      "WaveAt": 61.399999999998876,
+      "CrossingZ": 188.9300921209416,
+      "playerZ": 190.08197021484375,
+      "raw": 10.0,
+      "applied": 10.0,
+      "rain": 0.0,
+      "recovery": 0.0,
+      "missingExposure": 0,
+      "health": 90.0,
+      "lane": 2,
+      "barFingerUsed": false,
+      "speed": 3.293013888888874
+    },
+    {
+      "mode": 1,
+      "pattern": "MinibusLeft",
+      "ActiveSeconds": 62.04999999999861,
+      "WaveAt": 61.399999999998876,
+      "CrossingZ": 188.9300921209416,
+      "playerZ": 191.07037353515625,
+      "raw": 10.0,
+      "applied": 3.0000001192092896,
+      "rain": 2.9999999999998295,
+      "recovery": 0.0,
+      "missingExposure": 0,
+      "health": 93.99999988079088,
+      "lane": 2,
+      "barFingerUsed": true,
+      "speed": 3.2963430444110373
+    },
+    {
+      "mode": 2,
+      "pattern": "MinibusLeft",
+      "ActiveSeconds": 62.04999999999861,
+      "WaveAt": 61.399999999998876,
+      "CrossingZ": 188.9300921209416,
+      "playerZ": 191.07037353515625,
+      "raw": 10.0,
+      "applied": 10.0,
+      "rain": 2.9999999999998295,
+      "recovery": 0.0,
+      "missingExposure": 0,
+      "health": 87.00000000000017,
+      "lane": 2,
+      "barFingerUsed": true,
+      "speed": 3.2963430444110373
+    }
+  ],
+  "longRun": {
+    "method": "24000x.05 common-clock real CharacterController; discrete lane requests and base umbrella, health enabled",
+    "time": 1199.9999999994563,
+    "distance": 5253.749999997028,
+    "speed": 4.5,
+    "rain": 59.99999999997783,
+    "recovered": 120.00000238416362,
+    "missingExposure": 0,
+    "health": 100.0,
+    "hits": 20,
+    "plans": 126,
+    "completed": 125,
+    "waves": 141,
+    "uniquePuddles": 141,
+    "maxPlayerError": 1.2005330063402653e-09,
+    "maxVehicleError": 6.821210263296962e-13,
+    "maxTimingError": 5.684341886080802e-14,
+    "maxRenderedOverlapError": 1.5083385960679152e-05,
+    "quietSamples": 6525,
+    "swipes": 148,
+    "groundChecks": 240,
+    "rebases": 20,
+    "maxPuddles": 5,
+    "patterns": {
+      "MotorcycleLeft": 22,
+      "MotorcycleRight": 28,
+      "MotorcyclePair": 17,
+      "MinibusLeft": 11,
+      "CarRight": 17,
+      "CarLeft": 22,
+      "MinibusRight": 9
+    },
+    "created": {
+      "road": 50,
+      "environment": 18,
+      "puddle": 10,
+      "vehicle": 4,
+      "wave": 2
+    }
+  },
+  "sameSeedPlansUnchangedFromS11": true,
+  "scene": {
+    "weatherSource": true,
+    "weatherLink": true,
+    "weather": true,
+    "healthOwners": 1,
+    "scene": "Assets/StayDry/Scenes/RunLoop.unity",
+    "dirty": false,
+    "playing": false,
+    "missingScripts": 0,
+    "links": true,
+    "clockCount": 1,
+    "trafficCount": 1,
+    "directorCount": 1,
+    "swipeCount": 1,
+    "activeJoystick": false,
+    "swipeOnly": true,
+    "forwardBack": false,
+    "playerRamp": true,
+    "vehicleRamp": true,
+    "waveSpeed": 8.0,
+    "playerSourceRamp": true,
+    "poolChildren": 0,
+    "barAnchor": [
+      1.0,
+      0.0
+    ]
+  },
+  "meta": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "C:/Users/LENOVO/Desktop/Stay Dry/StayDry",
+    "files_checked": 882,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "console": {
+    "fromCursor": 1161,
+    "toCursor": 1280,
+    "newErrors": 0,
+    "newWarnings": 0,
+    "retainedHistoricalCounts": {
+      "error": 21,
+      "warn": 23,
+      "log": 1236
+    },
+    "notes": "Unity AI Assistant NoSubscription messages are log-level; console was not cleared."
+  },
+  "review": {
+    "importantFindings": 1,
+    "resolved": 1,
+    "remaining": 0,
+    "fix": "Explicit ResolvingHealth phase between AfterStepped and CompletedStep",
+    "regression": "ReenabledHealthFinishesBeforeCompletedStepProducer: RED Running, final GREEN Lost",
+    "readOnlyRechecked": true
+  },
+  "editor": {
+    "playing": false,
+    "autoTick": false,
+    "runInBackground": false
+  },
+  "commitPush": false,
+  "limits": [
+    "Fixed shared-clock steps are not 20 minutes wall time or FPS measurement",
+    "Perfect defense bot fully heals between encounters; S23 human balance still open",
+    "No physical phone or Android/release build verification",
+    "S14 equipment capacity selection and S18 paid revive remain unimplemented",
+    "S20 final rain art, effects and sound remain open"
+  ]
+}

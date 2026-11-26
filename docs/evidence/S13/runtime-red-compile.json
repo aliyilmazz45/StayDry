@@ -1,0 +1,40 @@
+{
+  "success": true,
+  "command": "recompile",
+  "data": {
+    "status": "completed",
+    "compiling": false,
+    "failed": false,
+    "compilationFailed": false,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\Economy\\RunCoinController.cs(19,29): warning CS0067: The event 'RunCoinController.Changed' is never used",
+        "file": "Assets\\StayDry\\Runtime\\Economy\\RunCoinController.cs",
+        "line": 19,
+        "column": 29,
+        "code": "CS0067",
+        "message": "The event 'RunCoinController.Changed' is never used"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\Economy\\RunCoinController.cs(14,38): warning CS0414: The field 'RunCoinController.rewardSeed' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\Economy\\RunCoinController.cs",
+        "line": 14,
+        "column": 38,
+        "code": "CS0414",
+        "message": "The field 'RunCoinController.rewardSeed' is assigned but its value is never used"
+      }
+    ],
+    "summary": {
+      "errors": 0,
+      "warnings": 2
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "Assets\\StayDry\\Runtime\\Economy\\RunCoinController.cs(19,29): The event 'RunCoinController.Changed' is never used",
+    "Assets\\StayDry\\Runtime\\Economy\\RunCoinController.cs(14,38): The field 'RunCoinController.rewardSeed' is assigned but its value is never used"
+  ]
+}

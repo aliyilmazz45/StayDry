@@ -1,0 +1,488 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7768947173134154259
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 526124927519449657}
+  - component: {fileID: 7618375828542224501}
+  m_Layer: 0
+  m_Name: SplashWorld
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &526124927519449657
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7768947173134154259}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8815816248448875790}
+  - {fileID: 4021241553917815186}
+  - {fileID: 79317445194796137}
+  - {fileID: 462070075792180417}
+  - {fileID: 7356064377108824731}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7618375828542224501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7768947173134154259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e3fceb98c34a0243a8eb424fa627833, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: StayDry.Runtime::StayDry.Splash.SplashWorldController
+  session: {fileID: 0}
+  runner: {fileID: 0}
+  health: {fileID: 0}
+  umbrella: {fileID: 0}
+  puddles:
+  - {fileID: 6583250076932975337}
+  - {fileID: 1642165526467837557}
+  - {fileID: 2314216821514673038}
+  - {fileID: 2841190216639714086}
+  - {fileID: 5121024508122387836}
+  wavePrefab: {fileID: 6350325787536351795, guid: edd580920e6cdfd4084f3a3078522d0d, type: 3}
+  waveSpeed: 8
+--- !u!1001 &1018968863048274802
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 526124927519449657}
+    m_Modifications:
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: world
+      value: 
+      objectReference: {fileID: 7618375828542224501}
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: centerZ
+      value: 84
+      objectReference: {fileID: 0}
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: puddleId
+      value: left-84
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720392898644749243, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_Name
+      value: Puddle_left-84
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.015
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 84
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+--- !u!114 &5121024508122387836 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+  m_PrefabInstance: {fileID: 1018968863048274802}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5861151016a2cf54c8751a7a0a874caa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: StayDry.Runtime::StayDry.Splash.PuddleController
+--- !u!4 &7356064377108824731 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+  m_PrefabInstance: {fileID: 1018968863048274802}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1326861430460148967
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 526124927519449657}
+    m_Modifications:
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: world
+      value: 
+      objectReference: {fileID: 7618375828542224501}
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: puddleId
+      value: left-24
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720392898644749243, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_Name
+      value: PuddleLeft24
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.015
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+--- !u!114 &6583250076932975337 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+  m_PrefabInstance: {fileID: 1326861430460148967}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5861151016a2cf54c8751a7a0a874caa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: StayDry.Runtime::StayDry.Splash.PuddleController
+--- !u!4 &8815816248448875790 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+  m_PrefabInstance: {fileID: 1326861430460148967}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6917448457680107643
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 526124927519449657}
+    m_Modifications:
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: world
+      value: 
+      objectReference: {fileID: 7618375828542224501}
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: centerZ
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: puddleId
+      value: right-60
+      objectReference: {fileID: 0}
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: sourceSide
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720392898644749243, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_Name
+      value: PuddleRight60
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.015
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+--- !u!114 &1642165526467837557 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+  m_PrefabInstance: {fileID: 6917448457680107643}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5861151016a2cf54c8751a7a0a874caa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: StayDry.Runtime::StayDry.Splash.PuddleController
+--- !u!4 &4021241553917815186 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+  m_PrefabInstance: {fileID: 6917448457680107643}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7577356470623460736
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 526124927519449657}
+    m_Modifications:
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: world
+      value: 
+      objectReference: {fileID: 7618375828542224501}
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: puddleId
+      value: right-24
+      objectReference: {fileID: 0}
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: sourceSide
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720392898644749243, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_Name
+      value: Puddle_right-24
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.015
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+--- !u!4 &79317445194796137 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+  m_PrefabInstance: {fileID: 7577356470623460736}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2314216821514673038 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+  m_PrefabInstance: {fileID: 7577356470623460736}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5861151016a2cf54c8751a7a0a874caa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: StayDry.Runtime::StayDry.Splash.PuddleController
+--- !u!1001 &7951242661501424936
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 526124927519449657}
+    m_Modifications:
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: world
+      value: 
+      objectReference: {fileID: 7618375828542224501}
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: centerZ
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: puddleId
+      value: left-60
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720392898644749243, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_Name
+      value: Puddle_left-60
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.015
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+--- !u!4 &462070075792180417 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7508036434269770217, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+  m_PrefabInstance: {fileID: 7951242661501424936}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2841190216639714086 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
+  m_PrefabInstance: {fileID: 7951242661501424936}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5861151016a2cf54c8751a7a0a874caa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: StayDry.Runtime::StayDry.Splash.PuddleController

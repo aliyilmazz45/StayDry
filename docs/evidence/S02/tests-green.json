@@ -1,0 +1,17 @@
+{"fullName":"StayDry.Tests.RunSessionTests.EntranceHasItsOwnTimeWithoutStartingDifficultyClock","status":"Passed","duration":0.0135557,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.ExplicitRestartClearsAllSessionState(Running)","status":"Passed","duration":0.0037711,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.ExplicitRestartClearsAllSessionState(Paused)","status":"Passed","duration":0.0002473,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.ExplicitRestartClearsAllSessionState(Fan)","status":"Passed","duration":0.0002021,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.ExplicitRestartClearsAllSessionState(Lost)","status":"Passed","duration":7.24E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.FanRetainsRunIdentityAndDoesNotAdvanceDifficulty","status":"Passed","duration":0.0005293,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.InvalidTimeNeverCorruptsClock(-1)","status":"Passed","duration":0.0030173,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.InvalidTimeNeverCorruptsClock(double.NaN)","status":"Passed","duration":0.0001033,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.InvalidTimeNeverCorruptsClock(double.PositiveInfinity)","status":"Passed","duration":5.06E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.InvalidTimeNeverCorruptsClock(double.NegativeInfinity)","status":"Passed","duration":4.06E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.InvalidTransitionsDoNotMutateSession","status":"Passed","duration":0.0006847,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.PauseFreezesTimeAndResumesTheSamePhase(Entering)","status":"Passed","duration":0.0006663,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.PauseFreezesTimeAndResumesTheSamePhase(Running)","status":"Passed","duration":8.98E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.PauseFreezesTimeAndResumesTheSamePhase(Fan)","status":"Passed","duration":5.62E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.ReadyDoesNotConsumeRunTime","status":"Passed","duration":0.0003158,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.ResultsFreezeTheRunAndAllowFreshRun","status":"Passed","duration":0.0005241,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.RunSessionTests.RunningAccumulatesFractionalActiveTime","status":"Passed","duration":0.000313,"message":null,"stackTrace":null}

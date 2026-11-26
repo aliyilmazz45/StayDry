@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "command": "recompile",
+  "data": null,
+  "errors": [
+    {
+      "code": "EDITOR_TIMEOUT",
+      "message": "Pipeline command 'script recompile' timed out after 30000ms"
+    }
+  ],
+  "warnings": []
+}

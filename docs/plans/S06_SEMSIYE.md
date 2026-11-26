@@ -1,0 +1,21 @@
+# S06 — şemsiye süre ve bekleme uygulama planı
+
+Uygulama: superpowers:executing-plans; sonunda tek bağımsız salt okunur inceleme. Şartname PROJE_PLANI.md bölüm3/5/6 ve S06 kabul ölçütüdür. Kullanıcı sıradaki işi uygulama yetkisi verdi; yeni tasarım/onay turu yok. Mevcut yerel Unity projesi sürdürülür; commit/push yok, sahne/prefab dosyaları önce yedeklenir.
+
+Amaç: barın yönü ile gerçek koruma/görsel yönü aynı mekanik sahibi üzerinden yönetilsin; sürekli tutma veya yön değiştirme5sn sınırını aşmasın.
+
+Mimari: saf UmbrellaState süre/koruma/veri; UmbrellaController yalnız ortak RunSessionController.Stepped/ActiveDeltaSeconds ile ilerletir. RunInputRouter mevcut hysteresis'li -1/0/+1 niyetini verir. UmbrellaAimView yalnız sonuç yönünü gösterir. TouchUmbrellaControl mevcut thumb'u girdi olarak, caption'ı gerçek mekanik durum/kalan süre olarak gösterir. Model/VisualRoot değişmez.
+
+- [x] UmbrellaState ve IReadOnlyUmbrella: Overhead/HeldLeft/HeldRight/Cooldown; SetInput(int), Advance(double), Interrupt(), Reset(protection=.7,reduction=0).5sn maksimum; cooldown clamp(.5+.8*t,.8,4.5)*(1-reduction). Ortak bekleme, side switch süreyi sıfırlamaz. Cooldown bitince eski basılı niyet kendiliğinden başlamaz; bitişte nötrse sonraki yeni yana giriş kabul edilir. Soğuma içindeki yan niyet kuyruklanmaz. RED→GREEN EditMode: tablo10 örnek, limit/overshoot, nötr/yeni giriş, yön/koruma, reset ve geçersiz veriler.
+- [x] UmbrellaController: session/input Inspector referansı, readonly state, RunId reset/missed-new-run yakalama; tek Stepped saati. Pause/focus/disable/loss girdiyi bırakır ve kullanılmış tutuşu beklemeye çevirir; bekleme yalnız Running'de akar. Aynı koşuda enable/reset girdi beklemeyi silmez. New run temizler. Reset(boost veri noktası) şimdilik .7/0; stok sistemi S14. PlayMode ortak saat/girdi/restart/pause/focus/disable, gerçek görünüm ve görsel swap testleri.
+- [x] UmbrellaAimView raw input yerine controller.VisualAxis; mevcut maksimum50derece sürekli açı korunur, koruma hâlâ eşikle yönlüdür. Bar caption hazır/yanda+kalan/bekle+kalan/merkeze getir; cooldown/forced dönüşte görsel baş üstünde. Sabit root/pivot/VisualSlot korunur. Mevcut Umbrella ve LeftControls prefablarını API ile düzenle, yeni root/sistem kurma. Scene override session/input/controller bağları ve prefab kaynak bağları doğrulansın.
+- [x] Unity derleme ve tüm EditMode/PlayMode regresyonları; gerçek RunLoop pointer niyetiyle süre/forced dönüş/bekleme/yeni merkezden giriş; screenshot, pausefreeze, görsel değişimi ve4ekran oranı. Meta/script kontrolü, yeni console error kontrolü ve bağımsız inceleme.
+- [x] Kanıt raporu, ana plan, denge JSON, AGENTS ve sanat devam notunu güncelle. S06 DONE yalnız kanıt sonrası; sonraki S07. Sahne kayıtlı/Play kapalı, geçici tick/background override kapalı bırak.
+
+Ruling: pause/focus/disable tutuşu ücretsiz iptal etmez; kullanılan süreye göre bekleme başlatır ve oyun çalışmıyorken dondurur. Aksi halde pause/enable ile5sn bütçesi sömürülebilir. Zorunlu dönüşte cooldown'dan sonra nötr giriş gerekir; cooldown sırasında merkezi görüp sonradan yana basılı kalmak yeterli değildir. Büyük delta zamanını önce kalan tutuşa, artanı beklemeye uygula; aynı tick içinde otomatik yan kullanım başlatma.
+
+Kapsam dışı: su dalgası/hasar kaynağı S07, gerçek yağmur/kuruma S12, stok/tüketim S14, fan reset S18. Koruma sorgusu aynı tarafa .30 (.80 bonusla .20), ters tarafa1; rain overhead/cooldown'da korunur. Şimdilik sağlığın test hasarı şemsiye filtresinden geçmez, açıkça ham geliştirme hasarıdır.
+
+Regresyon: input bileşeni kapatıldığında aktif koşu saati durmaz; nötr komutla bekleme ödenir. Önce test .5sn beklerken .9sn buldu; OnStep'teki input-disabled erken dönüşü kaldırılıp nötr niyete çevrildi. Controller'ın kendisi kapalıysa abone değildir, süreyi ilerletmez; tekrar açmak aynı koşu beklemesini temizlemez.
+
+Son inceleme P2: ilk AimView.EffectiveSide uygulaması sürekli açıyı0/±50dereceye basamakladı. Regresyon testi .4bar için-20 beklerken-50 buldu. Controller.VisualAxis ortak step sonunda sürekli axis'i mekanik durumla sınırlar; cooldown/latch/reset'te0. Görsel doğrudan raw input okumaz, koruma yüzdesi kısmi açıdan türetilmez. .2/.4/1bar açıları10/20/50derece ile doğrulanır.

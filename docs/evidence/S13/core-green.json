@@ -1,0 +1,12 @@
+{"fullName":"StayDry.Tests.CoinEconomyTests.InvalidLayoutInputsFailExplicitly","status":"Passed","duration":0.0685474,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.CoinEconomyTests.InvalidSlotCannotCredit(-1)","status":"Passed","duration":0.0018647,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.CoinEconomyTests.InvalidSlotCannotCredit(7)","status":"Passed","duration":9.5E-05,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.CoinEconomyTests.LaneHashIsBoundedAndVariesWithoutGlobalRandom","status":"Passed","duration":0.0053225,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.CoinEconomyTests.LedgerRemainsSevenBitsDuringLongRun","status":"Passed","duration":0.0621204,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.CoinEconomyTests.NewRunResetsBalanceAndIdentity","status":"Passed","duration":0.0003806,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.CoinEconomyTests.OldRunOldSequenceAndUnknownSequenceCannotCredit","status":"Passed","duration":0.000226,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.CoinEconomyTests.ReopeningSequencePreservesClaimsAndRetiredSequenceCannotReturn","status":"Passed","duration":0.000255,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.CoinEconomyTests.SameIdentityCreditsOnceAndAnotherSlotCreditsSeparately","status":"Passed","duration":0.0001866,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.CoinEconomyTests.SameSeedAndSequenceProduceIdenticalReadableLine","status":"Passed","duration":0.0015773,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.CoinEconomyTests.StationaryPointAndReverseReplayGeometryAreStable","status":"Passed","duration":0.000483,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.CoinEconomyTests.SweptContactCatchesFastCrossingButNotWrongLane","status":"Passed","duration":0.0002917,"message":null,"stackTrace":null}

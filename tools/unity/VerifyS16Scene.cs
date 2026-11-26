@@ -1,0 +1,18 @@
+using System;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using StayDry.Persistence;
+using StayDry.Equipment;
+using StayDry.Economy;
+using StayDry.Run;
+if(EditorApplication.isPlaying)throw new Exception("Stop Play first");
+var all=UnityEngine.Object.FindObjectsByType<PlayerProfileController>(FindObjectsInactive.Include,FindObjectsSortMode.None);if(all.Length!=1)throw new Exception("One profile owner required");var p=all[0];var so=new SerializedObject(p);
+foreach(var field in new[]{"session","boosts","coins"})if(so.FindProperty(field).objectReferenceValue==null)throw new Exception("Profile binding: "+field);
+if(so.FindProperty("directoryOverride").stringValue!="")throw new Exception("QA override left in production scene");
+var boosts=UnityEngine.Object.FindAnyObjectByType<RunBoostController>();var prep=UnityEngine.Object.FindAnyObjectByType<BoostPreparationView>();if(new SerializedObject(boosts).FindProperty("profile").objectReferenceValue!=p||new SerializedObject(prep).FindProperty("profile").objectReferenceValue!=p||new SerializedObject(prep).FindProperty("balance").objectReferenceValue==null)throw new Exception("Profile UI/start gate binding");
+var source=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/StayDry/Prefabs/PlayerProfileRoot.prefab");if(source==null||source.GetComponent<PlayerProfileController>()==null||new SerializedObject(source.GetComponent<PlayerProfileController>()).FindProperty("directoryOverride").stringValue!="")throw new Exception("Profile source invalid");
+var ui=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/StayDry/Prefabs/UI/BoostPreparation.prefab");if(new SerializedObject(ui.GetComponent<BoostPreparationView>()).FindProperty("balance").objectReferenceValue==null)throw new Exception("Source balance missing");
+int missing=0;foreach(var root in p.gameObject.scene.GetRootGameObjects())foreach(var t in root.GetComponentsInChildren<Transform>(true))missing+=GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject);if(missing!=0)throw new Exception("Missing scripts");
+EditorSceneManager.SaveScene(p.gameObject.scene);AssetDatabase.SaveAssets();return new{profileOwners=all.Length,profileLinks=true,startGate=true,balanceSource=true,qaOverride=false,profileSource=true,missingScripts=missing,playing=Application.isPlaying,scene=p.gameObject.scene.path,dirty=p.gameObject.scene.isDirty,sideRainPerSecond=StayDry.Health.WeatherTimeline.ExposedLossPerSecond,defaultDirectory=p.DirectoryPath};

@@ -1,0 +1,22 @@
+using System;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using StayDry.Input;
+using StayDry.Run;
+using StayDry.Umbrella;
+using StayDry.Presentation;
+if(Application.isPlaying)throw new Exception("Expected stopped Editor");
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();int missing=0;
+void Count(GameObject root){foreach(var t in root.GetComponentsInChildren<Transform>(true))missing+=GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject);}
+foreach(var root in scene.GetRootGameObjects())Count(root);
+foreach(var path in new[]{"Assets/StayDry/Prefabs/Umbrella.prefab","Assets/StayDry/Prefabs/UI/LeftControls.prefab","Assets/StayDry/Prefabs/UI/HealthHud.prefab"})Count(AssetDatabase.LoadAssetAtPath<GameObject>(path));
+var controller=UnityEngine.Object.FindAnyObjectByType<UmbrellaController>();var aim=UnityEngine.Object.FindAnyObjectByType<UmbrellaAimView>();var bar=UnityEngine.Object.FindAnyObjectByType<TouchUmbrellaControl>();
+UnityEngine.Object Field(UnityEngine.Object obj,string name)=>new SerializedObject(obj).FindProperty(name).objectReferenceValue;
+bool links=Field(aim,"umbrella")==controller&&Field(bar,"umbrella")==controller&&Field(controller,"session")!=null&&Field(controller,"input")!=null;
+var source=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/StayDry/Prefabs/Umbrella.prefab");bool internalSource=Field(source.GetComponent<UmbrellaAimView>(),"umbrella")==source.GetComponent<UmbrellaController>();
+var caption=(UnityEngine.UI.Text)Field(bar,"caption");var bg=caption.transform.parent.Find("UmbrellaCaptionBackground").GetComponent<UnityEngine.UI.Image>();
+int count=UnityEngine.Object.FindObjectsByType<UmbrellaController>(FindObjectsSortMode.None).Length;
+if(missing!=0||!links||!internalSource||count!=1||bg.raycastTarget)throw new Exception("Missing scripts/bindings or unexpected controllers");
+if(scene.isDirty)EditorSceneManager.SaveScene(scene);
+return new{scene=scene.path,playing=Application.isPlaying,dirty=scene.isDirty,missingScripts=missing,controllerCount=count,sceneLinks=links,internalSourceLink=internalSource,captionBackdrop=true,captionInterceptsPointer=bg.raycastTarget,tiltPivot=aim.TiltPivot.name};

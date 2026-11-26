@@ -1,0 +1,32 @@
+using System;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.Events;
+using UnityEditor.SceneManagement;
+using StayDry.Run;
+using StayDry.Equipment;
+using StayDry.Runner;
+using StayDry.Presentation;
+if(Application.isPlaying)throw new Exception("Stopped RunLoop required");
+if(UnityEngine.Object.FindAnyObjectByType<RunEntryController>()!=null)throw new Exception("Entry already exists");
+const string pref="Assets/StayDry/Prefabs/";
+void Link(UnityEngine.Object o,string f,UnityEngine.Object v){var so=new SerializedObject(o);so.FindProperty(f).objectReferenceValue=v;so.ApplyModifiedPropertiesWithoutUndo();}
+GameObject Child(string name,Transform parent){var g=new GameObject(name);g.transform.SetParent(parent,false);return g;}
+VisualSlot Art(string name,string path,Transform parent,float targetHeight){var g=Child(name,parent);var root=Child("VisualRoot",g.transform);var slot=g.AddComponent<VisualSlot>();Link(slot,"visualRoot",root.transform);var model=AssetDatabase.LoadAssetAtPath<GameObject>(path);slot.Replace(model);var renderers=slot.CurrentVisual.GetComponentsInChildren<Renderer>();var bounds=renderers[0].bounds;foreach(var r in renderers)bounds.Encapsulate(r.bounds);float scale=targetHeight/bounds.size.y;var so=new SerializedObject(slot);so.FindProperty("localScale").vector3Value=Vector3.one*scale;so.FindProperty("localPosition").vector3Value=new Vector3(-bounds.center.x,-bounds.min.y,-bounds.center.z)*scale;so.ApplyModifiedPropertiesWithoutUndo();slot.Replace(model);return slot;}
+var owner=new GameObject("RunEntryRoot");var entry=owner.AddComponent<RunEntryController>();var stage=Child("EntryStage",owner.transform);stage.transform.localPosition=new Vector3(0,0,-1.9f);var hinge=Child("DoorHinge",stage.transform);hinge.transform.localPosition=new Vector3(-.55f,0,0);var door=Art("ShopDoor","Assets/StayDryArt_v01/Prefabs/EN_Door.prefab",hinge.transform,2.15f);door.transform.localPosition=Vector3.right*.55f;
+var closed=Art("ClosedUmbrella","Assets/StayDryArt_v01/Prefabs/UM02_UmbrellaClosed.prefab",owner.transform,1.1f).gameObject;stage.SetActive(false);closed.SetActive(false);Link(entry,"stage",stage);Link(entry,"doorHinge",hinge.transform);Link(entry,"closedUmbrella",closed);PrefabUtility.SaveAsPrefabAssetAndConnect(owner,pref+"RunEntryRoot.prefab",InteractionMode.AutomatedAction);
+var session=UnityEngine.Object.FindAnyObjectByType<RunSessionController>();var boosts=UnityEngine.Object.FindAnyObjectByType<RunBoostController>();var runner=UnityEngine.Object.FindAnyObjectByType<RunnerController>();var aim=UnityEngine.Object.FindAnyObjectByType<UmbrellaAimView>();var umbrellaVisual=aim.GetComponent<VisualSlot>();
+Link(entry,"session",session);Link(entry,"boosts",boosts);Link(entry,"runner",runner);Link(entry,"visualRoot",runner.Visual.Root);Link(entry,"umbrellaPivot",runner.UmbrellaPivot);Link(entry,"openCanopyRoot",umbrellaVisual.Root);
+GameObject Rect(string name,Transform parent,Vector2 min,Vector2 max,Vector2 lo,Vector2 hi){var g=new GameObject(name,typeof(RectTransform));g.transform.SetParent(parent,false);var r=(RectTransform)g.transform;r.anchorMin=min;r.anchorMax=max;r.offsetMin=lo;r.offsetMax=hi;return g;}
+UnityEngine.UI.Text Text(GameObject g,string text,int size){var t=g.AddComponent<UnityEngine.UI.Text>();t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");t.text=text;t.fontSize=size;t.color=Color.white;t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;return t;}
+UnityEngine.UI.Button Button(GameObject g,string text,UnityEngine.Events.UnityAction action){var image=g.AddComponent<UnityEngine.UI.Image>();image.color=new Color(.1f,.35f,.4f);var b=g.AddComponent<UnityEngine.UI.Button>();UnityEventTools.AddPersistentListener(b.onClick,action);Text(Rect("Label",g.transform,Vector2.zero,Vector2.one,Vector2.zero,Vector2.zero),text,22);return b;}
+var canvasGo=new GameObject("EntryCanvas",typeof(RectTransform),typeof(Canvas),typeof(UnityEngine.UI.CanvasScaler),typeof(UnityEngine.UI.GraphicRaycaster),typeof(RunEntryView));var canvas=canvasGo.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=50;var scaler=canvasGo.GetComponent<UnityEngine.UI.CanvasScaler>();scaler.uiScaleMode=UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(540,960);scaler.matchWidthOrHeight=.5f;var view=canvasGo.GetComponent<RunEntryView>();
+var panel=Rect("EntryOverlay",canvasGo.transform,Vector2.zero,Vector2.one,Vector2.zero,Vector2.zero);var bg=panel.AddComponent<UnityEngine.UI.Image>();bg.color=new Color(0,0,0,.08f);
+var safe=Rect("SafeArea",panel.transform,Vector2.zero,Vector2.one,Vector2.zero,Vector2.zero);var card=Rect("EntryCard",safe.transform,new Vector2(.04f,0),new Vector2(.96f,0),new Vector2(0,30),new Vector2(0,200));card.AddComponent<UnityEngine.UI.Image>().color=new Color(.025f,.065f,.09f,.94f);var label=Text(Rect("Status",card.transform,Vector2.up,Vector2.one,new Vector2(10,-48),new Vector2(-10,-6)),"KAPIDAN ÇIKIŞ",24);
+var skip=Button(Rect("Skip",card.transform,Vector2.zero,new Vector2(.48f,0),new Vector2(12,62),new Vector2(-6,108)),"Atla",view.Skip);
+Button(Rect("Cancel",card.transform,new Vector2(.52f,0),Vector2.right,new Vector2(6,62),new Vector2(-12,108)),"Vazgeç",view.Cancel);
+var pause=Button(Rect("Pause",card.transform,Vector2.zero,Vector2.right,new Vector2(12,10),new Vector2(-12,52)),"Duraklat",view.TogglePause);Link(view,"panel",panel);Link(view,"safeArea",safe.GetComponent<RectTransform>());Link(view,"status",label);Link(view,"skipButton",skip);Link(view,"pauseText",pause.GetComponentInChildren<UnityEngine.UI.Text>());
+PrefabUtility.SaveAsPrefabAssetAndConnect(canvasGo,pref+"UI/EntryOverlay.prefab",InteractionMode.AutomatedAction);Link(view,"entry",entry);Link(view,"session",session);
+var cameraRig=UnityEngine.Object.FindAnyObjectByType<RunnerCamera>();var cameraSO=new SerializedObject(cameraRig);cameraSO.FindProperty("offset").vector3Value=new Vector3(0,5,-9);cameraSO.FindProperty("lookAhead").floatValue=2.5f;cameraSO.ApplyModifiedPropertiesWithoutUndo();cameraRig.GetComponent<Camera>().fieldOfView=62;
+EditorSceneManager.MarkSceneDirty(owner.scene);EditorSceneManager.SaveScene(owner.scene);AssetDatabase.SaveAssets();return new{entry=pref+"RunEntryRoot.prefab",ui=pref+"UI/EntryOverlay.prefab",duration=1.8,door="shop",cameraOffset=new[]{0,5,-9},fov=62,lookAhead=2.5};

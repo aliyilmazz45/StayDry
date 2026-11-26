@@ -1,0 +1,176 @@
+{
+  "task": "S16",
+  "status": "PC_DONE",
+  "next": "S17",
+  "date": "2026-11-23",
+  "rainRawHealthPerSecond": 1,
+  "tests": {
+    "editPassed": 295,
+    "playPassed": 78,
+    "failed": 0,
+    "previousIncluded": "278Edit+74Play"
+  },
+  "redEvidence": {
+    "rain": "rain-red-retry.json:3/9 failed with old rate",
+    "profile": "profile-red.json:8/13 failed before transactional Write",
+    "requiredFields": "required-red.json:4/4 failed before corruption detection fix"
+  },
+  "nativeSave": {
+    "bankedGold": 7,
+    "gems": 2,
+    "appearance": "qa_blue",
+    "settingsVolume": 0.4,
+    "savePath": "C:/Users/LENOVO/Desktop/Stay Dry/docs/evidence/S16/native-profile",
+    "entrySeconds": 1.8,
+    "entryClock": 0,
+    "entryScore": 0,
+    "entryDamage": 0,
+    "entryGold": 0,
+    "timedHandoff": true,
+    "stockBefore": 3,
+    "stockAfter": 2,
+    "cancelNoCharge": true,
+    "duplicateNoCharge": true,
+    "staleStockAtomic": true,
+    "freeSkip": true,
+    "fullHealth": 200,
+    "baseHealth": 100,
+    "pausedPose": true,
+    "gestureRightCenterLeft": true,
+    "gestureUsed": 0.4,
+    "rain": 0.4000000000000057,
+    "healthAfterGesture": 99.6,
+    "gestureCooldown": 0.0
+  },
+  "coldLoadSeparatePlay": {
+    "coldLoad": true,
+    "gold": 7,
+    "gems": 2,
+    "stocks": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "appearance": "qa_blue",
+    "volume": 0.4,
+    "sound": false,
+    "haptics": false,
+    "newRunWallet": 0,
+    "phase": "Ready",
+    "oldOperationsDoNotRepeat": true,
+    "loadStatus": "Loaded"
+  },
+  "longRun": {
+    "gold": 210,
+    "coinAwards": 210,
+    "maxCoins": 7,
+    "createdCoins": 7,
+    "claimedMask": 127,
+    "method": "24000x.05 common-clock real CharacterController; discrete lane requests and base umbrella, health enabled",
+    "time": 1199.9999999994563,
+    "distance": 5253.749999997028,
+    "speed": 4.5,
+    "rain": 10.949999999996422,
+    "recovered": 76.95000262260079,
+    "missingExposure": 0,
+    "health": 100.0,
+    "hits": 22,
+    "plans": 162,
+    "completed": 161,
+    "waves": 179,
+    "uniquePuddles": 179,
+    "maxPlayerError": 1.2191776477266103e-09,
+    "maxVehicleError": 9.094947017729282e-13,
+    "maxTimingError": 5.684341886080802e-14,
+    "maxRenderedOverlapError": 7.217781870849649e-06,
+    "quietSamples": 6445,
+    "swipes": 239,
+    "groundChecks": 240,
+    "rebases": 20,
+    "maxPuddles": 5,
+    "patterns": {
+      "MotorcycleLeft": 30,
+      "MotorcycleRight": 37,
+      "MinibusLeft": 14,
+      "CarRight": 27,
+      "MotorcyclePair": 18,
+      "CarLeft": 28,
+      "MinibusRight": 8
+    },
+    "created": {
+      "road": 50,
+      "environment": 18,
+      "puddle": 10,
+      "vehicle": 4,
+      "wave": 2
+    }
+  },
+  "sameS15HazardEvents": true,
+  "meta": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "C:/Users/LENOVO/Desktop/Stay Dry/StayDry",
+    "files_checked": 949,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "scene": {
+    "profileOwners": 1,
+    "profileLinks": true,
+    "startGate": true,
+    "balanceSource": true,
+    "qaOverride": false,
+    "profileSource": true,
+    "missingScripts": 0,
+    "playing": false,
+    "scene": "Assets/StayDry/Scenes/RunLoop.unity",
+    "dirty": false,
+    "sideRainPerSecond": 1.0,
+    "defaultDirectory": "C:/Users/LENOVO/AppData/LocalLow/DefaultCompany/StayDry\\StayDry"
+  },
+  "review": {
+    "freshReadOnlyReview": true,
+    "importantFinding": "Missing required scalar fields silently defaulted",
+    "resolution": "Root required-field validation;4RED->GREEN cases;all295Edit+78Playgreen"
+  },
+  "console": {
+    "newErrors": 0,
+    "newWarnings": 0,
+    "historyCleared": false,
+    "cursor": 248,
+    "groundTruth": {
+      "sampledUtc": "2026-11-23T07:17:53.4744769Z",
+      "ageMs": 74,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 1,
+      "seeded": true
+    }
+  },
+  "editorFinal": {
+    "play": false,
+    "autoTick": false,
+    "runInBackground": false,
+    "gameView": [
+      540,
+      960
+    ],
+    "sceneSaved": true
+  },
+  "open": [
+    "Physical phone/Android build/release/FPS",
+    "S17 shop",
+    "S18 Fan game flow",
+    "S19/S20 final art",
+    "S22 settings menu",
+    "S23 human balance"
+  ],
+  "commitPush": false
+}

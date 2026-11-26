@@ -1,0 +1,328 @@
+{
+  "task": "S14",
+  "status": "DONE_PC",
+  "date": "2026-11-23",
+  "next": "S15",
+  "editMode": {
+    "passed": 263,
+    "failed": 0
+  },
+  "playMode": {
+    "total": 66,
+    "passed": 66,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "previousS02S13RegressionIncluded": true,
+  "native": {
+    "fiveTypes": true,
+    "zeroStockRejected": true,
+    "allMask": 31,
+    "capacity200": true,
+    "protection80": true,
+    "snapshotImmutable": true,
+    "stockPerType": 3,
+    "noConsumption": true,
+    "duplicateStartRejected": true,
+    "sameRunCancel": true,
+    "bonusNotRefilled": true,
+    "base100": true,
+    "noAutomaticReselection": true,
+    "appearanceUnchanged": true,
+    "staleStockBlocksStart": true,
+    "menuStopsClockAndGold": true,
+    "keyboardPauseGuard": true,
+    "finalMenu": true
+  },
+  "boostedDefense": {
+    "mode": 1,
+    "pattern": "MinibusLeft",
+    "ActiveSeconds": 62.04999999999861,
+    "WaveAt": 61.399999999998876,
+    "CrossingZ": 188.9300921209416,
+    "playerZ": 191.07037353515625,
+    "raw": 10.0,
+    "applied": 2.0,
+    "rain": 2.9999999999998295,
+    "recovery": 0.0,
+    "missingExposure": 0,
+    "health": 195.00000000000017,
+    "lane": 2,
+    "barFingerUsed": true,
+    "speed": 3.2963430444110373
+  },
+  "umbrella": {
+    "capacity": 200.0,
+    "health": 170.0,
+    "rain": 30.0,
+    "hold": 5.0,
+    "cooldown": 3.6,
+    "protection": 0.8,
+    "phase": "Cooldown",
+    "stock": 3
+  },
+  "longRun": {
+    "gold": 210,
+    "coinAwards": 210,
+    "maxCoins": 7,
+    "createdCoins": 7,
+    "claimedMask": 127,
+    "method": "24000x.05 common-clock real CharacterController; discrete lane requests and base umbrella, health enabled",
+    "time": 1199.9999999994563,
+    "distance": 5253.749999997028,
+    "speed": 4.5,
+    "rain": 59.99999999997783,
+    "recovered": 120.00000238416362,
+    "missingExposure": 0,
+    "health": 100.0,
+    "hits": 20,
+    "plans": 126,
+    "completed": 125,
+    "waves": 141,
+    "uniquePuddles": 141,
+    "maxPlayerError": 1.2005330063402653e-09,
+    "maxVehicleError": 6.821210263296962e-13,
+    "maxTimingError": 5.684341886080802e-14,
+    "maxRenderedOverlapError": 1.5083385960679152e-05,
+    "quietSamples": 6525,
+    "swipes": 208,
+    "groundChecks": 240,
+    "rebases": 20,
+    "maxPuddles": 5,
+    "patterns": {
+      "MotorcycleLeft": 22,
+      "MotorcycleRight": 28,
+      "MotorcyclePair": 17,
+      "MinibusLeft": 11,
+      "CarRight": 17,
+      "CarLeft": 22,
+      "MinibusRight": 9
+    },
+    "created": {
+      "road": 50,
+      "environment": 18,
+      "puddle": 10,
+      "vehicle": 4,
+      "wave": 2
+    }
+  },
+  "sameTrafficPlansAsS13": true,
+  "layouts": [
+    {
+      "width": 540,
+      "height": 960,
+      "cardInsideSafeArea": true,
+      "allTextFits": true,
+      "minimumTextPixels": 18.0,
+      "blocksGameInput": true,
+      "selectedMask": 0,
+      "startInteractable": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "cardInsideSafeArea": true,
+      "allTextFits": true,
+      "minimumTextPixels": 12.3160124,
+      "blocksGameInput": true,
+      "selectedMask": 0,
+      "startInteractable": true
+    },
+    {
+      "width": 320,
+      "height": 960,
+      "cardInsideSafeArea": true,
+      "allTextFits": true,
+      "minimumTextPixels": 10.8548927,
+      "blocksGameInput": true,
+      "selectedMask": 0,
+      "startInteractable": true
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "cardInsideSafeArea": true,
+      "allTextFits": true,
+      "minimumTextPixels": 12.9,
+      "blocksGameInput": true,
+      "selectedMask": 0,
+      "startInteractable": true
+    }
+  ],
+  "controls": [
+    {
+      "width": 540,
+      "height": 960,
+      "barBounds": [
+        300.0,
+        33.0,
+        208.0,
+        82.0
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "barBounds": [
+        186.895737,
+        24.1657,
+        149.76,
+        59.0399933
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    },
+    {
+      "width": 320,
+      "height": 960,
+      "barBounds": [
+        164.8424,
+        23.1967964,
+        133.12,
+        52.4800072
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "barBounds": [
+        720.0,
+        33.0,
+        208.0,
+        82.0
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    }
+  ],
+  "scene": {
+    "prepLinks": true,
+    "prepBridge": true,
+    "boostOwners": 1,
+    "prepCanvasOrder": 60,
+    "coinLinks": true,
+    "coinHud": true,
+    "coinVisual": true,
+    "coinOwners": 1,
+    "coinPoolChildren": 0,
+    "weatherSource": true,
+    "weatherLink": true,
+    "weather": true,
+    "healthOwners": 1,
+    "scene": "Assets/StayDry/Scenes/RunLoop.unity",
+    "dirty": false,
+    "playing": false,
+    "missingScripts": 0,
+    "links": true,
+    "clockCount": 1,
+    "trafficCount": 1,
+    "directorCount": 1,
+    "swipeCount": 1,
+    "activeJoystick": false,
+    "swipeOnly": true,
+    "forwardBack": false,
+    "playerRamp": true,
+    "vehicleRamp": true,
+    "waveSpeed": 8.0,
+    "playerSourceRamp": true,
+    "poolChildren": 0,
+    "barAnchor": [
+      1.0,
+      0.0
+    ]
+  },
+  "meta": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "C:/Users/LENOVO/Desktop/Stay Dry/StayDry",
+    "files_checked": 918,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "console": {
+    "cursor": 1469,
+    "finalNewErrors": 0,
+    "finalNewWarnings": 0,
+    "groundTruth": {
+      "sampledUtc": "2026-11-22T23:48:09.8471131Z",
+      "ageMs": 118,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 1,
+      "seeded": true
+    },
+    "retainedCounts": {
+      "error": 21,
+      "warn": 28,
+      "log": 1420
+    },
+    "note": "Three compiler warnings from RED-only scaffolds resolved in implementation; history retained, no explicit console clear"
+  },
+  "review": {
+    "importantFindings": 1,
+    "resolved": 1,
+    "remaining": 0,
+    "readOnlyRechecked": true,
+    "regression": "PauseShortcutCannotResumeWorldBehindPreparation: RED Running, final GREEN Paused",
+    "minorResolved": "Global Enter ignored while preparation is open; standard focused UI submit retained"
+  },
+  "editor": {
+    "playing": false,
+    "autoTick": false,
+    "runInBackground": false,
+    "width": 540,
+    "height": 960
+  },
+  "commitPush": false,
+  "limits": [
+    "S14 preview does not consume stock at start; S15 adds entry and atomic active-start debit",
+    "Stock is runtime only; persistence S16/store S17/paid revive S18 remain pending",
+    "No physical phone/Android/release/FPS verification; temporary art unchanged"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "success": true,
+  "command": "recompile",
+  "data": {
+    "status": "completed",
+    "compiling": false,
+    "failed": false,
+    "compilationFailed": false,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\Equipment\\RunBoostController.cs(14,29): warning CS0067: The event 'RunBoostController.Changed' is never used",
+        "file": "Assets\\StayDry\\Runtime\\Equipment\\RunBoostController.cs",
+        "line": 14,
+        "column": 29,
+        "code": "CS0067",
+        "message": "The event 'RunBoostController.Changed' is never used"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\Equipment\\RunBoostController.cs(9,38): warning CS0414: The field 'RunBoostController.starterStock' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\Equipment\\RunBoostController.cs",
+        "line": 9,
+        "column": 38,
+        "code": "CS0414",
+        "message": "The field 'RunBoostController.starterStock' is assigned but its value is never used"
+      }
+    ],
+    "summary": {
+      "errors": 0,
+      "warnings": 2
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "Assets\\StayDry\\Runtime\\Equipment\\RunBoostController.cs(14,29): The event 'RunBoostController.Changed' is never used",
+    "Assets\\StayDry\\Runtime\\Equipment\\RunBoostController.cs(9,38): The field 'RunBoostController.starterStock' is assigned but its value is never used"
+  ]
+}

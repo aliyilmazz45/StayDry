@@ -1,5 +1,8 @@
 # S00 — Referans analizi ve Kuru Kal algoritma önerisi
 
+> S11 güncellemesi: Kullanıcı kontrolü swipe + sağ alt şemsiye olarak değiştirdi; ileri/geri/controller kaldırıldı. Kapalı referans oyunlarla ilgili gözlem/çıkarım/bilinmeyen sınırı değişmez. Üretim algoritmasının son hız integrali ve8m/s su hizalama uyarlaması docs/evidence/S11_HIZ_SWIPE.md içinde; eski kontrol önerileri tarihsel araştırma notudur.
+
+
 Tarih: 22 Kasım 2026 (Europe/Istanbul). Durum: S00 belge araştırması tamamlandı; Unity uygulaması ve oynanış doğrulaması yapılmadı. Bu rapor ticari oyunların kaynak kodunu yeniden elde ettiğini iddia etmez.
 
 ## 1. Kanıt yöntemi ve sınır

@@ -1,0 +1,9 @@
+{"fullName":"StayDry.Tests.WeatherTimelineTests.DryingWaitsSixSecondsAndRestoresOneRawPerSecond(100)","status":"Passed","duration":0.0497858,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WeatherTimelineTests.DryingWaitsSixSecondsAndRestoresOneRawPerSecond(200)","status":"Passed","duration":0.0001107,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WeatherTimelineTests.InvalidAmountsTimesAndReverseIntervalsAreRejected","status":"Passed","duration":0.0442863,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WeatherTimelineTests.LethalRainCannotBeUndoneByLaterDryingOrDirectHeal","status":"Passed","duration":0.0005272,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WeatherTimelineTests.MissingLifecycleIntervalHasNoCatchupOrFreeHealing","status":"Passed","duration":0.0005305,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WeatherTimelineTests.NewPositiveDamageRestartsDelayWhileZeroDamageDoesNot","status":"Passed","duration":0.0002342,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WeatherTimelineTests.RainEndsCleanClockAtLastWetInstantAndSplitFramesAgree","status":"Passed","duration":0.0004155,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WeatherTimelineTests.RainUsesRawSixPerSecondAtBothCapacities(100)","status":"Passed","duration":0.0004319,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.WeatherTimelineTests.RainUsesRawSixPerSecondAtBothCapacities(200)","status":"Passed","duration":5.05E-05,"message":null,"stackTrace":null}

@@ -1,0 +1,208 @@
+{
+  "baseline": {
+    "action": "Read",
+    "state": "Paused",
+    "time": 8.238020395860076,
+    "health": 90.0,
+    "wetness": 0.09999999999999998,
+    "emitted": 1,
+    "hits": 1,
+    "raw": 10.0,
+    "applied": 10.0,
+    "x": 0.0,
+    "z": 24.714061737060547,
+    "score": 24.714061187580228,
+    "minimumBackZ": 23.9749012,
+    "runMatches": true,
+    "umbrellaSide": 0,
+    "waves": [
+      {
+        "id": "7ef3553990554328b5944b2698826834",
+        "kind": "Car",
+        "side": -1,
+        "consumed": true,
+        "emitted": 7.875,
+        "end": 8.575
+      }
+    ],
+    "leftWet": true
+  },
+  "pause": {
+    "action": "Read",
+    "state": "Paused",
+    "time": 8.238020395860076,
+    "health": 90.0,
+    "wetness": 0.09999999999999998,
+    "emitted": 1,
+    "hits": 1,
+    "raw": 10.0,
+    "applied": 10.0,
+    "x": 0.0,
+    "z": 24.714061737060547,
+    "score": 24.714061187580228,
+    "minimumBackZ": 23.9749012,
+    "runMatches": true,
+    "umbrellaSide": 0,
+    "waves": [
+      {
+        "id": "7ef3553990554328b5944b2698826834",
+        "kind": "Car",
+        "side": -1,
+        "consumed": true,
+        "emitted": 7.875,
+        "end": 8.575
+      }
+    ],
+    "leftWet": true
+  },
+  "swap": {
+    "action": "Swap",
+    "state": "Paused",
+    "time": 8.238020395860076,
+    "health": 90.0,
+    "wetness": 0.09999999999999998,
+    "emitted": 1,
+    "hits": 1,
+    "raw": 10.0,
+    "applied": 10.0,
+    "x": 0.0,
+    "z": 24.714061737060547,
+    "score": 24.714061187580228,
+    "minimumBackZ": 23.9749012,
+    "runMatches": true,
+    "umbrellaSide": 0,
+    "waves": [
+      {
+        "id": "7ef3553990554328b5944b2698826834",
+        "kind": "Car",
+        "side": -1,
+        "consumed": true,
+        "emitted": 7.875,
+        "end": 8.575
+      }
+    ],
+    "leftWet": true
+  },
+  "backtrack": {
+    "action": "Read",
+    "state": "Paused",
+    "time": 9.24758280441165,
+    "health": 90.0,
+    "wetness": 0.09999999999999998,
+    "emitted": 1,
+    "hits": 1,
+    "raw": 10.0,
+    "applied": 10.0,
+    "x": 0.0,
+    "z": 26.242748260498047,
+    "score": 26.24274841323495,
+    "minimumBackZ": 23.9767685,
+    "runMatches": true,
+    "umbrellaSide": 0,
+    "waves": [],
+    "leftWet": true
+  },
+  "second": {
+    "action": "Read",
+    "state": "Paused",
+    "time": 20.235738437157124,
+    "health": 83.99999976158142,
+    "wetness": 0.16000000238418577,
+    "emitted": 2,
+    "hits": 2,
+    "raw": 20.0,
+    "applied": 6.000000238418579,
+    "x": 0.0,
+    "z": 60.70721435546875,
+    "score": 60.70721531147137,
+    "minimumBackZ": 23.9767685,
+    "runMatches": true,
+    "umbrellaSide": 0,
+    "waves": [
+      {
+        "id": "85c718764fc94590b60458ac55132d3a",
+        "kind": "Minibus",
+        "side": 1,
+        "consumed": true,
+        "emitted": 19.875,
+        "end": 20.85
+      }
+    ],
+    "leftWet": true
+  },
+  "protected": {
+    "action": "Read",
+    "state": "Paused",
+    "time": 8.232802298851311,
+    "health": 96.99999988079071,
+    "wetness": 0.030000001192092896,
+    "emitted": 1,
+    "hits": 1,
+    "raw": 10.0,
+    "applied": 3.0000001192092896,
+    "x": 0.0,
+    "z": 24.698406219482422,
+    "score": 24.698406896553934,
+    "minimumBackZ": 23.9767685,
+    "runMatches": true,
+    "umbrellaSide": 0,
+    "waves": [
+      {
+        "id": "c68cda9b7c794896b59df9a563b63f73",
+        "kind": "Car",
+        "side": -1,
+        "consumed": true,
+        "emitted": 7.875,
+        "end": 8.575
+      }
+    ],
+    "leftWet": true
+  },
+  "wrong": {
+    "action": "Read",
+    "state": "Paused",
+    "time": 8.234665213618428,
+    "health": 90.0,
+    "wetness": 0.09999999999999998,
+    "emitted": 1,
+    "hits": 1,
+    "raw": 10.0,
+    "applied": 10.0,
+    "x": 0.0,
+    "z": 24.703994750976562,
+    "score": 24.703995640855283,
+    "minimumBackZ": 23.9767685,
+    "runMatches": true,
+    "umbrellaSide": 0,
+    "waves": [
+      {
+        "id": "448efc204a6d4302a774d0b35825e513",
+        "kind": "Car",
+        "side": -1,
+        "consumed": true,
+        "emitted": 7.875,
+        "end": 8.575
+      }
+    ],
+    "leftWet": true
+  },
+  "dry": {
+    "action": "Read",
+    "state": "Paused",
+    "time": 9.003658303059638,
+    "health": 100.0,
+    "wetness": 0.0,
+    "emitted": 0,
+    "hits": 0,
+    "raw": 0.0,
+    "applied": 0.0,
+    "x": 0.0,
+    "z": 27.010974884033203,
+    "score": 27.010974909178913,
+    "minimumBackZ": 23.9767685,
+    "runMatches": true,
+    "umbrellaSide": 0,
+    "waves": [],
+    "leftWet": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "editMode": 31,
+  "playMode": 6,
+  "guidFiles": 716,
+  "guidErrors": 0,
+  "liveFrameProof": true,
+  "realBackstepAndScore": {
+    "start": 40.236805,
+    "minimum": 39.4936256,
+    "end": 39.9462929,
+    "scoreBefore": 40.236805,
+    "scoreAfter": 40.236805,
+    "offset": -1.5,
+    "state": "Paused",
+    "ground": true
+  },
+  "characterSwap": {
+    "sameRun": true,
+    "sameScore": true,
+    "sameCollider": true,
+    "sameCameraTarget": true,
+    "samePivot": true,
+    "samePosition": true,
+    "visual": "CH04_08(Clone)"
+  },
+  "streetSwap": true,
+  "originShiftScorePreserved": true,
+  "review": "No critical or important findings in independent read-only S03 review",
+  "androidTested": false
+}

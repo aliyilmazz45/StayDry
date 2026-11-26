@@ -1,0 +1,303 @@
+{
+  "task": "S13",
+  "status": "DONE_PC",
+  "date": "2026-11-23",
+  "next": "S14",
+  "editMode": {
+    "passed": 252,
+    "failed": 0
+  },
+  "playMode": {
+    "total": 59,
+    "passed": 59,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "previousS02S12RegressionIncluded": true,
+  "native": {
+    "collected": 7,
+    "duplicateRejected": true,
+    "scoreSeparate": true,
+    "distance": 16.529999999999927,
+    "hud": "ALTIN 7",
+    "lostAndResultsGold": 7,
+    "sameRunPreserved": true,
+    "newRunReset": true,
+    "visualSwap": true,
+    "capturedCoins": 3,
+    "active": 4,
+    "created": 7,
+    "health": 100.0,
+    "bar": "lower right",
+    "method": "Saved RunLoop, same movement/input owner and shared frame kernel"
+  },
+  "longRun": {
+    "gold": 210,
+    "coinAwards": 210,
+    "maxCoins": 7,
+    "createdCoins": 7,
+    "claimedMask": 127,
+    "method": "24000x.05 common-clock real CharacterController; discrete lane requests and base umbrella, health enabled",
+    "time": 1199.9999999994563,
+    "distance": 5253.749999997028,
+    "speed": 4.5,
+    "rain": 59.99999999997783,
+    "recovered": 120.00000238416362,
+    "missingExposure": 0,
+    "health": 100.0,
+    "hits": 20,
+    "plans": 126,
+    "completed": 125,
+    "waves": 141,
+    "uniquePuddles": 141,
+    "maxPlayerError": 1.2005330063402653e-09,
+    "maxVehicleError": 6.821210263296962e-13,
+    "maxTimingError": 5.684341886080802e-14,
+    "maxRenderedOverlapError": 1.5083385960679152e-05,
+    "quietSamples": 6525,
+    "swipes": 208,
+    "groundChecks": 240,
+    "rebases": 20,
+    "maxPuddles": 5,
+    "patterns": {
+      "MotorcycleLeft": 22,
+      "MotorcycleRight": 28,
+      "MotorcyclePair": 17,
+      "MinibusLeft": 11,
+      "CarRight": 17,
+      "CarLeft": 22,
+      "MinibusRight": 9
+    },
+    "created": {
+      "road": 50,
+      "environment": 18,
+      "puddle": 10,
+      "vehicle": 4,
+      "wave": 2
+    }
+  },
+  "sameTrafficPlansAsS12": true,
+  "controls": [
+    {
+      "width": 540,
+      "height": 960,
+      "barBounds": [
+        300.0,
+        33.0,
+        208.0,
+        82.0
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "barBounds": [
+        186.895737,
+        24.1657,
+        149.76,
+        59.0399933
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    },
+    {
+      "width": 320,
+      "height": 960,
+      "barBounds": [
+        164.8424,
+        23.1967964,
+        133.12,
+        52.4800072
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "barBounds": [
+        720.0,
+        33.0,
+        208.0,
+        82.0
+      ],
+      "bottomRight": true,
+      "insideSafeArea": true,
+      "captionBackdropAligned": true,
+      "joystickActive": false,
+      "swipeRaycast": "SwipeArea",
+      "barRaycast": "UmbrellaBar",
+      "twoFingers": true,
+      "oneStepPerGesture": true,
+      "staleDragRejected": true,
+      "longitudinalInput": false,
+      "sceneSwipeMode": true
+    }
+  ],
+  "hud": [
+    {
+      "width": 540,
+      "height": 960,
+      "safeArea": true,
+      "coin": "ALTIN 210",
+      "result": "En uzak mesafe: 5253,7 m\nCan 0/100 · %100 ıslak\nAltın: 210",
+      "coinTextFits": true,
+      "resultTextFits": true,
+      "bodyPreferredHeight": 71.0,
+      "bodyHeight": 86.0,
+      "nonBlocking": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "safeArea": true,
+      "coin": "ALTIN 0",
+      "result": "En uzak mesafe: 3,6 m\nCan 96,4/100 · %4 ıslak\nAltın: 0",
+      "coinTextFits": true,
+      "resultTextFits": true,
+      "bodyPreferredHeight": 68.42368,
+      "bodyHeight": 86.0,
+      "nonBlocking": true
+    },
+    {
+      "width": 320,
+      "height": 960,
+      "safeArea": true,
+      "coin": "ALTIN 0",
+      "result": "En uzak mesafe: 3,6 m\nCan 96,4/100 · %4 ıslak\nAltın: 0",
+      "coinTextFits": true,
+      "resultTextFits": true,
+      "bodyPreferredHeight": 68.84902,
+      "bodyHeight": 86.0,
+      "nonBlocking": true
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "safeArea": true,
+      "coin": "ALTIN 0",
+      "result": "En uzak mesafe: 3,6 m\nCan 96,4/100 · %4 ıslak\nAltın: 0",
+      "coinTextFits": true,
+      "resultTextFits": true,
+      "bodyPreferredHeight": 71.0,
+      "bodyHeight": 86.0,
+      "nonBlocking": true
+    }
+  ],
+  "scene": {
+    "coinLinks": true,
+    "coinHud": true,
+    "coinVisual": true,
+    "coinOwners": 1,
+    "coinPoolChildren": 0,
+    "weatherSource": true,
+    "weatherLink": true,
+    "weather": true,
+    "healthOwners": 1,
+    "scene": "Assets/StayDry/Scenes/RunLoop.unity",
+    "dirty": false,
+    "playing": false,
+    "missingScripts": 0,
+    "links": true,
+    "clockCount": 1,
+    "trafficCount": 1,
+    "directorCount": 1,
+    "swipeCount": 1,
+    "activeJoystick": false,
+    "swipeOnly": true,
+    "forwardBack": false,
+    "playerRamp": true,
+    "vehicleRamp": true,
+    "waveSpeed": 8.0,
+    "playerSourceRamp": true,
+    "poolChildren": 0,
+    "barAnchor": [
+      1.0,
+      0.0
+    ]
+  },
+  "meta": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "C:/Users/LENOVO/Desktop/Stay Dry/StayDry",
+    "files_checked": 899,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "console": {
+    "cursor": 1374,
+    "finalNewErrors": 0,
+    "finalNewWarnings": 0,
+    "groundTruth": {
+      "sampledUtc": "2026-11-22T23:15:27.9967526Z",
+      "ageMs": 130,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 1,
+      "seeded": true
+    },
+    "retainedCounts": {
+      "error": 21,
+      "warn": 25,
+      "log": 1328
+    },
+    "developmentNotes": "Two compiler warnings in RED-only scaffold (unused event/seed) resolved in implementation; history retained, no explicit console clear."
+  },
+  "review": {
+    "importantFindings": 1,
+    "resolved": 1,
+    "remaining": 0,
+    "readOnlyRechecked": true,
+    "regression": "FirstEnableMidSequenceCannotCatchUpMissedCoins: RED argument exception; GREEN in final59",
+    "minorResolved": "Initial pooled world pose before activation"
+  },
+  "editor": {
+    "playing": false,
+    "autoTick": false,
+    "runInBackground": false,
+    "width": 540,
+    "height": 960
+  },
+  "commitPush": false,
+  "limits": [
+    "Runtime run wallet only; persistence S16 and spending/store later",
+    "Initial7 +7 per quiet line is provisional economy;210gold/1200active seconds is perfect-bot evidence, not human retention data",
+    "No physical phone/Android/release/FPS verification",
+    "Existing temporary art retained; final art still open"
+  ]
+}

@@ -1,0 +1,15 @@
+using System;
+using System.Reflection;
+using UnityEngine;
+using UnityEditor;
+using StayDry.Run;
+using StayDry.Health;
+using StayDry.Runner;
+using StayDry.Persistence;
+using StayDry.Equipment;
+using StayDry.Traffic;
+using StayDry.Splash;
+using StayDry.Umbrella;
+using StayDry.Economy;
+var s=UnityEngine.Object.FindAnyObjectByType<RunSessionController>();var flow=UnityEngine.Object.FindAnyObjectByType<RunContinueController>();var h=UnityEngine.Object.FindAnyObjectByType<RunHealthController>();var r=UnityEngine.Object.FindAnyObjectByType<RunnerController>();var p=UnityEngine.Object.FindAnyObjectByType<PlayerProfileController>();var b=UnityEngine.Object.FindAnyObjectByType<RunBoostController>();var traffic=UnityEngine.Object.FindAnyObjectByType<TrafficController>();var water=UnityEngine.Object.FindAnyObjectByType<SplashWorldController>();var coin=UnityEngine.Object.FindAnyObjectByType<RunCoinController>();var um=UnityEngine.Object.FindAnyObjectByType<UmbrellaController>();var view=UnityEngine.Object.FindAnyObjectByType<RunContinueView>();void Check(bool ok,string m){if(!ok)throw new Exception(m);}void Tick(double dt)=>typeof(RunSessionController).GetMethod("AdvanceFrame",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(s,new object[]{dt});
+s.Resume();h.ApplyDamage(h.State.Current);Check(s.Session.State==RunState.Lost&&flow.CanContinue,"First lost permits choice");double active=s.Session.ActiveSeconds,distance=r.Motion.Distance;var run=s.Session.RunId;long gold=coin.Wallet.Balance,seq=traffic.LastIssuedSequence;int gems=p.Store.Current.gems;view.Continue();Check(!flow.TryContinue(),"Double continue rejected");Check(p.Store.Current.gems==gems-1,"One gem debit");Check(traffic.ActiveVehicleCount==0&&traffic.State.Count==0&&water.Waves.Count==0&&water.RegisteredPuddleCount==0,"Near threats cleared");Check(traffic.LastIssuedSequence==seq,"Traffic sequence preserved");Tick(1.25);Check(h.State.Capacity==100&&Math.Abs(h.State.Current-50)<1e-7,"Half dry at base capacity");Check(s.Session.RunId==run&&s.Session.ActiveSeconds==active&&Math.Abs(r.Motion.Distance-distance)<1e-7&&coin.Wallet.Balance==gold,"Same run frozen world/money");for(int i=0;i<5;i++)Check(b.Inventory.Count((BoostKind)i)==2,"No second boost debit");Check(Math.Abs(um.State.SideProtection-.8)<1e-9&&um.State.CooldownRemaining==0,"Umbrella mode kept/cooldown cleared");s.Pause();typeof(RunContinueView).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(view,null);SessionState.SetString("S18.LossTime",active.ToString("R",System.Globalization.CultureInfo.InvariantCulture));return new{gemBefore=gems,gemAfter=p.Store.Current.gems,duplicateRejected=true,capacity=h.State.Capacity,health=h.State.Current,wetness=h.State.Wetness01,fanProgress=flow.Progress,activeSeconds=active,distance,runId=run.ToString(),gold=coin.Wallet.Balance,clearedVehicles=traffic.ActiveVehicleCount,clearedWaves=water.Waves.Count,puddles=water.RegisteredPuddleCount,sequence=seq,sideProtection=um.State.SideProtection,stocksUnchanged=true};

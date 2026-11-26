@@ -1,0 +1,12 @@
+{
+  "geometry": "tencent/Hunyuan3D-2.1 official public demo, anonymous shape_generation",
+  "input": "user-approved CH_Base_A_v02_approval.jpg",
+  "textures": "Projection from user-supplied reference images; no generative repaint",
+  "rig": "StayDry authored skeleton and initial proximity weights",
+  "requiresReview": [
+    "Projection seams",
+    "Deformation",
+    "Clothing fitting",
+    "Provider output licence for release"
+  ]
+}

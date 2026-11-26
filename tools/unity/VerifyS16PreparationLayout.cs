@@ -1,0 +1,11 @@
+using System;
+using System.Reflection;
+using UnityEngine;
+using UnityEditor;
+using StayDry.Equipment;
+using StayDry.Persistence;
+using StayDry.Run;
+var s=UnityEngine.Object.FindAnyObjectByType<RunSessionController>();var entry=UnityEngine.Object.FindAnyObjectByType<RunEntryController>();if(s.Session.CanCancelEntry)entry.Cancel();var boosts=UnityEngine.Object.FindAnyObjectByType<RunBoostController>();boosts.OpenPreparation();
+var view=UnityEngine.Object.FindAnyObjectByType<BoostPreparationView>();typeof(BoostPreparationView).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(view,null);Canvas.ForceUpdateCanvases();var so=new SerializedObject(view);var balance=(UnityEngine.UI.Text)so.FindProperty("balance").objectReferenceValue;var card=(RectTransform)so.FindProperty("card").objectReferenceValue;var corners=new Vector3[4];card.GetWorldCorners(corners);var safe=Screen.safeArea;
+if(corners[0].x<safe.xMin-1||corners[0].y<safe.yMin-1||corners[2].x>safe.xMax+1||corners[2].y>safe.yMax+1)throw new Exception("Preparation outside safe area");if(balance.preferredHeight>balance.rectTransform.rect.height+1||balance.preferredWidth>balance.rectTransform.rect.width+1)throw new Exception("Saved balance clipped");if(balance.raycastTarget)throw new Exception("Balance steals input");
+return new{width=Screen.width,height=Screen.height,balance=balance.text,balanceFits=true,cardInsideSafeArea=true,raycastTarget=balance.raycastTarget};

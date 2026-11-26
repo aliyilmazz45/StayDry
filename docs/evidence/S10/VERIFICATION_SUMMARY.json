@@ -1,0 +1,330 @@
+{
+  "task": "S10",
+  "status": "DONE_PC",
+  "date": "2026-11-22",
+  "next": "S11",
+  "editMode": {
+    "passed": 202,
+    "failed": 0
+  },
+  "playMode": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "previousS02S09RegressionIncluded": true,
+  "longRun": {
+    "method": "24000x.05 common-clock steps; ideal lane/umbrella input via existing owners; health enabled",
+    "seconds": 1199.9999999994563,
+    "distance": 3600.0000000014525,
+    "health": 100.0,
+    "wetness": 0.0,
+    "accepted": 126,
+    "first": [
+      "MotorcycleLeft",
+      "MotorcycleRight"
+    ],
+    "patterns": {
+      "MotorcycleLeft": 22,
+      "MotorcycleRight": 28,
+      "MotorcyclePair": 17,
+      "MinibusLeft": 11,
+      "CarRight": 17,
+      "CarLeft": 22,
+      "MinibusRight": 9
+    },
+    "waves": 141,
+    "quietSamples": 6525,
+    "groundChecks": 240,
+    "maxEmissionError": 0.0,
+    "rebases": 14,
+    "maxActivePuddles": 5,
+    "maxPasses": 2,
+    "retainedDecisions": 64,
+    "history": 3,
+    "created": {
+      "road": 50,
+      "environment": 18,
+      "puddle": 10,
+      "vehicle": 4,
+      "wave": 2
+    }
+  },
+  "seedComparison": {
+    "sameSeedExactReplay": true,
+    "differentSeedDifferentSequence": true,
+    "seed20261122Events": 126,
+    "seed42Events": 126
+  },
+  "seed42": {
+    "method": "24000x.05 common-clock steps; ideal lane/umbrella input via existing owners; health enabled",
+    "seconds": 1199.9999999994563,
+    "distance": 3600.0000000014525,
+    "health": 100.0,
+    "wetness": 0.0,
+    "accepted": 126,
+    "first": [
+      "MotorcycleLeft",
+      "MotorcycleRight"
+    ],
+    "patterns": {
+      "MotorcycleLeft": 28,
+      "MotorcycleRight": 23,
+      "MotorcyclePair": 17,
+      "MinibusRight": 10,
+      "CarLeft": 20,
+      "CarRight": 23,
+      "MinibusLeft": 5
+    },
+    "waves": 143,
+    "quietSamples": 6449,
+    "groundChecks": 240,
+    "maxEmissionError": 0.0,
+    "rebases": 14,
+    "maxActivePuddles": 5,
+    "maxPasses": 2,
+    "retainedDecisions": 64,
+    "history": 3,
+    "created": {
+      "road": 50,
+      "environment": 18,
+      "puddle": 10,
+      "vehicle": 4,
+      "wave": 2
+    }
+  },
+  "generatedCarDamage": {
+    "before": 80.0,
+    "after": 70.0,
+    "HitCount": 2,
+    "LastRawDamage": 10.0,
+    "LastAppliedDamage": 10.0,
+    "ActiveSeconds": 70.84999999999812
+  },
+  "warningLayouts": [
+    {
+      "width": 540,
+      "height": 960,
+      "warning": true,
+      "bounds": [
+        288.8,
+        272.8,
+        232.400024,
+        107.200012
+      ],
+      "fontPixels": 18.0,
+      "preferredHeight": 41.0,
+      "availableHeight": 107.200012,
+      "textFits": true,
+      "raycastFree": true,
+      "controlsUnobstructed": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "warning": true,
+      "bounds": [
+        193.162842,
+        226.98143,
+        153.674316,
+        90.0371552
+      ],
+      "fontPixels": 13.4164076,
+      "preferredHeight": 40.2492256,
+      "availableHeight": 120.797516,
+      "textFits": true,
+      "raycastFree": true,
+      "controlsUnobstructed": true
+    },
+    {
+      "width": 320,
+      "height": 960,
+      "warning": true,
+      "bounds": [
+        172.5584,
+        271.8792,
+        134.8832,
+        109.041626
+      ],
+      "fontPixels": 13.8564062,
+      "preferredHeight": 38.97114,
+      "availableHeight": 141.6492,
+      "textFits": true,
+      "raycastFree": true,
+      "controlsUnobstructed": true
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "warning": true,
+      "bounds": [
+        507.199951,
+        155.200012,
+        425.6001,
+        56.7999878
+      ],
+      "fontPixels": 18.0,
+      "preferredHeight": 41.0,
+      "availableHeight": 56.8000031,
+      "textFits": true,
+      "raycastFree": true,
+      "controlsUnobstructed": true
+    }
+  ],
+  "leftControls": [
+    {
+      "width": 540,
+      "height": 960,
+      "movement": [
+        26.0,
+        38.0,
+        156.0,
+        156.0
+      ],
+      "bar": [
+        22.0,
+        251.0,
+        208.0,
+        82.0
+      ],
+      "left": true,
+      "nonOverlapping": true,
+      "insideSafeArea": true,
+      "movementHit": "MovementController",
+      "barHit": "UmbrellaBar"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "movement": [
+        18.7199917,
+        27.3600216,
+        112.32,
+        112.32
+      ],
+      "bar": [
+        15.840004,
+        180.72,
+        149.759979,
+        59.04001
+      ],
+      "left": true,
+      "nonOverlapping": true,
+      "insideSafeArea": true,
+      "movementHit": "MovementController",
+      "barHit": "UmbrellaBar"
+    },
+    {
+      "width": 320,
+      "height": 960,
+      "movement": [
+        16.6399937,
+        24.3200169,
+        99.84001,
+        99.84001
+      ],
+      "bar": [
+        14.0799942,
+        160.64003,
+        133.12,
+        52.48001
+      ],
+      "left": true,
+      "nonOverlapping": true,
+      "insideSafeArea": true,
+      "movementHit": "MovementController",
+      "barHit": "UmbrellaBar"
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "movement": [
+        26.0,
+        38.0,
+        156.0,
+        156.0
+      ],
+      "bar": [
+        22.0,
+        251.0,
+        208.0,
+        82.0
+      ],
+      "left": true,
+      "nonOverlapping": true,
+      "insideSafeArea": true,
+      "movementHit": "MovementController",
+      "barHit": "UmbrellaBar"
+    }
+  ],
+  "scene": {
+    "scene": "Assets/StayDry/Scenes/RunLoop.unity",
+    "dirty": false,
+    "playing": false,
+    "missingScripts": 0,
+    "directors": 1,
+    "trafficManagers": 1,
+    "clocks": 1,
+    "links": true,
+    "passiveWarning": true,
+    "finiteSourceEnabled": false,
+    "seed": 20261122,
+    "poolChildrenInSavedWorld": 0
+  },
+  "meta": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "C:/Users/LENOVO/Desktop/Stay Dry/StayDry",
+    "files_checked": 858,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "console": {
+    "entries": [],
+    "cursor": 966,
+    "session": "a6e76ef557224b9a88ec3d20c318f9da",
+    "returned": 0,
+    "dropped": false,
+    "reset": false,
+    "counts": {
+      "error": 21,
+      "warn": 23,
+      "log": 922
+    },
+    "groundTruth": {
+      "sampledUtc": "2026-11-22T15:49:30.3915987Z",
+      "ageMs": 108,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 1,
+      "seeded": true
+    }
+  },
+  "review": {
+    "importantFindings": 1,
+    "resolved": 1,
+    "regression": "WarningLossFreezesClockAndCannotSkipSweepOnResumeAfterDelayedFrame: RED6.45vs16.45; GREEN clock frozen and wave emitted after resume",
+    "fixRecheckedReadOnly": true,
+    "remainingImportantFindings": 0
+  },
+  "editor": {
+    "playing": false,
+    "autoTick": false,
+    "runInBackgroundOverride": false
+  },
+  "commitPush": false,
+  "limits": [
+    "Fixed-step PC simulation, not realtime20minute/device performance",
+    "Warning/response values require human phone testing",
+    "S11 speed ramp/future integration pending",
+    "S12 rain/drying; S13 coins; S14 stock; S18 fan not implemented",
+    "S01/S24 Android/phone/release build and S19/S20 final art remain open"
+  ]
+}

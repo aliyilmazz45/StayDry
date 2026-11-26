@@ -1,0 +1,7 @@
+{"fullName":"StayDry.Tests.StreamingTests.InvalidWindowOrPoolConfigurationIsRejected","status":"Passed","duration":0.0364888,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.StreamingTests.LongDistanceWindowHasFixedBudgetAndGaplessLogicalEdges","status":"Passed","duration":0.2372761,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.StreamingTests.ManyReuseCyclesDoNotGrowPoolAndForeignObjectIsRejected","status":"Passed","duration":0.0136655,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.StreamingTests.NegativeBoundaryAndBackstepUseFloorNotTruncation","status":"Passed","duration":0.0003095,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.StreamingTests.PoolCapsAllocationAndReturnsSameInactiveInstance","status":"Passed","duration":0.003494,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.StreamingTests.SeededPuddlesPreserveFirstSitesAndHaveUniqueRunZoneSideIdentity","status":"Passed","duration":0.0011321,"message":null,"stackTrace":null}
+{"fullName":"StayDry.Tests.StreamingTests.SequentialRuntimeTokensRejectOldReplayWithoutKeepingAllPastIds","status":"Failed","duration":0.0075039,"message":"  Expected: True\r\n  But was:  False\r\n","stackTrace":"at StayDry.Tests.StreamingTests.SequentialRuntimeTokensRejectOldReplayWithoutKeepingAllPastIds () [0x00017] in C:\\Users\\LENOVO\\Desktop\\Stay Dry\\StayDry\\Assets\\StayDry\\Tests\\EditMode\\StreamingTests.cs:34\r\n"}

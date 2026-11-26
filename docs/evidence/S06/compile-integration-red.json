@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "command": "recompile",
+  "data": {
+    "status": "completed",
+    "compiling": false,
+    "failed": false,
+    "compilationFailed": false,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\StayDry\\Runtime\\Umbrella\\UmbrellaController.cs(13,51): warning CS0414: The field 'UmbrellaController.sideProtection' is assigned but its value is never used",
+        "file": "Assets\\StayDry\\Runtime\\Umbrella\\UmbrellaController.cs",
+        "line": 13,
+        "column": 51,
+        "code": "CS0414",
+        "message": "The field 'UmbrellaController.sideProtection' is assigned but its value is never used"
+      }
+    ],
+    "summary": {
+      "errors": 0,
+      "warnings": 1
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "Assets\\StayDry\\Runtime\\Umbrella\\UmbrellaController.cs(13,51): The field 'UmbrellaController.sideProtection' is assigned but its value is never used"
+  ]
+}

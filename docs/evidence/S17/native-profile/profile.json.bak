@@ -1,0 +1,26 @@
+{
+    "schema": 1,
+    "gold": 50,
+    "gems": 3,
+    "stocks": [
+        3,
+        4,
+        3,
+        4,
+        4
+    ],
+    "appearance": "mint_umbrella",
+    "unlocked": [
+        "default",
+        "mint_umbrella"
+    ],
+    "sound": true,
+    "haptics": true,
+    "volume": 1.0,
+    "run": "87b68c71-5e15-4ace-96ab-c4f1defb3f00",
+    "runMask": 0,
+    "startCommitted": true,
+    "continueUsed": false,
+    "runGold": 0,
+    "lastPurchase": 8
+}

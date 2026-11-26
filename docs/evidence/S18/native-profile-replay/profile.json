@@ -1,0 +1,25 @@
+{
+    "schema": 1,
+    "gold": 217,
+    "gems": 2,
+    "stocks": [
+        2,
+        2,
+        2,
+        2,
+        2
+    ],
+    "appearance": "default",
+    "unlocked": [
+        "default"
+    ],
+    "sound": true,
+    "haptics": true,
+    "volume": 1.0,
+    "run": "5bd8156b-4f38-4554-9843-58ebf32dadba",
+    "runMask": 0,
+    "startCommitted": true,
+    "continueUsed": false,
+    "runGold": 0,
+    "lastPurchase": 0
+}

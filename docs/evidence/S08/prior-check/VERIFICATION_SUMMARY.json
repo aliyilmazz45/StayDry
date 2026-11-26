@@ -1,0 +1,38 @@
+{
+  "scope": "S00 record boundaries, S01 deferred status, S02-S07 current PC regression",
+  "priorEditMode": {
+    "passed": 116,
+    "failed": 0
+  },
+  "priorPlayMode": {
+    "passed": 25,
+    "failed": 0
+  },
+  "sceneBindings": {
+    "scene": "Assets/StayDry/Scenes/RunLoop.unity",
+    "editor": "6000.3.28f1",
+    "priorSteps": "S02-S07",
+    "links": true,
+    "anchors": true,
+    "missingScripts": 0,
+    "sessionCount": 1,
+    "health": 100.0,
+    "capacity": 100.0,
+    "wetness": 0.0,
+    "uiLeftControls": true,
+    "physicsAndVisualSeparated": true
+  },
+  "actualHudHealthLossRestart": true,
+  "actualUmbrellaClockRearmPauseSwap": true,
+  "actualTwoPointers": {
+    "moveX": -1.0,
+    "moveY": 0.0,
+    "umbrellaAxis": 1.0,
+    "side": 1,
+    "movementOwned": true,
+    "umbrellaOwned": true
+  },
+  "fourCanvasProfilesPassed": true,
+  "physicalDeviceTested": false,
+  "newRegressionsFound": 0
+}

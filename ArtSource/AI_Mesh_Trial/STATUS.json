@@ -1,0 +1,9 @@
+{
+  "provider": "Official tencent/Hunyuan3D-2.1 public demo",
+  "authentication": "anonymous, implicit token disabled",
+  "reference": "CH_Base_A_v02_approval.jpg",
+  "status": "UNAVAILABLE",
+  "note": "Optional fidelity experiment; separate from authored rig. No paid API.",
+  "errorType": "AppError",
+  "error": "'The requested GPU duration (270s) is larger than the maximum allowed. Subscribe to Hugging Face PRO to allow GPU tasks up to 40 min - https://huggingface.co/subscribe/pro?from=ZeroGPU'"
+}
