@@ -48,6 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: StayDry.Runtime::StayDry.Splash.PuddleController
   puddleId: puddle
   sourceSide: -1
+  roadLane: -1
   centerZ: 24
   halfLength: 1.5
   waterActive: 1
@@ -67,7 +68,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: StayDry.Runtime::StayDry.Presentation.VisualSlot
   visualRoot: {fileID: 8562830336593652984}
   visualPrefab: {fileID: 4317705383814692877, guid: 62bc1d19a70e9f049be6d540d87f2809, type: 3}
-  currentVisual: {fileID: 3432873177767365765}
+  currentVisual: {fileID: 682758662904081983}
   localPosition: {x: 0, y: 0, z: 0}
   localEulerAngles: {x: 0, y: 0, z: 0}
   localScale: {x: 1, y: 1, z: 1}
@@ -100,10 +101,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1181376978890111013}
+  - {fileID: 3943110995604150943}
   m_Father: {fileID: 7508036434269770217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1463548778280340616
+--- !u!1001 &3644035837024726578
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -160,13 +161,13 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 62bc1d19a70e9f049be6d540d87f2809, type: 3}
---- !u!4 &1181376978890111013 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 300203810621158573, guid: 62bc1d19a70e9f049be6d540d87f2809, type: 3}
-  m_PrefabInstance: {fileID: 1463548778280340616}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &3432873177767365765 stripped
+--- !u!1 &682758662904081983 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4317705383814692877, guid: 62bc1d19a70e9f049be6d540d87f2809, type: 3}
-  m_PrefabInstance: {fileID: 1463548778280340616}
+  m_PrefabInstance: {fileID: 3644035837024726578}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3943110995604150943 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 300203810621158573, guid: 62bc1d19a70e9f049be6d540d87f2809, type: 3}
+  m_PrefabInstance: {fileID: 3644035837024726578}
   m_PrefabAsset: {fileID: 0}

@@ -51,6 +51,7 @@ namespace StayDry.Presentation
   private void Phase(RunState state)
   {
    var now=session.Session.EffectiveState;
+   if(state==RunState.Ready){Clear();effective=RunState.Ready;return;}
    if(state==RunState.Paused){if(rainAudio!=null)rainAudio.Pause();if(fanAudio!=null)fanAudio.Pause();if(voices!=null)foreach(var v in voices)if(v!=null)v.Pause();return;}
    if(voices!=null)foreach(var v in voices)if(v!=null)v.UnPause();
    if(now==RunState.Fan&&effective!=RunState.Fan){foreach(var ps in systems)if(ps!=null)ps.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);FanSeconds=0;if(voices!=null)foreach(var v in voices)if(v!=null)v.Stop();}
@@ -84,7 +85,7 @@ namespace StayDry.Presentation
   {
    if(observedRun!=step.RunId)return;bool running=session.Session.State==RunState.Running&&step.State==RunState.Running;bool fan=session.Session.State==RunState.Fan&&step.State==RunState.Fan;double dt=running?step.ActiveDeltaSeconds:fan?step.PhaseDeltaSeconds:0;if(dt<=0)return;
    double origin=runner==null?0:runner.OriginDistance;float shift=(float)(lastOrigin-origin);lastOrigin=origin;if(shift!=0)foreach(var ps in systems)if(ps!=null){int n=ps.GetParticles(particleBuffer);for(int i=0;i<n;i++){var p=particleBuffer[i];p.position+=Vector3.forward*shift;particleBuffer[i]=p;}ps.SetParticles(particleBuffer,n);}
-   if(running){RainSeconds+=dt;if(rain!=null){rain.transform.position=PlayerPosition+new Vector3(0,7,7);Simulate(rain,dt);}if(umbrella!=null){int side=umbrella.State.EffectiveSide;double cd=umbrella.State.CooldownRemaining;if(side!=oldSide||cd>oldCooldown+.05){Cue(5,.22f,side*.3f);if(side==0)Burst(shield,5,umbrellaTarget==null?PlayerPosition+Vector3.up*1.5f:umbrellaTarget.position,new Color(.5f,1,1,.55f));}oldSide=side;oldCooldown=cd;}if(runner!=null&&runner.Motion.BaselineDistance-lastFoot>=1.15){lastFoot=runner.Motion.BaselineDistance;Cue(9,.11f,0);}}
+   if(running){RainSeconds+=dt;if(rain!=null){rain.transform.position=PlayerPosition+new Vector3(0,7,7);Simulate(rain,dt);}if(umbrella!=null){int side=umbrella.State.EffectiveSide;double cd=umbrella.State.CooldownRemaining;if(side!=oldSide||cd>oldCooldown+.05){Cue(5,.22f,side*.3f);if(side==0)Burst(shield,5,umbrellaTarget==null?PlayerPosition+Vector3.up*1.5f:umbrellaTarget.position,new Color(.5f,1,1,.55f));}oldSide=side;oldCooldown=cd;}if(runner!=null){double cadence=runner.Motion.UsesSpeedRamp?Math.Max(.18,.28-.09*Math.Max(0,Math.Min(1,(runner.Motion.ForwardSpeed-RunSpeedProfiles.Player.Start)/Math.Max(.01,RunSpeedProfiles.Player.Maximum-RunSpeedProfiles.Player.Start)))):1.15/Math.Max(1,runner.Motion.ForwardSpeed);if(RainSeconds-lastFoot>=cadence){lastFoot=RainSeconds;Cue(9,.11f,0);}}}
    if(fan){double before=FanSeconds;FanSeconds+=dt;if(fanWind!=null){var head=FanRig.HeadFor(PlayerPosition);fanWind.transform.SetPositionAndRotation(head,Quaternion.LookRotation(PlayerPosition+Vector3.up*.7f-head));Simulate(fanWind,dt);}int k=(int)(FanSeconds/.12),emitted=k-(int)(before/.12);for(int i=0;i<emitted&&i<4;i++)BlowDrop(k-i);}
    foreach(var ps in systems)if(ps!=null&&ps!=rain&&ps!=fanWind)Simulate(ps,dt);
   }

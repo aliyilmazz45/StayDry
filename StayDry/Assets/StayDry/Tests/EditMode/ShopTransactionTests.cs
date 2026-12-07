@@ -23,7 +23,7 @@ namespace StayDry.Tests
         }
         [Test] public void AppearancePurchaseSpendsOnceAndUnlocksWithoutEquippingOrStats()
         {
-            Assert.That(store.PurchaseAppearance(1,"mint_umbrella",60),Is.True);Assert.That(store.Current.gold,Is.EqualTo(40));Assert.That(store.Current.unlocked,Does.Contain("mint_umbrella"));Assert.That(store.Current.appearance,Is.EqualTo("default"));Assert.That(store.Current.stocks,Is.EqualTo(new[]{3,3,3,3,3}));Assert.That(store.Current.gems,Is.EqualTo(3));
+            Assert.That(store.PurchaseAppearance(1,"mint_umbrella",60),Is.True);Assert.That(store.Current.gold,Is.EqualTo(40));Assert.That(store.Current.unlocked,Does.Contain("mint_umbrella"));Assert.That(store.Current.appearance,Is.EqualTo("default"));Assert.That(store.Current.stocks,Is.EqualTo(new[]{3,3,3,3,3}));Assert.That(store.Current.gems,Is.EqualTo(PlayerProfile.DefaultGems));
             store=new ProfileStore(repo);Assert.That(store.PurchaseAppearance(1,"mint_umbrella",60),Is.False);Assert.That(store.PurchaseAppearance(2,"mint_umbrella",60),Is.False);Assert.That(store.Current.gold,Is.EqualTo(40));Assert.That(store.SelectAppearance("mint_umbrella"),Is.True);Assert.That(store.Current.gold,Is.EqualTo(40));Assert.That(store.SelectAppearance("default"),Is.True);
         }
         [Test] public void StockAndAppearanceShareOneReplayHighWatermark()

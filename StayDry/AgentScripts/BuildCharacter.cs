@@ -56,7 +56,11 @@ public static class BuildCharacter
             var root = new GameObject("RunnerOutfitV2_" + i);
             var lean = new GameObject("LeanRoot"); lean.transform.SetParent(root.transform, false);
             var model = ArtKit.Model(lean.transform, Model, Vector3.zero, 0, Scale); model.name = "Character";
-            foreach (var an in model.GetComponentsInChildren<Animator>(true)) UnityEngine.Object.DestroyImmediate(an);
+            foreach (var an in model.GetComponentsInChildren<Animator>(true))
+            {
+                an.applyRootMotion = false;
+                an.enabled = false;
+            }
             var smr = model.GetComponentInChildren<SkinnedMeshRenderer>(); smr.sharedMaterial = body; smr.updateWhenOffscreen = false;
             clips[0].SampleAnimation(model, 0);
             if ((mask & 1) != 0) Gear.Raincoat(smr, coat, reflect, (mask & 4) == 0, coat);
@@ -96,6 +100,8 @@ public static class BuildCharacter
             foreach (var f in new[] { "pelvis", "leftThigh", "leftShin", "leftFoot", "rightThigh", "rightShin", "rightFoot" }) so.FindProperty(f).objectReferenceValue = null;
             so.FindProperty("runCycleMetres").floatValue = 2.3f;
             so.FindProperty("leanRoot").objectReferenceValue = lean.transform;
+            // 120 samples of Idle/Run per outfit; remeasure with RepairRunnerVisuals after changing the rig or footwear.
+            so.FindProperty("groundOffset").floatValue = (mask & 2) != 0 ? .038343478f : .034075074f;
             so.ApplyModifiedPropertiesWithoutUndo();
             outfits[i] = ArtKit.SavePrefab(root, $"Assets/StayDry/Prefabs/Visuals/RunnerOutfitV2_{i}.prefab");
         }

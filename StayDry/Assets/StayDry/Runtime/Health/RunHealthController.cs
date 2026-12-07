@@ -30,13 +30,14 @@ namespace StayDry.Health
         private void OnEnable()
         {
             if(session==null)return;
-            session.Session.RunStarted+=ResetRun;session.ResolvingHealth+=CompleteWeather;
+            session.Session.RunStarted+=ResetRun;session.Session.StateChanged+=OnStateChanged;session.ResolvingHealth+=CompleteWeather;
             if(weather==null||runId!=session.Session.RunId)ResetRun(session.Session.RunId);
             else if(weatherEnabled)weather.SynchronizeWithoutCatchup(session.Session.ActiveSeconds);
         }
-        private void OnDisable(){if(session!=null){session.Session.RunStarted-=ResetRun;session.ResolvingHealth-=CompleteWeather;}}
+        private void OnDisable(){if(session!=null){session.Session.RunStarted-=ResetRun;session.Session.StateChanged-=OnStateChanged;session.ResolvingHealth-=CompleteWeather;}}
+        private void OnStateChanged(RunState s){if(s==RunState.Ready&&session!=null)ResetRun(session.Session.RunId);}
         private void ResetRun(Guid id){runId=id;protectedUntil=0;state.Reset(session.Loadout?.InitialCapacity??100);weather=new WeatherTimeline(state);MissingExposureSamples=0;Changed?.Invoke();}
-        private bool Active=>isActiveAndEnabled&&session!=null&&session.Session.State==RunState.Running;
+        private bool Active=>isActiveAndEnabled&&session!=null&&session.Session.State==RunState.Running&&!state.IsDepleted;
         private void CompleteWeather(RunStep step)
         {
             if(weatherEnabled&&Active&&step.RunId==runId&&step.State==RunState.Running)AdvanceWeatherTo(step.ActiveSeconds);
@@ -60,7 +61,9 @@ namespace StayDry.Health
 
         /// <summary>All future rain/wave sources apply final raw loss here after their protection calculation.</summary>
         public double ApplyDamage(double amount)=>ApplyDamageAt(amount,session==null?0:session.Session.ActiveSeconds);
-        public double ApplyDamageAt(double amount,double time)
+        public double ApplyDamageAt(double amount,double time)=>ApplyDamageAt(amount,time,false);
+        // Splash publishes the resolved contact before loss can open the results screen.
+        internal double ApplyDamageAt(double amount,double time,bool deferLoss)
         {
             HealthState.ValidateDamage(amount);
             if(double.IsNaN(time)||double.IsInfinity(time)||time<0)throw new ArgumentOutOfRangeException(nameof(time));
@@ -72,7 +75,7 @@ namespace StayDry.Health
             }
             double applied=weatherEnabled?weather.Damage(amount):state.Damage(amount);
             if(applied<=0)return 0;
-            if(state.IsDepleted)session.Lose();
+            if(state.IsDepleted&&!deferLoss)session.Lose();
             Changed?.Invoke();return applied;
         }
     }

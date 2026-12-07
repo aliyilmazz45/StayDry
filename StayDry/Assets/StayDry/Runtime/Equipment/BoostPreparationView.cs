@@ -14,12 +14,16 @@ namespace StayDry.Equipment
         [SerializeField] private UnityEngine.UI.Button[] boostButtons;
         [SerializeField] private UnityEngine.UI.Text[] boostLabels;
         private static readonly string[] Names={"Yağmurluk · +50 can","Çizme · +30 can","Şapka · +20 can","Şemsiye · Yan koruma %80","Şemsiye · Bekleme %20 kısa"};
+        private Rect lastSafe;
+        private int lastW,lastH;
         private void OnEnable(){if(controller!=null)controller.Changed+=Refresh;if(profile!=null)profile.Changed+=Refresh;Refresh();}
         private void OnDisable(){if(controller!=null)controller.Changed-=Refresh;if(profile!=null)profile.Changed-=Refresh;}
         private void Update()
         {
             if(safeArea==null||card==null||Screen.width<=0||Screen.height<=0)return;
-            var safe=Screen.safeArea;safeArea.anchorMin=new Vector2(safe.xMin/Screen.width,safe.yMin/Screen.height);safeArea.anchorMax=new Vector2(safe.xMax/Screen.width,safe.yMax/Screen.height);safeArea.offsetMin=safeArea.offsetMax=Vector2.zero;
+            var safe=Screen.safeArea;if(safe==lastSafe&&Screen.width==lastW&&Screen.height==lastH)return;
+            lastSafe=safe;lastW=Screen.width;lastH=Screen.height;
+            safeArea.anchorMin=new Vector2(safe.xMin/Screen.width,safe.yMin/Screen.height);safeArea.anchorMax=new Vector2(safe.xMax/Screen.width,safe.yMax/Screen.height);safeArea.offsetMin=safeArea.offsetMax=Vector2.zero;
             float scale=Mathf.Min(1,Mathf.Min((safeArea.rect.width-24)/500,(safeArea.rect.height-24)/478));card.localScale=Vector3.one*Mathf.Max(.1f,scale);
         }
         private void Refresh()

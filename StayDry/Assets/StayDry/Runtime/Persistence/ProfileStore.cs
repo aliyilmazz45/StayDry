@@ -7,14 +7,33 @@ namespace StayDry.Persistence
     {
         private readonly IProfileRepository repository;
         private PlayerProfile profile;
+        public long Version {get;private set;}
+        public long Gold=>profile.gold;
+        public int Gems=>profile.gems;
+        public double BestDistance=>profile.bestDistance;
+        public bool Sound=>profile.sound;
+        public bool Haptics=>profile.haptics;
+        public float Volume=>profile.volume;
+        public bool HasPendingGold {get;private set;}
+        public bool HasPendingChanges=>HasPendingGold||hasPendingRecord;
+        private bool hasPendingRecord;
         public PlayerProfile Current=>profile.Clone();
         public string LastError {get;private set;}="";
-        public ProfileStore(IProfileRepository repository){this.repository=repository??throw new ArgumentNullException(nameof(repository));profile=repository.Load();if(profile==null||!profile.Valid())throw new ArgumentException("Invalid profile");profile=profile.Clone();}
+        public ProfileStore(IProfileRepository repository){this.repository=repository??throw new ArgumentNullException(nameof(repository));profile=repository.Load();if(profile==null||!profile.Valid())throw new ArgumentException("Invalid profile");profile=profile.Clone();Version=1;}
         private bool Write(PlayerProfile next)
         {
             if(next==null||!next.Valid()){LastError="Geçersiz kayıt alanı.";return false;}
-            try{repository.Save(next);profile=next.Clone();LastError="";return true;}
+            try{repository.Save(next);profile=next.Clone();HasPendingGold=false;hasPendingRecord=false;Version++;LastError="";return true;}
             catch(Exception ex) when(ex is System.IO.IOException||ex is UnauthorizedAccessException||ex is NotSupportedException){LastError=ex.Message;return false;}
+        }
+        public bool RecordBestDistance(double distance,out bool isNewRecord,bool persist=true)
+        {
+            isNewRecord=false;
+            if(double.IsNaN(distance)||double.IsInfinity(distance)||distance<0||distance>1000000000d)return false;
+            if(distance<=profile.bestDistance)return persist&&HasPendingChanges?Write(profile.Clone()):true;
+            isNewRecord=true;
+            if(!persist){profile.bestDistance=distance;hasPendingRecord=true;Version++;return true;}
+            var n=profile.Clone();n.bestDistance=distance;return Write(n);
         }
         public bool Flush()=>Write(profile.Clone());
         public bool BeginRun(Guid id,int mask)
@@ -30,10 +49,15 @@ namespace StayDry.Persistence
             for(int i=0;i<5;i++)if((mask&(1<<i))!=0){if(n.stocks[i]==0)return false;n.stocks[i]--;}
             n.startCommitted=true;return Write(n);
         }
-        public bool BankGold(Guid id,long total)
+        public bool BankGold(Guid id,long total,bool persist=true)
         {
             if(id==Guid.Empty||profile.run!=id.ToString()||!profile.startCommitted||total<0||total>1000000000000L)return false;
-            if(total<=profile.runGold)return true;var n=profile.Clone();n.gold+=total-n.runGold;n.runGold=total;return Write(n);
+            if(total<=profile.runGold)return persist&&HasPendingGold?Write(profile.Clone()):true;
+            if(!persist)
+            {
+                profile.gold+=total-profile.runGold;profile.runGold=total;HasPendingGold=true;Version++;return true;
+            }
+            var n=profile.Clone();n.gold+=total-n.runGold;n.runGold=total;return Write(n);
         }
         public bool Continue(Guid id)
         {

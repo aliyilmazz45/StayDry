@@ -15,7 +15,7 @@ namespace StayDry.Traffic
         private void Render()
         {
             if(pass==null||owner==null)return;
-            transform.position=new Vector3(pass.Side*StayDry.World.StreetLayout.RoadCenterX,StayDry.World.StreetLayout.RoadSurfaceY,(float)(pass.PositionAt(owner.ActiveSeconds)-owner.OriginDistance));
+            transform.position=new Vector3(pass.Side*StayDry.World.StreetLayout.LaneCenterX(pass.RoadLane),StayDry.World.StreetLayout.RoadSurfaceY,(float)(pass.PositionAt(owner.ActiveSeconds)-owner.OriginDistance));
             if(visual!=null)visual.SetAnimationPlaying(owner.IsRunning);
         }
     }

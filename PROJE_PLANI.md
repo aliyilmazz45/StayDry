@@ -7,20 +7,24 @@ Bu dosya yeni projede kalıcı bağlam ve görev kaydıdır. Aktif belge kökü 
 ## 1. Mevcut durum ve devam noktası
 
 ```yaml
-project_status: GAMEPLAY_IN_PROGRESS
-active_task: S21
-next_task: S21
-last_completed_task: S18
+project_status: APK_BUILD_PENDING
+active_task: S24
+next_task: S24
+last_completed_task: S22
 unity_project_path: C:/Users/LENOVO/Desktop/Stay Dry/StayDry
 planned_unity_project_path: C:/Users/LENOVO/Desktop/Stay Dry/StayDry
 active_document_root: C:/Users/LENOVO/Desktop/Stay Dry
-last_document_verification: 2026-11-26
+last_document_verification: 2026-11-30
 unity_editor_version: 6000.3.28f1
 last_verified_build: NONE
-last_verified_commit: dc16a5a (mevcut HEAD; sanat ve S02-S20 dosyalari yerelde, bu oturumda commit/push yapilmadi)
-active_blocker: NONE
-last_session_summary: 2026-11-26 S21 görsel/hissiyat yenilemesi (kullanıcı isteği). Tek şeritli yollar (1,90–4,90; merkez 3,4), 3 renkli yürüme şeridi (dış terrakota aynı, orta açık taş), Kenney CC0 dükkan/ev/araçlar, Quaternius CC0 koşu animasyonlu karakter + 8 yağmur kıyafeti, yeni şemsiye, evden çıkış (karakter 7 m geride kapı önünde, koşarak çıkar) ve önden→arkaya kamera yayı, yağmurlu akşam atmosferi, birikinti halkaları, Lilita One yuvarlak UI (saydam ana ekran, alt boost sayfası, kompakt HUD). Oyun kuralları/hasar/su fiziği değişmedi. 4 açık S21 RED testi tamamlandı. 343 Edit + 120 Play geçti, konsol 0/0, 100 sn soak havuzlar sınırlı. Kanıt docs/evidence/S21_GORSEL_HISSIYAT.md ve S21G/*.png. Telefon/Android/release/FPS/insan hissiyat açık; commit/push yok.
+last_verified_commit: 7f4e667 (gemini v3 için önceki canlı doğrulama, v4 değişiklikleri çalışma ağacında)
+active_blocker: NONE (APK bu tur kullanıcı isteğiyle ertelendi; Android cihaz kabulü açık)
+last_session_summary: 2026-11-30 gemini-arcade-v4. S22 telemetri ve kayıt sırası düzeltildi, portre kamera ve kademeli dalga aralığı uygulandı. 358 EditMode + 131 PlayMode geçti, canlı 540×960 koşu 230,06 m ve 46,45 sn sürdü. S24 APK ve Android cihaz ölçümü sırada. Kanıt docs/evidence/S22_APK_ONCESI.md.
 ```
+
+`gemini` dalının 30 Kasım güncel uygulaması `gemini-arcade-v4` ve `docs/evidence/S22_APK_ONCESI.md` kaydındadır. Aktif 2 şerit, sabit şemsiye ve sürekli trafik kuralları için bu kaydı ve `denge-ayarlari.json` içindeki dal ayarlarını esas al. Önceki görevlerin tek şerit ve yana yatan şemsiye açıklamaları tarihsel kayıttır.
+
+30 Kasım takip düzeltmesi: oynanış kamerası `(0; 4,8; −11,4)`, 97° referans dikey FOV ve +2° hız bonusu kullanır. Karakter hizasında iki dış yol kenarı portre kadrajında kalır. Açılış yayı eski güvenli çatı pozunda tamamlanır ve 0,42 sn içinde yeni çekime geçer. Scene görünümü ekran Canvas'larını varsayılan olarak gizler, Game görünümü menüleri oyun durumuna göre gösterir. 358 EditMode + 131 PlayMode ve canlı 540×960 geçti.
 
 REA'nın bu bilgisayardaki kurulum durumu 16. bölümde yer alır. Kurulum yapılmış olması, bu üç oyunun analiz edildiği veya oyunun kodlandığı anlamına gelmez.
 
@@ -301,9 +305,9 @@ Başlangıç durumu kasıtlı olarak bütün üretim görevlerinde TODO'dur. Bu 
 | S19 | Özgün karakter, kıyafetler, araç modelleri ve animasyon | IN_PROGRESS | Kullanıcı sanat üretimini öne aldı. ArtSource/Production/TESLIM_NOTLARI.md; 45 model ailesi ve Unity görsel prefabları, 10 başlangıç hareketi. S19 PC bağlantıları doğrulandı:8outfit/8clip/ortak saat/grip/model swap; docs/evidence/S19_KARAKTER_UCUS.md. Final eklem/kıyafet/lisans/sanat kabulü ertelendi; S20 bağımsız ilerleme istisnası |
 | S20 | Yağmur/su efektleri, ıslak materyal ve ses | IN_PROGRESS | PC entegrasyonu doğrulandı:3su perdesi/12damla/.9snkozmetik,yağmur/impact/şemsiye/kuruma/Fan/coin/UI ve11WAV. docs/evidence/S20_SU_EFEKT_SES.md. FinalFX/ses/insan ve cihaz kabulü açık;S21 bağımsız ilerleme istisnası |
 | S21 | Menü, HUD, dokunma alanları, kısa öğretim ve ayarlar | IN_PROGRESS | 2026-11-26 görsel/hissiyat yenilemesi: ana ekran/ayarlar/duraklat/boost alt sayfası/HUD/devam kartı yeniden tasarlandı, menülerde HUD gizli, ayarlar arkasında eski iptal/devam reddi, bağlamsal ipucu. Ayrıca sokak 1+3+1, CC0 çevre/araç/karakter, evden çıkış+kamera yayı (S19/S20 sanatının yerini geçici olarak alır). docs/evidence/S21_GORSEL_HISSIYAT.md; 345Edit+121Play (4. tur: su menzili görseli, fan). Telefon güvenli alan/dokunma/ses-titreşim cihaz kontrolü açık |
-| S22 | Demo içi geri dönüş döngüsü ve yerel ölçüm olayları | TODO | |
-| S23 | Denge ve başlangıç/tam boost karşılaştırması | TODO | |
-| S24 | Android uzun koşu, performans ve kullanıcı testi | TODO | |
+| S22 | Demo içi geri dönüş döngüsü ve yerel ölçüm olayları | DONE | 358 EditMode + 131 PlayMode geçti. Canlı 540×960 sonuç, son darbe, rekor, altın ve yerel JSONL doğrulandı. |
+| S23 | Denge ve başlangıç/tam boost karşılaştırması | IN_PROGRESS | `gemini-arcade-v4` ritmi, 120 tohumlu planlayıcı ve canlı boostsuz merkez koşusu doğrulandı. Tam boost insan oynanışı kabulü açık. APK ve cihaz ölçümü kullanıcı isteğiyle S24'te ilerler. |
+| S24 | Android uzun koşu, performans ve kullanıcı testi | IN_PROGRESS | `RunLoop` Android derlemesine tanımlı, Android modülü mevcut. APK ve cihaz performans testi açık. |
 | S25 | Paylaşılabilir demo çıktısı ve teslim kontrolü | TODO | |
 
 ## 14. Görev kabul ölçütleri
@@ -778,3 +782,55 @@ Kullanıcı araç girişine su uçuşunu karşılayacak avans ve S19 devamını 
 - 2. tur (aynı gün): Scene önizlemesi yeni prefablarla yeniden kuruldu; kıyafetler skinned kabuk mesh + sou'wester olarak yeniden tasarlandı; şemsiye koruma/bekleme boostları kullanıcı kararıyla kaldırıldı (3 boost, mağazada 3 stok ürünü). 343 Edit + 120 Play geçti.
 - 3. tur (aynı gün): kullanıcı isteğiyle zorluk artırıldı (`s22-dense-v1`: varış 3,15 sn, aralık 1,8–3,6 sn, temiz süre 1,5 sn, ilk olay 6,5–9 sn; ~+28–80% olay), yol boyu altın dizileri (`roadLines`, güvenli şeride yönlendirme), mavi birikinti, şemsiye V3, eğik atış su yayı, şerit değişiminde dönüş+sıçrama, kamera yan takibi %30, mobil için mesh birleştirme/gölge kısma (~996→576 batch). 343 Edit + 120 Play geçti.
 - 4. tur (aynı gün): kullanıcı "zorluk araç sıklığıyla olmalıydı, su mesafesi değişmiş" dedi. Fiziksel menzil hiç değişmemişti; 3. turdaki su yayı görsel olarak menzilin 0,9 m ötesine düşüyordu → `SplashWaveView` artık tam menzil sınırında iner (yeni PlayMode testi). Araç sıklığı 3. turdaki gibi korunur (~17 araç/dk, 291–295 olay/20 dk); iki yol rezervasyonu nedeniyle tek tek olaylarla tavana yakın, rezervasyon kuralı değiştirilmedi. Devam fanı ~2,2 kat büyüdü, karakterin önünde (sağ-ön) durup ona döner, pervanesi faz saatiyle döner, rüzgâr fandan karaktere eser, damlalar geriye uçar; karakter görsel olarak ~10 cm yükselip yere iner (`CharacterPresentation.FanLift`, `FanRig`). 345 Edit + 121 Play geçti, konsol 0/0. Commit/push yok.
+
+### 2026-11-30 — `gemini` dalı: çift şeritli yol, sabit şemsiye, kademeli arcade hız eğrisi, kapı önizlemesi/temiz ana ekran ve 100 elmas
+
+- Kullanıcı kararı (`gemini` dalı): iki yanda aynı yönde (bize doğru) **çift şeritli** araç yolu (iç şerit `|x|=3,30` motor/otomobil, kesikli çizgi `|x|=4,70`, dış şerit `|x|=6,10` minibüs + su sıçratmayan akıcı dış trafik; binalar/dekorlar `Front=10,2` dışına alındı), **sabit baş üstü şemsiye** (`UmbrellaController.fixedOverhead=true`, sağ alt şemsiye barı kaldırıldı), **her zaman ≥ 1 güvenli yürüme şeridi** (minibüs dış şeritten 3 şerit sıçratır = iç yol + 2 yürüme şeridi → `30/20/0`, uzak şerit güvenli), **arka arkaya 2–3 birikinti ve yaklaşan araç görünürlüğü** (`allowPipelinedTraffic=true`, `LeadBase=3,15 sn`, `RecoverySeconds=0,65 sn`, `ahead=210 m`, sis `48–185 m`, iki satırlı `SONRAKİ:` uyarı) ve **100 elmas** (`PlayerProfile.DefaultGems=100` + yerel `profile.json`). Mevcut modeller, karakter, kıyafet, prefab ve animasyonlar korundu.
+- 2. tur kullanıcı geri bildirimi (`gemini-arcade-v2`): ilk hız eğrisi (`7,5→17,5 m/sn`) fazla sert bulunduğu için Subway Surfers / Temple Run / Minion Rush referanslı 1:1 metrik **yavaş başlangıçlı kademeli hızlanma** kuruldu (`Player 4,2→10,5 m/sn`, 10–210 sn arası `%50 doğrusal + %50 smoothstep`, şerit geçişi `0,19 sn`, kapı çıkışı `4,4 m/sn`, Motor `14→26` / Otomobil `12→23` / Minibüs `10,5→20`, dalga hızı `12 m/sn`, dinamik kamera FOV `68°→75°`). Duraklatma/Sonuç üzerinden `Yeni koşuya hazırlan` açıldığında ev kapısı önünde canlı kıyafet önizlemesi ve uyarı bandının gizlenmesi, `Vazgeç` ile duraklatılmış koşunun tam geri yüklenmesi; `Ana ekran` düğmesinin koşuyu temizce `Ready`'ye sonlandırıp daima **`OYNA`** düğmesiyle açılması eklendi.
+- 3. tur kullanıcı geri bildirimi (`gemini-arcade-v3`): canlı 40 sn profiliyle kasma kök nedenleri saptanıp giderildi — koşu içi her altın toplamada çalışan 15–24 ms'lik senkron disk `fsync` yazımı bellek birikimi + duraklatma/kayıp/sonuç/ana ekranda tek atomik flush'a alındı; `PrefabPool.Prewarm` ile yol/çevre/birikinti/araç/su dalgası/altın havuzları başlangıçta önceden hazırlanıp koşu içi `Instantiate` sayısı `0`'a indirildi; `EndlessWorldController` konveyör/ring-buffer geri dönüşümüne geçirildi ve UI Canvas'ın her kare kirlenmesi önlendi (`avg 0,269→0,093 ms`, `≥16 ms` kare `14→0`). `EncounterDirector.ContinuousFlow=true` ile 8–9 sn'lik arabasız/susuz boşluklar kaldırıldı (`maxWaveGap 9,30→2,75 sn`, hız `4,5→11,5 m/sn`, 8–180 sn). Kamera `(0;8,8;-15,5)`, `lookAhead=13`, `FOV 76°→81°`, `lateralFollow=0,05` yapılarak karakter hizasında `-7,5..+7,5 m` iki dış şerit 9:16 dikey ekranda %100 görünür kılındı. Duraklatmadan `Devam et` için `3→2→1 (HAZIR OL)` geri sayımı eklendi (`RunFlow.prefab` + `RunLoop.unity`).
+- Doğrulama: **354 EditMode + 127 PlayMode** geçti, canlı 40 sn performans profili ve 540×960 ekran görüntüleri (`00`–`09`) doğrulandı, `492/492` `.meta` eşleşmesi temiz, konsol `0 error / 0 warning`. Kanıt: `docs/evidence/GEMINI_ARCADE_2SERIT.md` ve `docs/evidence/Gemini/*.png`.
+- Kalan: telefon/Android/release/FPS (S01/S24), insan hissiyatı (S23), bağımsız sıradaki plan görevi S22.
+
+### 2026-11-30 - APK öncesi devralma ve gemini-arcade-v4
+
+- S22 kişisel rekor, kozmetik hedef, son darbe ve yerel ölçüm bağlantıları devralındı. Ölümcül dalga sonuç aşamasından önce bildirilir. Fan duraklatıp devam ettirilince ikinci ölçüm oluşmaz. Etkin koşuda dosyaya yazmadan JSONL 256 KiB sınırında ve atomik sonlandırılır.
+- Evden çıkış yayı bina cephesine taşmadan çatıyı geçer. Ev kapanınca kamera takip yüksekliğine iner. Dar portrede iki dış şerit için görüş açısı uyarlanır. Sürekli trafikte hedef dalga aralığı evreler arasında kesintisiz değişir. Uygun desenler ağırlıklı çekilişten önce filtrelenir.
+- Unity 6000.3.28f1 açık masaüstü oturumunda 358 EditMode + 131 PlayMode geçti. 540×960 canlı hazırlık, giriş, koşu, duraklatma, geri sayım, 230,06 m kayıp/sonuç, son darbe ve ana ekran doğrulandı. 20:9 kadrajı otomatik kamera testiyle denendi.
+- Android için RunLoop, portre, IL2CPP/ARM64, API 25+, paket kimliği ve 60 FPS hedefi hazırlandı. APK isteğe göre bu tur üretilmedi. Bir sonraki işlem S24 yerel APK üretimidir. Ayrıntı: docs/evidence/S22_APK_ONCESI.md.
+
+### 2026-11-30 akşam — S23 karakter boyutu ve temiz hazırlık önizlemesi
+
+- Kullanıcının son geri bildirimiyle koşu görsel ölçeği 1,12, şerit değişimi yatışı 5 derece, yönelmesi 20 derece seçildi. Şemsiye görseli +0,14 m yükselir. Kapı önünde ölçek 1,00, girişte 1,10–1,80 saniye arasında yumuşak geçiş var. Kaynak FBX koşu animasyonunun 180 pozunda yarı genişlik 0,5029 m ölçüldü. Şerit yarı genişliği 0,55 m. Unity kıyafet/IK/render kabulü bekliyor.
+- Duraklatılmış koşudan hazırlık açılınca eski su, birikinti, trafik, altın ve parçacık renderleri gizlenir. Vazgeç aynı koşunun görünümünü ve boyutunu geri yükler. Önizlemenin yatışı sıfırlayıp iptal dönüşünü değiştirmesi de düzeltildi. Ana ekran bakış ofseti (0;0,45;0), sahne/prefab/üretici/JSON bağlantıları güncel.
+- Runtime, PlayMode test kodu, Editor ve üretici Roslyn derlemesi geçti. Üç regresyon kontrolü eklendi. Güncel Unity Test Runner ve gerçek ekran doğrulaması native pipe/socket 10013 ve ayrı batch kopyasındaki WMI/lisans erişimi nedeniyle çalıştırılamadı. Önceki 358+131 sonucu bu değişiklikleri kapsamıyor.
+- Durum S23 IN_PROGRESS, devam noktası güncel testler ve 540×960 sekiz kıyafet/üç şerit/temiz hazırlık/iptal/ana ekran kontrolü. Sonrasında S24 APK ve cihaz ölçümü. Kanıt docs/evidence/KAMERA_KARAKTER_ONIZLEME_2026_11_30.md ve docs/evidence/Gemini/12_PresentationReview.json.
+
+### 2026-11-30 — ilk açılış ve görünür büyütme geri bildirimi
+
+- Kullanıcı gerçek testinde ilk açılışın hâlâ hazırlık kadrajında olduğunu bildirdi. Kök neden kameranın HomeOpen=true arkasında açık olan Boost.IsOpen bayrağına öncelik vermesiydi. ShowingPreparation artık ana ekran ve ayarlar görünürlüğünü önce değerlendiriyor. Home dönüşünde Boost bayrağının kapanmasıyla oluşan kadraj farkı giderildi.
+- Kapı önünde daha önce büyütme uygulanmıyordu. Güncel değerler kapı önünde 1,10, koşuda 1,20; şemsiye görsel yükseltmesi 0,23 m, yatış/yönelme 3/16 derece. Değerler kaynak prefab, açık sahne override'ları, üretici ve JSON içinde eşlendi. Kaynak FBX'in 180 pozunda en geniş yarı genişlik 0,4893 m. Şerit sınırı 0,55 m.
+- Başlangıç regresyon testi gerçek Flow ve Boost başlatma durumlarıyla genişletildi. Kod ve test derlemesi başarılı; canlı Unity doğrulaması socket 10013 ve masaüstü bağlantısı nedeniyle açık. Kanıt Gemini/13_ColdHomeAndSizeReview.json ve KAMERA_KARAKTER_ONIZLEME_2026_11_30.md. S23 IN_PROGRESS, sonrasında S24.
+
+### 2026-11-30 — elle büyütülen PlayerRoot için ölçek düzeltmesi
+
+- Kullanıcı açık editörde PlayerRoot ölçeğini değiştirdi, karakter kapı önü kadrajından kayboldu. Diskte kaynak kök hâlâ 1/1/1. Kökün ölçeklenmesi çocuk CameraTarget yüksekliğini ve kapı önü VisualRoot yerel -7 m ofsetini birlikte büyütüyor.
+- RunnerController.normalizeRootScale, Awake içinde üretim kökünü 1/1/1 yapar. Player.prefab ve sahne bu alanı açık tutar. Karakter büyütmesi CharacterPresentation alanlarında, kapıda 1,10 ve koşuda 1,20. Üretici ve JSON güncellendi.
+- İki kat elle büyütülen kökün kamera hedefi ve kapı ofsetiyle birlikte birim ölçüye dönmesini, görsel 1,20 ölçeğini korumasını kapsayan regresyon kontrolü eklendi. Kod derlemesi başarılı, native Play Mode erişimi hâlâ engelli. Düzeltme Awake sırasında uygulanır, açık Play oturumunun durdurulup yeniden başlatılması gerekir. S23 IN_PROGRESS, sonrasında S24.
+
+### 2026-11-30 — kullanıcının koşuda yüzde 50 büyütme kararı
+
+- Koşudaki görsel ölçek kullanıcının açık isteğiyle 1,50 yapıldı. Şemsiye görsel yükseltmesi 0,58 m, şerit değişimi yatış/yönelme açıları 1/4 derece. Kaynak FBX koşu animasyonunun 180 pozunda yarı genişlik 0,5197 m, şerit yarı genişliği 0,55 m. Unity kıyafet/IK/render kabulü açık.
+- Player.prefab, RunLoop sahne override'ları, ApplyGemini ve denge-ayarlari.json eşleşiyor. Boyut regresyon kontrolünün koşu ve şemsiye beklentileri güncellendi. Kanıt docs/evidence/Gemini/14_RunningScale150.json. S23 IN_PROGRESS, sonrasında S24.
+
+### 2026-11-30 — S24 arkadaşlarla Android testi için APK üretimi
+
+- Kullanıcı APK üretimini ve arkadaşlarına gönderebileceği dosyanın teslimini açıkça istedi. S24 IN_PROGRESS. Açık Android Unity editöründe AndroidTestBuild aracıyla gerçek BuildPipeline.BuildPlayer başladı. BuildOptions.None, IL2CPP/ARM64, portre, tek RunLoop sahnesi, tek APK, com.staydry.kurukal ve 0.1.0.
+- Üretim ilerlemesi Builds/build-result.json ve Unity Editor.log üzerinden izleniyor. Hedef Builds/KuruKal-Test-0.1.0.apk. Derleme tamamlanınca APK imzası, manifest, native kitaplıklar ve dosya özeti doğrulanacak. Telefon oynanışı bu aşamada açık.
+
+- Tamamlandı. Gerçek Unity Android derlemesi 948,5 saniyede başarılı, 0 hata ve 971 uyarı. Uyarı kayıtlarında AI Inference/Sentis shader varyantları yoğunlukta. Builds/KuruKal-Test-0.1.0.apk 46.239.072 bayt. aapt paket/API/ARM64/portre kontrolü, APK v2 imzası, zipalign ve native kitaplık/boot.config kontrolü geçti. SHA-256 ve kontroller docs/evidence/Gemini/15_APK_Verification.json içinde.
+- APK libfile_5c972b9ea7288191845bc3fc0b421fcb kimliğiyle kullanıcıya indirilebilir olarak teslim edildi. Kanıt docs/evidence/S24_APK_TEST.md. S24 APK üretim alt adımı DONE. S23 insan hissiyatı ve S24 gerçek Android oynanış/FPS ölçümü IN_PROGRESS.
+
+### 0.1.1 Android animasyon, taban ve akıcılık düzeltmesi
+- Generic kliplerin APK'da Animator eksikliğinden donduğu BlueStacks logcat ile doğrulandı ve giderildi. Sekiz kıyafette Animator korundu; 120 Idle + 120 Run pozu üzerinden taban payı ölçüldü (3,4 / 3,8 cm). Koşu ölçeği 1,50, fizik kökü ve şeritler korundu.
+- 358 EditMode / 136 PlayMode testi geçti. Android APK derlemesi 236 sn, 0 hata. BlueStacks'te yeni APK kuruldu; koşu adımları, şerit değişimi, görünür tabanlar ve duraklatma doğrulandı. İki kısa sunum penceresi 58–60 FPS; animasyon hatası / E Unity / fatal hata 0. Uzun telefon testi açık.
+- Builds/KuruKal-Test-0.1.1.apk (versionCode 2), 46.236.588 bayt. İmza ve 16 KiB hizalama geçti. Teslim: libfile_41939b429e0c8191a371154848346767. Ayrıntı docs/evidence/S25_ANDROID_ANIMATION_011.md.

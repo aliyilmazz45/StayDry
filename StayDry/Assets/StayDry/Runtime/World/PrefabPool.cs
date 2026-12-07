@@ -21,6 +21,16 @@ namespace StayDry.World
             if(root==null)throw new ArgumentNullException(nameof(root));if(capacityPerPrefab<1)throw new ArgumentOutOfRangeException(nameof(capacityPerPrefab));this.root=root;capacity=capacityPerPrefab;
             var dormant=new GameObject("PoolStaging");dormant.SetActive(false);staging=dormant.transform;staging.SetParent(root,false);
         }
+        public void Prewarm(GameObject prefab,int count)
+        {
+            if(disposed)throw new ObjectDisposedException(nameof(PrefabPool));if(prefab==null)throw new ArgumentNullException(nameof(prefab));
+            if(!free.TryGetValue(prefab,out var stack)){stack=new Stack<GameObject>(count);free.Add(prefab,stack);counts.Add(prefab,0);}
+            int target=Math.Min(capacity,count);
+            while(counts[prefab]<target)
+            {
+                var instance=UnityEngine.Object.Instantiate(prefab,staging);instance.SetActive(false);instance.transform.SetParent(root,false);source.Add(instance,prefab);counts[prefab]++;stack.Push(instance);
+            }
+        }
         public bool TryRent(GameObject prefab,out GameObject instance)
         {
             if(disposed)throw new ObjectDisposedException(nameof(PrefabPool));if(prefab==null)throw new ArgumentNullException(nameof(prefab));instance=null;

@@ -55,13 +55,43 @@ namespace StayDry.Tests
         [TearDown] public void Cleanup(){if(root!=null)UnityEngine.Object.DestroyImmediate(root);}
         [UnityTest] public IEnumerator S11RampPreservesExactEncounterAlignmentAndPauseResumeSpeed()
         {
-            Setup();Wire(runner,"useSpeedRamp",true);Wire(runner,"allowLongitudinalInput",false);Wire(traffic,"useSpeedRamp",true);Wire(splash,"waveSpeed",8d);session.RestartRun();session.CompleteEntry();
+            Setup();Wire(runner,"useSpeedRamp",true);Wire(runner,"allowLongitudinalInput",false);Wire(traffic,"useSpeedRamp",true);Wire(splash,"waveSpeed",12d);Wire(world,"ahead",210d);session.RestartRun();session.CompleteEntry();
             int emitted=0;double maxError=0;splash.WaveEmitted+=wave=>{emitted++;maxError=Math.Max(maxError,Math.Abs(wave.CenterZ-StayDry.Run.RunSpeedProfiles.Player.Distance(0,wave.EmittedAt)));};
-            Step(210);Assert.That(emitted,Is.GreaterThan(10));Assert.That(maxError,Is.LessThan(.0001));Assert.That(runner.Motion.ForwardSpeed,Is.EqualTo(4.5));Assert.That(runner.Motion.BaselineDistance,Is.EqualTo(StayDry.Run.RunSpeedProfiles.Player.Distance(0,210)).Within(.00001));
-            session.Pause();double time=session.Session.ActiveSeconds,distance=runner.Motion.Distance;Step(10);Assert.That(session.Session.ActiveSeconds,Is.EqualTo(time));Assert.That(runner.Motion.Distance,Is.EqualTo(distance));session.Resume();Step(.1);Assert.That(runner.Motion.ForwardSpeed,Is.EqualTo(4.5));
+            Step(210);Assert.That(emitted,Is.GreaterThan(10));Assert.That(maxError,Is.LessThan(.0001));Assert.That(runner.Motion.ForwardSpeed,Is.EqualTo(StayDry.Run.RunSpeedProfiles.Player.Maximum));Assert.That(runner.Motion.BaselineDistance,Is.EqualTo(StayDry.Run.RunSpeedProfiles.Player.Distance(0,210)).Within(.00001));
+            session.Pause();double time=session.Session.ActiveSeconds,distance=runner.Motion.Distance;Step(10);Assert.That(session.Session.ActiveSeconds,Is.EqualTo(time));Assert.That(runner.Motion.Distance,Is.EqualTo(distance));session.Resume();Step(.1);Assert.That(runner.Motion.ForwardSpeed,Is.EqualTo(StayDry.Run.RunSpeedProfiles.Player.Maximum));
             runner.SetMoveInput(Vector2.down);Step(.5);Assert.That(runner.Motion.Offset,Is.Zero);
-            session.Lose();session.BeginFan();double fanTime=session.Session.ActiveSeconds;Step(10);Assert.That(session.Session.ActiveSeconds,Is.EqualTo(fanTime));session.CompleteFan();Step(.1);Assert.That(runner.Motion.ForwardSpeed,Is.EqualTo(4.5));
-            session.RestartRun();Assert.That(runner.Motion.ForwardSpeed,Is.EqualTo(3));yield return null;
+            session.Lose();session.BeginFan();double fanTime=session.Session.ActiveSeconds;Step(10);Assert.That(session.Session.ActiveSeconds,Is.EqualTo(fanTime));session.CompleteFan();Step(.1);Assert.That(runner.Motion.ForwardSpeed,Is.EqualTo(StayDry.Run.RunSpeedProfiles.Player.Maximum));
+            session.RestartRun();Assert.That(runner.Motion.ForwardSpeed,Is.EqualTo(StayDry.Run.RunSpeedProfiles.Player.Start));yield return null;
+        }
+        [UnityTest] public IEnumerator PipelinedTwoLaneTrafficShowsConsecutivePuddlesAndAmbientOuterCars()
+        {
+            Setup();
+            Wire(runner,"useSpeedRamp",true);Wire(runner,"allowLongitudinalInput",false);
+            Wire(traffic,"useSpeedRamp",true);Wire(traffic,"edgeAligned",true);Wire(traffic,"compensateWaterFlight",true);
+            Wire(traffic,"allowPipelinedTraffic",true);Wire(traffic,"ambientOuterTraffic",true);
+            Wire(splash,"waveSpeed",12d);Wire(world,"behind",28d);Wire(world,"ahead",210d);
+            session.RestartRun();session.CompleteEntry();
+            int maxSimultaneousPlans=0,maxSimultaneousPuddles=0,ambientSeen=0;
+            bool sawOuterMinibusPuddle=false;
+            for(int i=0;i<1600;i++) // 80 active seconds
+            {
+                Step(.05);
+                if(source.ActivePlans.Count>maxSimultaneousPlans)maxSimultaneousPlans=source.ActivePlans.Count;
+                if(world.ActivePuddles>maxSimultaneousPuddles)maxSimultaneousPuddles=world.ActivePuddles;
+                if(traffic.ActiveAmbientCount>0)ambientSeen++;
+                if(world.HasEncounterPuddleInLane(-1,1)||world.HasEncounterPuddleInLane(1,1))sawOuterMinibusPuddle=true;
+                if(source.Director.IsQuiet(session.Session.ActiveSeconds))
+                {
+                    Assert.That(traffic.ActiveVehicleCount,Is.Zero);
+                    Assert.That(splash.Waves.Count,Is.Zero);
+                }
+            }
+            Assert.That(maxSimultaneousPlans,Is.GreaterThanOrEqualTo(2),"player must see 2+ consecutive encounters simultaneously");
+            Assert.That(maxSimultaneousPuddles,Is.GreaterThanOrEqualTo(2),"player must see 2+ puddles ahead simultaneously");
+            Assert.That(ambientSeen,Is.GreaterThan(20),"outer lane must carry non-splashing ambient traffic");
+            Assert.That(sawOuterMinibusPuddle,Is.True,"minibuses must spawn puddles in the outer lane (RoadLane=1)");
+            Assert.That(source.Director.AcceptedCount,Is.GreaterThan(22),"arcade traffic density must escalate substantially over 80s");
+            yield return null;
         }
         [UnityTest] public IEnumerator RealClockProducesTrafficAndKeepsQuietWindowsEmpty()
         {

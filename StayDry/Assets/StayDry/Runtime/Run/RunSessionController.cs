@@ -31,7 +31,11 @@ namespace StayDry.Run
         /// <summary>Availability guards may pause before any active time is committed.</summary>
         public event Action BeforeAdvance;
 
-        private void Awake() { _ = Session; }
+        private void Awake()
+        {
+            _ = Session;
+            if(Application.platform==RuntimePlatform.Android)Application.targetFrameRate=60;
+        }
 
         private void Update()=>AdvanceFrame(Time.unscaledDeltaTime);
         private void AdvanceFrame(double delta)
@@ -68,6 +72,7 @@ namespace StayDry.Run
             Session.CompleteEntry();boostOwner?.PublishStart(id);
         }
         public bool CancelEntry(){if(!Session.CanCancelEntry)return false;Loadout=null;return Session.CancelEntry();}
+        public void ReturnHome(){Loadout=null;Session.ReturnHome();}
         public void Pause() => Session.Pause();
         public void Resume(){if(!MenuBlocked)Session.Resume();}
         public void Lose() => Session.Lose();

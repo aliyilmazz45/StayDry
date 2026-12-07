@@ -12,11 +12,14 @@ namespace StayDry.Umbrella
         [SerializeField] private RunInputRouter input;
         [SerializeField,Range(0,1)] private float sideProtection=.7f;
         [SerializeField,Range(0,1)] private float cooldownReduction;
+        [Tooltip("When enabled, the umbrella stays fixed overhead (no left/right tilt or side-shield mechanic; dodge purely by lane changes).")]
+        [SerializeField] private bool fixedOverhead;
         private readonly UmbrellaState state=new UmbrellaState();
         private bool initialized;
         private bool sampled;
         private int sampledSide;
         private double sampledStart,sampledEnd,sampledSideUntil,sampledProtection;
+        public bool FixedOverhead=>fixedOverhead;
         public IReadOnlyUmbrella State=>state;
         public float VisualAxis { get; private set; }
         public Guid RunId { get; private set; }
@@ -24,6 +27,7 @@ namespace StayDry.Umbrella
         public bool TryGetSideExposure(double from,double to,out double start,out double end)
         {
             start=end=from;
+            if(fixedOverhead)return true;
             if(!sampled||from<sampledStart-1e-9||to>sampledEnd+1e-9)return false;
             if(sampledSide!=0){start=Math.Max(from,sampledStart);end=Math.Max(start,Math.Min(to,sampledSideUntil));}
             return true;
@@ -32,6 +36,7 @@ namespace StayDry.Umbrella
         {
             if(double.IsNaN(activeSeconds)||double.IsInfinity(activeSeconds)||activeSeconds<0)throw new ArgumentOutOfRangeException(nameof(activeSeconds));
             if(sourceSide!=-1&&sourceSide!=1)throw new ArgumentOutOfRangeException(nameof(sourceSide));
+            if(fixedOverhead)return 1;
             if(sampled&&activeSeconds>=sampledStart-1e-9&&activeSeconds<=sampledEnd+1e-9)
                 return sampledSide==sourceSide&&activeSeconds<sampledSideUntil?1-sampledProtection:1;
             return state.SplashMultiplier(sourceSide);
@@ -58,6 +63,15 @@ namespace StayDry.Umbrella
         {
             if(!isActiveAndEnabled||session==null||input==null||
                 step.RunId!=RunId||step.State!=RunState.Running||session.Session.State!=RunState.Running)return;
+            if(fixedOverhead)
+            {
+                state.SetInput(0,false);
+                sampled=true;sampledStart=step.ActiveSeconds-step.ActiveDeltaSeconds;sampledEnd=step.ActiveSeconds;
+                sampledSide=0;sampledSideUntil=sampledStart;sampledProtection=0;
+                state.Advance(step.ActiveDeltaSeconds);
+                VisualAxis=0;
+                return;
+            }
             state.SetInput(input.isActiveAndEnabled?input.State.UmbrellaSide:0,input.isActiveAndEnabled&&input.State.HasPointer(InputChannel.Umbrella));
             sampled=true;sampledStart=step.ActiveSeconds-step.ActiveDeltaSeconds;sampledEnd=step.ActiveSeconds;
             sampledSide=state.EffectiveSide;sampledSideUntil=sampledStart+state.RemainingHoldSeconds;sampledProtection=state.SideProtection;

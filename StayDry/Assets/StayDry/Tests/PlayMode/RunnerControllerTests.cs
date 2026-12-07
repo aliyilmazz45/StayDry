@@ -22,6 +22,27 @@ namespace StayDry.Tests
             runner=player.AddComponent<RunnerController>();runner.SetSession(session);Physics.SyncTransforms();session.BeginRun();session.CompleteEntry();
         }
         [TearDown] public void Cleanup(){if(root!=null)Object.DestroyImmediate(root);}
+        [UnityTest] public IEnumerator UnitRootKeepsPorchOffsetAndCameraTargetIndependentOfManualScale()
+        {
+            root=new GameObject("ScaledPlayer");
+            root.SetActive(false);
+            root.transform.localScale=Vector3.one*2f;
+            var target=new GameObject("CameraTarget").transform;
+            target.SetParent(root.transform,false);
+            target.localPosition=Vector3.up*1.25f;
+            var visual=new GameObject("VisualRoot").transform;
+            visual.SetParent(root.transform,false);
+            visual.localPosition=Vector3.back*7f;
+            visual.localScale=Vector3.one*1.2f;
+            runner=root.AddComponent<RunnerController>();
+            typeof(RunnerController).GetField("normalizeRootScale",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).SetValue(runner,true);
+            root.SetActive(true);
+            Assert.That(root.transform.localScale,Is.EqualTo(Vector3.one));
+            Assert.That(target.position.y,Is.EqualTo(1.25f).Within(.001f));
+            Assert.That(visual.position.z,Is.EqualTo(-7f).Within(.001f));
+            Assert.That(visual.localScale.x,Is.EqualTo(1.2f).Within(.001f));
+            yield return null;
+        }
 
         [UnityTest] public IEnumerator ClockMovesTheRootAndPauseFreezesPhysicsAndLogicalScore()
         {

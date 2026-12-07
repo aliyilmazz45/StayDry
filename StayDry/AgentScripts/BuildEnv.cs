@@ -6,7 +6,7 @@ using UnityEditor;
 public static class BuildEnv
 {
     const string TP = "Assets/StayDry/ThirdParty";
-    const float Front = 7.6f; // building facade line |x|
+    const float Front = 10.2f; // building facade line |x| outside the 2-lane road (1.90..7.50) + outer pavement (7.75..10.15)
     static Color Hex(string h) { ColorUtility.TryParseHtmlString(h, out var c); return c; }
 
     static Bounds Measure(GameObject g)
@@ -42,7 +42,7 @@ public static class BuildEnv
 
     static GameObject Lamp(Transform parent, int side, float z, Material pole, Material glow)
     {
-        var root = new GameObject("StreetLamp"); root.transform.SetParent(parent, false); root.transform.localPosition = new Vector3(side * 5.45f, 0, z);
+        var root = new GameObject("StreetLamp"); root.transform.SetParent(parent, false); root.transform.localPosition = new Vector3(side * 8.05f, 0, z);
         var cyl = Resources.GetBuiltinResource<Mesh>("Cylinder.fbx"); var cube = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
         var p = ArtKit.Piece(root.transform, "Pole", cyl, pole, new Vector3(0, 2.1f, 0)); p.transform.localScale = new Vector3(.12f, 2.1f, .12f);
         var arm = ArtKit.Piece(root.transform, "Arm", cube, pole, new Vector3(-side * .45f, 4.15f, 0)); arm.transform.localScale = new Vector3(.95f, .08f, .1f);
@@ -86,20 +86,20 @@ public static class BuildEnv
             }
             // Props shared by every variant.
             Lamp(props, side, 6f, pole, glow);
-            var tree = ArtKit.Model(props, $"{TP}/KenneySuburban/tree-large.fbx", new Vector3(side * 6.1f, 0, side > 0 ? 1.5f : 10.5f), 0, 5.2f);
+            var tree = ArtKit.Model(props, $"{TP}/KenneySuburban/tree-large.fbx", new Vector3(side * 8.7f, 0, side > 0 ? 1.5f : 10.5f), 0, 5.2f);
             tree.name = "Tree";
-            var planter = ArtKit.Model(props, $"{TP}/KenneySuburban/planter.fbx", new Vector3(side * 6.1f, 0, side > 0 ? 1.5f : 10.5f), 0, 3.6f);
+            var planter = ArtKit.Model(props, $"{TP}/KenneySuburban/planter.fbx", new Vector3(side * 8.7f, 0, side > 0 ? 1.5f : 10.5f), 0, 3.6f);
             var cube = Resources.GetBuiltinResource<Mesh>("Cube.fbx"); var cyl = Resources.GetBuiltinResource<Mesh>("Cylinder.fbx");
             if (side > 0)
             {
-                var bench = new GameObject("Bench"); bench.transform.SetParent(props, false); bench.transform.localPosition = new Vector3(side * 6.9f, 0, 9f); bench.transform.localRotation = Quaternion.Euler(0, side > 0 ? -90 : 90, 0);
+                var bench = new GameObject("Bench"); bench.transform.SetParent(props, false); bench.transform.localPosition = new Vector3(side * 9.5f, 0, 9f); bench.transform.localRotation = Quaternion.Euler(0, side > 0 ? -90 : 90, 0);
                 var seat = ArtKit.Piece(bench.transform, "Seat", cube, benchWood, new Vector3(0, .45f, 0)); seat.transform.localScale = new Vector3(1.6f, .08f, .45f);
                 var back = ArtKit.Piece(bench.transform, "Back", cube, benchWood, new Vector3(0, .75f, -.2f)); back.transform.localScale = new Vector3(1.6f, .35f, .06f);
                 foreach (float lx in new[] { -.7f, .7f }) { var leg = ArtKit.Piece(bench.transform, "Leg", cube, pole, new Vector3(lx, .22f, 0)); leg.transform.localScale = new Vector3(.08f, .44f, .4f); }
             }
             else
             {
-                var b = ArtKit.Piece(props, "Bin", cyl, bin, new Vector3(side * 5.6f, .45f, 3f)); b.transform.localScale = new Vector3(.45f, .45f, .45f);
+                var b = ArtKit.Piece(props, "Bin", cyl, bin, new Vector3(side * 8.2f, .45f, 3f)); b.transform.localScale = new Vector3(.45f, .45f, .45f);
             }
         }
         ArtCombine.ByMaterial(props, "EnvProps", true);

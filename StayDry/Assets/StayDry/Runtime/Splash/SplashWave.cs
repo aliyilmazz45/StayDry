@@ -18,7 +18,7 @@ namespace StayDry.Splash
         public double EmittedAt { get; }
         public double Speed { get; }
         public double Thickness { get; }
-        public double Reach=>SplashRules.LaneWidth*((int)Kind+1);
+        public double Reach=>SplashRules.WalkwayReach(Kind);
         public double EndTime=>EmittedAt+(Reach+Thickness)/Speed;
         public bool Consumed { get; private set; }
         public SplashWave(string id,VehicleKind kind,int side,double z,double halfLength,double emittedAt,double speed=4,double thickness=.6,string passId=null,string puddleId=null)

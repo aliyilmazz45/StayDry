@@ -47,6 +47,7 @@ namespace StayDry.Equipment
             session.CancelEntry();Selection.Clear();IsOpen=true;resumeOnCancel=false;Message=reason;Notify();return true;
         }
         public void CloseForContinue(){if(session==null||session.Session.State!=RunState.Fan)return;IsOpen=false;resumeOnCancel=false;Selection.Clear();Notify();}
+        public void CloseForHome(){if(!IsOpen)return;IsOpen=false;resumeOnCancel=false;Selection.Clear();Message="";Notify();}
         public void OpenPreparation()
         {
             if(!isActiveAndEnabled||session==null||session.MenuBlocked||IsOpen)return;

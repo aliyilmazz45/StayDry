@@ -79,5 +79,18 @@ namespace StayDry.Tests
             Setup();Aim(-1);typeof(UmbrellaController).GetMethod("OnStep",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(umbrella,new object[]{new RunStep(session.Session.RunId,RunState.Running,6,6,6)});
             Assert.That(umbrella.State.EffectiveSide,Is.Zero);Assert.That(umbrella.SplashMultiplierAt(4.9,-1),Is.EqualTo(.3).Within(.001));Assert.That(umbrella.SplashMultiplierAt(5.1,-1),Is.EqualTo(1));yield return null;
         }
+        [UnityTest] public IEnumerator FixedOverheadIgnoresTiltInputAndBlocksRainWithoutSideShield()
+        {
+            Setup();Wire(umbrella,"fixedOverhead",true);
+            Aim(1);Step(.5);
+            Assert.That(umbrella.State.EffectiveSide,Is.Zero);
+            Assert.That(umbrella.State.BlocksRain,Is.True);
+            Assert.That(umbrella.VisualAxis,Is.Zero);
+            Assert.That(umbrella.SplashMultiplierAt(.25,1),Is.EqualTo(1));
+            Assert.That(umbrella.SplashMultiplierAt(.25,-1),Is.EqualTo(1));
+            Assert.That(umbrella.TryGetSideExposure(0,.5,out var start,out var end),Is.True);
+            Assert.That(end-start,Is.Zero);
+            yield return null;
+        }
     }
 }

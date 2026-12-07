@@ -46,7 +46,7 @@ public static class BuildStreet
         return "ok";
     }
 
-    /// <summary>Street cross-section of length L centred at zCenter under parent, merged to one renderer (no shadows).</summary>
+    /// <summary>Two-lane-per-side street cross-section of length L centred at zCenter under parent, merged to one renderer (no shadows).</summary>
     public static GameObject Surface(Transform parent, float L, float zCenter, string meshName)
     {
         ArtKit.Dirs();
@@ -75,20 +75,28 @@ public static class BuildStreet
         ArtKit.Piece(root.transform, "LaneStrip_L", strip, mPal, new Vector3(-.55f, .004f, 0), false);
         ArtKit.Piece(root.transform, "LaneStrip_R", strip, mPal, new Vector3(.55f, .004f, 0), false);
         var curb = ArtPalette.Box("SM_Curb" + k, new Vector3(.25f, .26f, L), 0, 4);
-        var road = ArtKit.Box("SM_RoadLane" + k, new Vector3(3.0f, .2f, L), 3f);
+        var road = ArtKit.Box("SM_RoadLane" + k, new Vector3(5.6f, .2f, L), 3f);
         var gutter = ArtPalette.Box("SM_Gutter" + k, new Vector3(.22f, .01f, L), 3, 4);
         var line = ArtPalette.Box("SM_RoadEdgeLine" + k, new Vector3(.12f, .01f, L), 2, 4);
+        var dash = ArtPalette.Box("SM_RoadLaneDash" + k, new Vector3(.13f, .01f, 3.2f), 2, 4);
         var pave = ArtKit.Box("SM_OuterPavement" + k, new Vector3(2.4f, .2f, L), 1f);
+        int dashCount = Mathf.Max(1, Mathf.RoundToInt(L / 6f));
+        float dashStep = L / dashCount;
         foreach (int s in new[] { -1, 1 })
         {
             string n = s < 0 ? "L" : "R";
             ArtKit.Piece(root.transform, "CurbInner_" + n, curb, mPal, new Vector3(s * 1.775f, -.1f, 0));
-            ArtKit.Piece(root.transform, "Road_" + n, road, mAsph, new Vector3(s * 3.4f, ry - .1f, 0));
+            ArtKit.Piece(root.transform, "Road_" + n, road, mAsph, new Vector3(s * 4.70f, ry - .1f, 0));
             ArtKit.Piece(root.transform, "Gutter_" + n, gutter, mPal, new Vector3(s * 2.01f, ry + .003f, 0), false);
-            ArtKit.Piece(root.transform, "EdgeLineInner_" + n, line, mPal, new Vector3(s * 2.22f, ry + .004f, 0), false);
-            ArtKit.Piece(root.transform, "EdgeLineOuter_" + n, line, mPal, new Vector3(s * 4.62f, ry + .004f, 0), false);
-            ArtKit.Piece(root.transform, "CurbOuter_" + n, curb, mPal, new Vector3(s * 5.025f, -.1f, 0));
-            ArtKit.Piece(root.transform, "Pavement_" + n, pave, mConc, new Vector3(s * 6.35f, -.1f, 0));
+            ArtKit.Piece(root.transform, "EdgeLineInner_" + n, line, mPal, new Vector3(s * 2.18f, ry + .004f, 0), false);
+            for (int d = 0; d < dashCount; d++)
+            {
+                float dz = -L * .5f + (d + .5f) * dashStep;
+                ArtKit.Piece(root.transform, $"LaneDivider_{n}_{d}", dash, mPal, new Vector3(s * StayDry.World.StreetLayout.LaneDividerX, ry + .005f, dz), false);
+            }
+            ArtKit.Piece(root.transform, "EdgeLineOuter_" + n, line, mPal, new Vector3(s * 7.22f, ry + .004f, 0), false);
+            ArtKit.Piece(root.transform, "CurbOuter_" + n, curb, mPal, new Vector3(s * 7.625f, -.1f, 0));
+            ArtKit.Piece(root.transform, "Pavement_" + n, pave, mConc, new Vector3(s * 8.95f, -.1f, 0));
         }
         ArtCombine.ByMaterial(root.transform, meshName, false);
         return root;

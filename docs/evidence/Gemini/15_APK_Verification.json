@@ -1,0 +1,17 @@
+{
+  "path": "C:\\Users\\LENOVO\\Desktop\\Stay Dry\\Builds\\KuruKal-Test-0.1.0.apk",
+  "bytes": 46239072,
+  "sha256": "327DC7A64C86CB207F3B00D79A932487FAD117FDEBCFEBBEA5E3802DF01BE444",
+  "packageIdentifier": "com.staydry.kurukal",
+  "version": "0.1.0",
+  "minimumAndroidApi": 25,
+  "architecture": "arm64-v8a",
+  "signatureVerified": true,
+  "zipAlignmentVerified": true,
+  "debuggable": false,
+  "apkEntries": 565,
+  "deviceGameplayTest": "Not performed",
+  "buildWarnings": 971,
+  "buildErrors": 0,
+  "libraryFileId": "libfile_5c972b9ea7288191845bc3fc0b421fcb"
+}

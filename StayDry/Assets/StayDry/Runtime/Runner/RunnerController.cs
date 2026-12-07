@@ -15,6 +15,8 @@ namespace StayDry.Runner
         [SerializeField] private Transform umbrellaPivot;
         [SerializeField] private bool useSpeedRamp;
         [SerializeField] private bool allowLongitudinalInput=true;
+        [Tooltip("Use a unit gameplay root so camera, porch offsets and collisions stay in metres. Set character size on CharacterPresentation.")]
+        [SerializeField] private bool normalizeRootScale=true;
         public bool AllowsLongitudinalInput=>allowLongitudinalInput;
         private RunSessionController boundSession;
         private CharacterController body;
@@ -30,7 +32,7 @@ namespace StayDry.Runner
         public double PreviousX {get;private set;}
         public double PreviousDistance {get;private set;}
 
-        private void Awake(){body=GetComponent<CharacterController>();spawnPosition=transform.position;motion=new RunnerMotion(tuning,useSpeedRamp);}
+        private void Awake(){if(normalizeRootScale)transform.localScale=Vector3.one;body=GetComponent<CharacterController>();spawnPosition=transform.position;motion=new RunnerMotion(tuning,useSpeedRamp);}
         private void OnEnable(){Bind();if(visual!=null)visual.Changed+=RefreshAnimation;}
         private void OnDisable(){Unbind();moveInput=Vector2.zero;if(visual!=null)visual.Changed-=RefreshAnimation;}
         public void SetSession(RunSessionController source){Unbind();session=source;if(isActiveAndEnabled)Bind();}
@@ -63,7 +65,12 @@ namespace StayDry.Runner
         {
             motion=new RunnerMotion(tuning,useSpeedRamp);originDistance=0;moveInput=Vector2.zero;PreviousX=spawnPosition.x;PreviousDistance=spawnPosition.z;Teleport(spawnPosition);
         }
-        private void OnStateChanged(RunState state){if(state!=RunState.Running){moveInput=Vector2.zero;motion?.CancelLaneRequest();}RefreshAnimation();}
+        private void OnStateChanged(RunState state)
+        {
+            if(state==RunState.Ready){motion=new RunnerMotion(tuning,useSpeedRamp);originDistance=0;moveInput=Vector2.zero;PreviousX=spawnPosition.x;PreviousDistance=spawnPosition.z;Teleport(spawnPosition);}
+            else if(state!=RunState.Running){moveInput=Vector2.zero;motion?.CancelLaneRequest();}
+            RefreshAnimation();
+        }
         private void RefreshAnimation(){if(visual!=null)visual.SetAnimationPlaying(session!=null&&session.Session.State==RunState.Running);}
         private void Teleport(Vector3 position){bool enabled=body.enabled;body.enabled=false;transform.position=position;body.enabled=enabled;}
         public void ApplyOriginShift(double metres)

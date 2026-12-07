@@ -128,7 +128,7 @@ MonoBehaviour:
   session: {fileID: 0}
   tuning:
     LaneSpacing: 1.1
-    LaneChangeSeconds: 0.28
+    LaneChangeSeconds: 0.18
     ForwardSpeed: 3
     MinimumOffset: -1.5
     MaximumOffset: 1
@@ -140,6 +140,7 @@ MonoBehaviour:
   umbrellaPivot: {fileID: 9152536857883274429}
   useSpeedRamp: 1
   allowLongitudinalInput: 0
+  normalizeRootScale: 1
 --- !u!114 &792205759171915976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158,6 +159,12 @@ MonoBehaviour:
   boosts: {fileID: 0}
   visual: {fileID: 3558020287255346208}
   gripTarget: {fileID: 0}
+  umbrellaVisualPivot: {fileID: 0}
+  runningVisualScale: 1.5
+  porchVisualScale: 1.1
+  runningUmbrellaLift: 0.58
+  maximumLaneRoll: 1
+  maximumLaneYaw: 4
   outfitPrefabs:
   - {fileID: 3665523242345343255, guid: 77872e5c3b5562a458cef5935e7b5666, type: 3}
   - {fileID: 1810911162965297104, guid: 64798c5e6ab177449b7ae877c1a103ad, type: 3}

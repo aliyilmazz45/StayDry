@@ -15,10 +15,11 @@ namespace StayDry.Splash
   private SplashWave wave;private SplashWorldController world;
   private readonly Mesh[] sheets=new Mesh[3];private readonly Transform[] sheetRoots=new Transform[3];
   private readonly Vector3[] vertices=new Vector3[22];
-  private const float LaunchBack=.75f,StreamLength=1.7f;
+  private const float InnerLaunchBack=.75f,OuterLaunchBack=3.55f,InnerStreamLength=1.7f,OuterStreamLength=3.8f;
   public int FragmentCount=>fragments==null?0:fragments.Length;
   public int SheetCount=>sheetRoots[0]==null?0:3;
   public static double VisualEndTime(SplashWave w)=>w.EmittedAt+Math.Max(.9,w.EndTime-w.EmittedAt+.55);
+  public void Prewarm(){EnsureSheets();if(shapeRoot!=null)shapeRoot.gameObject.SetActive(false);}
   public void Initialize(SplashWave value,SplashWorldController owner){wave=value;world=owner;EnsureSheets();if(shapeRoot!=null)shapeRoot.gameObject.SetActive(false);}
   public void ResetForPool(){wave=null;world=null;if(shapeRoot!=null)shapeRoot.gameObject.SetActive(false);}
   private void EnsureSheets()
@@ -38,9 +39,13 @@ namespace StayDry.Splash
    transform.position=new Vector3((float)(wave.SourceSide*SplashRules.WalkHalfWidth),.035f,(float)(wave.CenterZ-world.OriginDistance));
    float fade=1-Mathf.SmoothStep(0,1,(float)((age-life*.55)/(life*.45)));
    float fall=1-Mathf.SmoothStep(0,1,(float)((age-.22)/(life-.22)));
-   int side=wave.SourceSide;float range=LaunchBack+(float)wave.Reach,apex=Mathf.Min(1.12f+.2f*(int)wave.Kind,.6f*range);
+   int side=wave.SourceSide;
+   bool outer=wave.Kind==VehicleKind.Minibus;
+   float launchBack=outer?OuterLaunchBack:InnerLaunchBack;
+   float streamLength=outer?OuterStreamLength:InnerStreamLength;
+   float range=launchBack+(float)wave.Reach,apex=outer?1.65f:Mathf.Min(1.12f+.2f*(int)wave.Kind,.6f*range);
    // Leading edge = physical contact front (curb distance speed*age); it lands at the reach edge, never beyond.
-   float head=Mathf.Min(range,LaunchBack+(float)(wave.Speed*age)),tail=Mathf.Max(0,head-StreamLength*(1-.35f*fall));
+   float head=Mathf.Min(range,launchBack+(float)(wave.Speed*age)),tail=Mathf.Max(0,head-streamLength*(1-.35f*fall));
    float rise=Mathf.SmoothStep(0,1,(float)(age/.08));
    for(int strip=0;strip<3;strip++)if(sheets[strip]!=null)
    {
@@ -50,7 +55,7 @@ namespace StayDry.Splash
      float u=j/10f,d=Mathf.Lerp(tail,head,u);float y=Arc(d,range,apex*lift)*rise;
      // The stream thins towards its tip; the sheet is tilted so it reads from the follow camera.
      float width=length*(.65f+.35f*Mathf.Sin(Mathf.PI*Mathf.Lerp(.15f,1,u)))*fade,thick=Mathf.Lerp(.36f,.14f,u)*fade;
-     float x=-side*(d-LaunchBack)+.03f*Mathf.Sin(u*9+strip);
+     float x=-side*(d-launchBack)+.03f*Mathf.Sin(u*9+strip);
      vertices[j*2]=new Vector3(x,y+thick*.5f,centerZ-width*.5f);vertices[j*2+1]=new Vector3(x,Mathf.Max(.02f,y-thick*.5f),centerZ+width*.5f);
     }
     sheets[strip].vertices=vertices;sheets[strip].RecalculateBounds();
@@ -59,10 +64,10 @@ namespace StayDry.Splash
    {
     var drop=fragments[i];if(drop==null)continue;float f=(i%4+.5f)/4,h=Mathf.Sin(i*1.7f)*.5f+.5f;
     // Each droplet flies its own slightly shorter/longer arc, then lands and splashes down.
-    float speedScale=.82f+.3f*f,own=Mathf.Min(range*(.8f+.2f*h),LaunchBack+(float)(wave.Speed*age)*speedScale);
+    float speedScale=.82f+.3f*f,own=Mathf.Min(range*(.8f+.2f*h),launchBack+(float)(wave.Speed*age)*speedScale);
     float y=Arc(own,range*(.8f+.2f*h),apex*(.8f+.4f*h))*rise;
     float z=(float)(((i/4+.5)/3-.5)*2*wave.HalfLength)+.12f*Mathf.Sin(i*2.7f)*(1+own);
-    drop.localPosition=new Vector3(-side*(own-LaunchBack),Mathf.Max(.04f,y),z);
+    drop.localPosition=new Vector3(-side*(own-launchBack),Mathf.Max(.04f,y),z);
     float size=(.12f+(i%3)*.04f)*fade;drop.localScale=new Vector3(size,size*(1+fall*.65f),size);
    }
   }

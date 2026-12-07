@@ -61,6 +61,8 @@ MonoBehaviour:
   useSpeedRamp: 1
   edgeAligned: 1
   compensateWaterFlight: 1
+  allowPipelinedTraffic: 1
+  ambientOuterTraffic: 1
 --- !u!114 &6549089661794314643
 MonoBehaviour:
   m_ObjectHideFlags: 0

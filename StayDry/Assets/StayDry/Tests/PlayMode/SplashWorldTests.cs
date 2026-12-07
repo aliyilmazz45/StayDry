@@ -66,7 +66,13 @@ namespace StayDry.Tests
         }
         [UnityTest] public IEnumerator LethalContactPublishesPreLossProtectionAndCappedDebit()
         {
-            Setup();health.ApplyDamage(98);input.State.Capture(InputChannel.Umbrella,7);input.State.AimPointer(7,-1);double mitigation=-1,debit=-1;world.ContactResolved+=(wave,hit,applied,multiplier)=>{mitigation=multiplier;debit=applied;};session.Session.Advance(.1);Emit();Resolve(.6);Assert.That(session.Session.State,Is.EqualTo(RunState.Lost));Assert.That(debit,Is.EqualTo(2));Assert.That(mitigation,Is.EqualTo(.3).Within(.001));yield return null;
+            Setup();health.ApplyDamage(98);input.State.Capture(InputChannel.Umbrella,7);input.State.AimPointer(7,-1);
+            double mitigation=-1,debit=-1;bool contactVisibleOnLoss=false;
+            world.ContactResolved+=(wave,hit,applied,multiplier)=>{mitigation=multiplier;debit=applied;};
+            session.Session.StateChanged+=state=>{if(state==RunState.Lost)contactVisibleOnLoss=debit>0;};
+            session.Session.Advance(.1);Emit();Resolve(.6);
+            Assert.That(session.Session.State,Is.EqualTo(RunState.Lost));Assert.That(contactVisibleOnLoss,Is.True);
+            Assert.That(debit,Is.EqualTo(2));Assert.That(mitigation,Is.EqualTo(.3).Within(.001));yield return null;
         }
         [UnityTest] public IEnumerator CosmeticTailDoesNotKeepContactWaveAliveAndReturnsToPool()
         {

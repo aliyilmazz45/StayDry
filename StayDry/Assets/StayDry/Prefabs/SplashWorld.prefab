@@ -60,7 +60,7 @@ MonoBehaviour:
   - {fileID: 2841190216639714086}
   - {fileID: 5121024508122387836}
   wavePrefab: {fileID: 6350325787536351795, guid: edd580920e6cdfd4084f3a3078522d0d, type: 3}
-  waveSpeed: 8
+  waveSpeed: 12
 --- !u!1001 &1018968863048274802
 PrefabInstance:
   m_ObjectHideFlags: 0

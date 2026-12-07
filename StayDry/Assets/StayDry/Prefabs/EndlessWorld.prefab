@@ -52,8 +52,8 @@ MonoBehaviour:
   puddlePrefab: {fileID: 5275283481085691406, guid: f17b420de0c868448a01de686ee96b5c, type: 3}
   splash: {fileID: 0}
   traffic: {fileID: 0}
-  behind: 36
-  ahead: 160
+  behind: 30
+  ahead: 210
   environmentLength: 12
   originThreshold: 256
   seed: 20261122

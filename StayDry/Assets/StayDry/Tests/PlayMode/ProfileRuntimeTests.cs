@@ -44,5 +44,19 @@ namespace StayDry.Tests
         {
             Setup();boosts.Toggle(BoostKind.Boots);boosts.StartSelected();profile.enabled=false;session.CompleteEntry();Assert.That(session.Session.State,Is.EqualTo(RunState.Entering));Assert.That(boosts.Inventory.Count(BoostKind.Boots),Is.EqualTo(3));profile.enabled=true;session.CompleteEntry();Assert.That(session.Session.State,Is.EqualTo(RunState.Running));Assert.That(boosts.Inventory.Count(BoostKind.Boots),Is.EqualTo(2));yield return null;
         }
+        private sealed class CountingRepo:IProfileRepository{public PlayerProfile Data;public int Saves;public CountingRepo(PlayerProfile p){Data=p.Clone();}public PlayerProfile Load()=>Data.Clone();public void Save(PlayerProfile p){Data=p.Clone();Saves++;}}
+        [UnityTest] public IEnumerator RunningCoinPickupsAccumulateInMemoryWithoutDiskHitchAndFlushOnPause()
+        {
+            Setup();var repo=new CountingRepo(profile.Store.Current);Wire(profile,"store",new ProfileStore(repo));
+            boosts.StartSelected();session.CompleteEntry();int savesAtStart=repo.Saves;
+            coins.Wallet.Reset(session.Session.RunId);coins.Wallet.BeginSequence(1);
+            for(int i=0;i<5;i++){Assert.That(coins.Wallet.TryCollect(session.Session.RunId,1,i),Is.True);typeof(PlayerProfileController).GetMethod("BankCoins",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(profile,null);}
+            Assert.That(repo.Saves,Is.EqualTo(savesAtStart),"collecting coins during Running must never perform blocking disk writes");
+            Assert.That(profile.Store.Gold,Is.EqualTo(5));
+            session.Pause();
+            Assert.That(repo.Saves,Is.EqualTo(savesAtStart+1),"pausing flushes accumulated coins atomically once");
+            Assert.That(repo.Data.gold,Is.EqualTo(5));
+            yield return null;
+        }
     }
 }

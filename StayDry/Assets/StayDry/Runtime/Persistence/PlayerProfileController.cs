@@ -13,12 +13,16 @@ namespace StayDry.Persistence
         [SerializeField] private RunSessionController session;
         [SerializeField] private RunBoostController boosts;
         [SerializeField] private RunCoinController coins;
+        [SerializeField] private StayDry.Runner.RunnerController runner;
         [SerializeField] private string directoryOverride="";
         private ProfileStore store;
         private bool applying;
         private float oldVolume;
         private bool audioOwned;
         public ProfileStore Store=>store;
+        public double BestDistance=>store==null?0:store.BestDistance;
+        public double PreviousBestDistance {get;private set;}
+        public bool LastRunWasNewRecord {get;private set;}
         public string Message {get;private set;}="";
         public string LoadStatus {get;private set;}="";
         public event Action Changed;
@@ -29,31 +33,54 @@ namespace StayDry.Persistence
             oldVolume=AudioListener.volume;audioOwned=true;
             try{var repo=new ProfileFileRepository(DirectoryPath);store=new ProfileStore(repo);LoadStatus=repo.Status;Message=repo.ReadOnly?"Kayıt daha yeni bir sürüme ait. Bu sürümle koşu başlatılamaz.":"";ApplyStocks();ApplyPreferences();}
             catch(Exception ex) when(ex is IOException||ex is UnauthorizedAccessException||ex is ArgumentException){store=null;Message="Kayıt açılamadı: "+ex.Message;}
-            session.Session.RunStarted+=BeginRun;boosts.Inventory.Changed+=InventoryChanged;if(coins!=null)coins.Changed+=BankCoins;
+            session.Session.RunStarted+=BeginRun;session.Session.StateChanged+=OnStateChanged;boosts.Inventory.Changed+=InventoryChanged;if(coins!=null)coins.Changed+=BankCoins;
             BankCoins();Changed?.Invoke();
         }
         private void OnDisable()
         {
-            Flush();if(session!=null)session.Session.RunStarted-=BeginRun;if(boosts!=null)boosts.Inventory.Changed-=InventoryChanged;if(coins!=null)coins.Changed-=BankCoins;
+            Flush();if(session!=null){session.Session.RunStarted-=BeginRun;session.Session.StateChanged-=OnStateChanged;}if(boosts!=null)boosts.Inventory.Changed-=InventoryChanged;if(coins!=null)coins.Changed-=BankCoins;
             if(audioOwned){AudioListener.volume=oldVolume;audioOwned=false;}
+        }
+        private void OnStateChanged(RunState state)
+        {
+            if(store==null)return;
+            if(state==RunState.Paused||state==RunState.Lost||state==RunState.Results||state==RunState.Ready||state==RunState.Fan)
+            {
+                CaptureBestDistance();
+                if(store.HasPendingChanges)Flush();
+            }
+        }
+        private void CaptureBestDistance()
+        {
+            if(store==null||runner==null||runner.Motion==null)return;
+            double dist=runner.Motion.FurthestDistance;
+            if(dist<=store.BestDistance)return;
+            if(store.RecordBestDistance(dist,out bool isNew,false)&&isNew&&dist>=1.0&&dist>PreviousBestDistance)LastRunWasNewRecord=true;
         }
         private void ApplyStocks()
         {
             if(store==null||boosts==null)return;applying=true;try{var p=store.Current;for(int i=0;i<5;i++)boosts.Inventory.SetCount((BoostKind)i,p.stocks[i]);}finally{applying=false;}
         }
-        private void ApplyPreferences(){if(store!=null){var p=store.Current;AudioListener.volume=p.sound?p.volume:0;}}
+        private void ApplyPreferences(){if(store!=null){AudioListener.volume=store.Sound?store.Volume:0;}}
         private bool Result(bool success){if(!success)Message="Kayıt yazılamadı. Alanı ve klasör erişimini kontrol et. "+(store==null?"":store.LastError);else Message="";return success;}
-        private bool BankCurrent()
+        private bool BankCurrent(bool persist=true)
         {
             if(store==null)return false;if(coins==null||coins.Wallet.RunId==Guid.Empty)return true;
             var p=store.Current;if(p.run!=coins.Wallet.RunId.ToString()||!p.startCommitted)return true;
-            return Result(store.BankGold(coins.Wallet.RunId,coins.Wallet.Balance));
+            return Result(store.BankGold(coins.Wallet.RunId,coins.Wallet.Balance,persist));
         }
-        private void BankCoins(){BankCurrent();Changed?.Invoke();}
-        public bool PrepareNextRun()=>isActiveAndEnabled&&store!=null&&BankCurrent()&&Result(store.Flush());
+        private void BankCoins()
+        {
+            // During active Running frames, accumulate earned coins in memory to avoid 15-25ms main-thread disk fsync hitches on every coin pickup;
+            // atomic disk flush runs immediately on Pause/Lost/Results/Home/Shop/Quit/FocusLoss.
+            bool running=session!=null&&session.Session.State==RunState.Running;
+            BankCurrent(!running);Changed?.Invoke();
+        }
+        public bool PrepareNextRun()=>isActiveAndEnabled&&store!=null&&BankCurrent(false)&&Result(store.Flush());
         private void BeginRun(Guid id)
         {
             if(store==null)return;
+            PreviousBestDistance=store.BestDistance;LastRunWasNewRecord=false;
             Result(store.BeginRun(id,session.Loadout==null?0:session.Loadout.Mask));Changed?.Invoke();
         }
         public bool CommitStart(Guid id,int mask)
@@ -83,7 +110,7 @@ namespace StayDry.Persistence
         public bool SetPreferences(bool sound,float volume,bool haptics){if(store==null||!Result(store.SetPreferences(sound,volume,haptics)))return false;ApplyPreferences();Changed?.Invoke();return true;}
         public bool UnlockAppearance(string id){if(store==null||!Result(store.UnlockAppearance(id)))return false;Changed?.Invoke();return true;}
         public bool SelectAppearance(string id){if(store==null||!Result(store.SelectAppearance(id)))return false;Changed?.Invoke();return true;}
-        public bool Flush(){if(store==null)return false;bool ok=BankCurrent();return ok&&Result(store.Flush());}
+        public bool Flush(){if(store==null)return false;CaptureBestDistance();bool ok=BankCurrent(false);return ok&&Result(store.Flush());}
         private void OnApplicationPause(bool pause){if(pause)Flush();}
         private void OnApplicationFocus(bool focus){if(!focus)Flush();}
         private void OnApplicationQuit()=>Flush();

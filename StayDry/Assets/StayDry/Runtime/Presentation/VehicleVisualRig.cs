@@ -8,14 +8,15 @@ namespace StayDry.Presentation
         [SerializeField] private float wheelRadius = .3f;
         [SerializeField] private float bobAmplitude = .025f;
         [SerializeField] private Transform body;
-        private Transform[] wheels = new Transform[0];
+        private Transform[] wheels;
         private Vector3 lastPosition, bodyHome;
         private float travelled, phase;
         private bool primed;
-        private void OnEnable() { primed = false; Collect(); }
+        private void Awake() { Collect(); }
+        private void OnEnable() { primed = false; if (wheels == null) Collect(); phase = Random.value * 10; }
         public void Collect()
         {
-            var list = new System.Collections.Generic.List<Transform>();
+            var list = new System.Collections.Generic.List<Transform>(4);
             foreach (var t in GetComponentsInChildren<Transform>(true)) if (t.name.StartsWith("wheel")) list.Add(t);
             wheels = list.ToArray(); if (body != null) bodyHome = body.localPosition;
             phase = Random.value * 10;

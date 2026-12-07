@@ -14,6 +14,24 @@ namespace StayDry.Traffic
         public static int Side(TrafficPattern p){Validate(p);return p==TrafficPattern.MotorcyclePair?0:((int)p%2==0?-1:1);}
         public static RoadMask Vehicles(TrafficPattern p){int side=Side(p);return side==0?RoadMask.Both:side<0?RoadMask.Left:RoadMask.Right;}
         public static RoadMask Required(TrafficPattern p)=>Kind(p)==VehicleKind.Motorcycle?Vehicles(p):RoadMask.Both;
+        /// <summary>0 = inner (curb-side) road lane for motorcycles and cars; 1 = outer ("en sol"/"en sağ") lane for minibuses.</summary>
+        public static int RoadLane(VehicleKind kind){SplashRules.ValidateKind(kind);return kind==VehicleKind.Minibus?1:0;}
+        public static int RoadLane(TrafficPattern p)=>RoadLane(Kind(p));
+        /// <summary>3-bit mask of walking lanes (bit 0=left, bit 1=middle, bit 2=right) that receive zero splash damage.</summary>
+        public static int SafeLaneMask(TrafficPattern p)
+        {
+            Validate(p);
+            switch(p)
+            {
+                case TrafficPattern.MotorcycleLeft: return 0b110;
+                case TrafficPattern.MotorcycleRight: return 0b011;
+                case TrafficPattern.MotorcyclePair: return 0b010;
+                case TrafficPattern.CarLeft:
+                case TrafficPattern.MinibusLeft: return 0b100;
+                default: return 0b001;
+            }
+        }
+        public static bool HasSafeLane(int mask)=>(mask&7)!=0;
     }
     public sealed class TrafficReservations : IReadOnlyTrafficReservations
     {

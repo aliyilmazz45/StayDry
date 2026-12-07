@@ -49,7 +49,7 @@ public static class BuildFX
         var ring = ArtKit.Tex("T_RippleRing", 64, (x, y) => { float d = new Vector2(x - 31.5f, y - 31.5f).magnitude / 31.5f; float a = Mathf.Clamp01(1 - Mathf.Abs(d - .78f) / .13f); return new Color(1, 1, 1, a * a); });
         // Soft-edged water: radial alpha so the puddle melts into the asphalt.
         var water = ArtKit.Tex("T_PuddleAlpha", 64, (x, y) => { float d = new Vector2(x - 31.5f, y - 31.5f).magnitude / 31.5f; float a = Mathf.Clamp01((1 - d) / .25f); return new Color(1, 1, 1, Mathf.SmoothStep(0, 1, a)); });
-        var mWater = ArtKit.Mat("M_PuddleWater", new Color(.17f, .33f, .5f, .86f), .96f, water, Hex("#0E2236"), .25f, null, true);
+        var mWater = ArtKit.Mat("M_PuddleWater", new Color(.21f, .42f, .64f, .90f), .97f, water, Hex("#163858"), .25f, null, true);
         var mRipple = Particle("M_RainRipple", ring, new Color(.8f, .88f, .95f, .55f), false);
         var root = new GameObject("PuddleArtV2");
         var g = new GameObject("Water"); g.transform.SetParent(root.transform, false); g.transform.localPosition = new Vector3(0, .004f, 0);
@@ -81,10 +81,10 @@ public static class BuildFX
 
     public static string Mood()
     {
-        RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear; RenderSettings.fogColor = Hex("#56667A"); RenderSettings.fogStartDistance = 22; RenderSettings.fogEndDistance = 88;
+        RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear; RenderSettings.fogColor = Hex("#56667A"); RenderSettings.fogStartDistance = 48; RenderSettings.fogEndDistance = 185;
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight; RenderSettings.ambientSkyColor = Hex("#9AA9BE"); RenderSettings.ambientEquatorColor = Hex("#76839A"); RenderSettings.ambientGroundColor = Hex("#3C4048");
         var sun = GameObject.Find("StreetSun").GetComponent<Light>(); sun.color = Hex("#DCE4F2"); sun.intensity = 1.05f; sun.transform.rotation = Quaternion.Euler(52, 330, 0); sun.shadowStrength = .55f;
-        var cam = GameObject.Find("MainCamera").GetComponent<Camera>(); cam.backgroundColor = Hex("#56667A"); cam.farClipPlane = 110;
+        var cam = GameObject.Find("MainCamera").GetComponent<Camera>(); cam.backgroundColor = Hex("#56667A"); cam.farClipPlane = 210;
         // Rain: visible slanted streaks, still driven by the feedback controller's manual clock.
         var streak = ArtKit.Tex("T_RainStreak", 32, (x, y) => { float u = Mathf.Abs(x - 15.5f) / 15.5f; float v = y / 31f; float a = Mathf.Clamp01(1 - u * 1.6f) * Mathf.Sin(v * Mathf.PI); return new Color(1, 1, 1, a); });
         var mRain = Particle("M_RainStreak", streak, new Color(.82f, .88f, .96f, .5f), false);

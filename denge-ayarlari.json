@@ -772,5 +772,90 @@
                                  "cameraLateralFollow":  0.3,
                                  "cameraFov":  68,
                                  "cameraFar":  95
-                             }
+                             },
+    "geminiArcadeTwoLane2026_11_30":  {
+                                          "branch":  "gemini",
+                                          "configVersion":  "gemini-arcade-v4",
+                                          "roadsPerSide":  2,
+                                          "roadDirection":  "sameDirectionTowardsPlayer",
+                                          "innerRoadCenterX":  3.3,
+                                          "laneDividerX":  4.7,
+                                          "outerRoadCenterX":  6.1,
+                                          "roadOuterX":  7.5,
+                                          "buildingFrontX":  10.2,
+                                          "umbrellaFixedOverhead":  true,
+                                          "umbrellaBarRemoved":  true,
+                                          "guaranteedSafeWalkLanesMinimum":  1,
+                                          "splashDamageByLaneFromSource":  {
+                                                                               "motorcycleInner":  [20, 0, 0],
+                                                                               "carInner":  [20, 10, 0],
+                                                                               "minibusOuter":  [30, 20, 0]
+                                                                           },
+                                          "runnerSpeedCurve":  {
+                                                                   "shape":  "gradual-50pct-linear-50pct-smoothstep 0.5*u+0.5*(3*u^2-2*u^3)",
+                                                                   "startMetersPerSecond":  4.5,
+                                                                   "maximumMetersPerSecond":  11.5,
+                                                                   "rampStartSeconds":  8,
+                                                                   "rampEndSeconds":  180
+                                                               },
+                                          "laneChangeSeconds":  0.18,
+                                          "houseExitSpeedMetersPerSecond":  4.6,
+                                          "vehicleSpeedsMetersPerSecond":  {
+                                                                               "motorcycle":  [14.5, 28],
+                                                                               "car":  [12.5, 24.5],
+                                                                               "minibus":  [11, 21.5]
+                                                                           },
+                                          "waveSpeedMetersPerSecond":  12,
+                                          "flightLeadFormula":  "min(0.2, 1.0 / waveSpeed)",
+                                          "leadBaseSeconds":  3.05,
+                                          "firstThreatSeconds":  [4.8, 5.8],
+                                          "firstMinibusSeconds":  30,
+                                          "recoveryAfterWaterSeconds":  0.65,
+                                          "continuousFlowNoLongQuietGaps":  true,
+                                          "continuousCadenceKeysSecondsMinMax":  [[12, 1.95, 2.50], [45, 1.50, 2.00], [90, 1.18, 1.60], [145, 0.96, 1.30], [180, 0.82, 1.12]],
+                                          "rhythmicBreatherSeconds":  [2.4, 2.75],
+                                          "pipelinedTrafficLookaheadMax":  4,
+                                          "ambientOuterTraffic":  true,
+                                          "pauseResumeCountdownSeconds":  3,
+                                          "writeBehindCoinPersistenceFlushOnBoundary":  true,
+                                          "prewarmedPoolsAndRingBufferStreaming":  true,
+                                          "midRunPrepShowsPorchGearPreview":  true,
+                                          "midRunPrepHidesSuspendedRunVisuals":  true,
+                                          "cancelMidRunPrepRestoresPausedRun":  true,
+                                          "homeButtonEndsRunToReadyWithOyna":  true,
+                                          "characterPresentation":  {
+                                                                        "normalizePlayerRootScaleOnAwake":  true,
+                                                                        "runningVisualScale":  1.5,
+                                                                        "runningUmbrellaLiftMeters":  0.58,
+                                                                        "maximumLaneRollDegrees":  1,
+                                                                        "maximumLaneYawDegrees":  4,
+                                                                        "porchVisualScale":  1.1,
+                                                                        "growthStartsAtEntrySeconds":  1.1,
+                                                                        "growthEndsAtEntrySeconds":  1.8
+                                                                    },
+                                          "camera":  {
+                                                         "offset":  [0, 4.8, -11.4],
+                                                         "lookAhead":  18.0,
+                                                         "lateralFollow":  0.03,
+                                                         "referencePortraitAspect":  0.5625,
+                                                         "introSideRadius":  7,
+                                                         "introRoofLift":  5.3,
+                                                         "introHomeLookOffset":  [0, 0.45, 0],
+                                                         "introEndOffset":  [0, 8.8, -15.5],
+                                                         "introHandoffSeconds":  0.42,
+                                                         "baseFov":  97,
+                                                         "maxSpeedFovBonus":  2,
+                                                         "farClip":  220
+                                                     },
+                                          "fog":  {
+                                                      "start":  55,
+                                                      "end":  195
+                                                  },
+                                          "streamingWindow":  {
+                                                                  "behind":  30,
+                                                                  "ahead":  210
+                                                              },
+                                          "defaultTestDiamonds":  100,
+                                          "androidTargetFrameRate":  60
+                                      }
 }

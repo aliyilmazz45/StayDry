@@ -9,18 +9,22 @@ namespace StayDry.Traffic
         public string GroupId {get;}
         public VehicleKind Kind {get;}
         public int Side {get;}
+        public int RoadLane {get;}
+        public bool EmitsSplash {get;}
         public double StartAt {get;}
         public double StartZ {get;}
         public double EndZ {get;}
         public double Speed {get;}
         public double EndAt {get;}
         private readonly RunSpeedCurve speedCurve;
-        public TrafficPass(string id,string group,VehicleKind kind,int side,double startAt,double startZ,double endZ,double speed,RunSpeedCurve speedCurve=null)
+        public TrafficPass(string id,string group,VehicleKind kind,int side,double startAt,double startZ,double endZ,double speed,RunSpeedCurve speedCurve=null,int roadLane=-1,bool emitsSplash=true)
         {
             if(string.IsNullOrWhiteSpace(id)||string.IsNullOrWhiteSpace(group))throw new ArgumentException("Pass/group IDs required");
             SplashRules.ValidateKind(kind);SplashRules.ValidateSide(side);SplashRules.NonNegative(startAt);SplashRules.Finite(startZ);SplashRules.Finite(endZ);SplashRules.Positive(speed);
+            int resolvedLane=roadLane<0?TrafficRules.RoadLane(kind):roadLane;
+            if(resolvedLane<0||resolvedLane>1)throw new ArgumentOutOfRangeException(nameof(roadLane));
             this.speedCurve=speedCurve;double duration=speedCurve==null?(startZ-endZ)/speed:speedCurve.DurationForDistance(startAt,startZ-endZ);if(duration<=0||double.IsInfinity(duration)||double.IsNaN(duration)||double.IsInfinity(startAt+duration))throw new ArgumentOutOfRangeException(nameof(endZ));
-            Id=id;GroupId=group;Kind=kind;Side=side;StartAt=startAt;StartZ=startZ;EndZ=endZ;Speed=speed;EndAt=startAt+duration;
+            Id=id;GroupId=group;Kind=kind;Side=side;RoadLane=resolvedLane;EmitsSplash=emitsSplash;StartAt=startAt;StartZ=startZ;EndZ=endZ;Speed=speed;EndAt=startAt+duration;
         }
         public double TimeAtPosition(double z){SplashRules.Finite(z);if(z>StartZ||z<EndZ)throw new ArgumentOutOfRangeException(nameof(z));return StartAt+(speedCurve==null?(StartZ-z)/Speed:speedCurve.DurationForDistance(StartAt,StartZ-z));}
         public double SpeedAt(double time)=>speedCurve==null?Speed:speedCurve.Value(time);

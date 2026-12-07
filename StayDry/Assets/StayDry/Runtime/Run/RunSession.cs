@@ -16,6 +16,8 @@ namespace StayDry.Run
         public bool CanTrade=>State==RunState.Ready||State==RunState.Lost||State==RunState.Results||(State==RunState.Paused&&pausedPhase==RunState.Running);
         public bool CanCancelEntry=>State==RunState.Entering||(State==RunState.Paused&&pausedPhase==RunState.Entering);
         public bool CancelEntry(){if(!CanCancelEntry)return false;pausedPhase=RunState.Ready;SetState(RunState.Ready);return true;}
+        /// <summary>Abandons any active/paused/ended run and returns cleanly to the Ready home state.</summary>
+        public void ReturnHome(){pausedPhase=RunState.Ready;ActiveSeconds=0;ContinueUsed=false;SetState(RunState.Ready);}
 
         /// <summary>Reset distance, traffic, hazards and per-run data here, before the first active tick.</summary>
         public event Action<Guid> RunStarted;

@@ -15,6 +15,7 @@ namespace StayDry.Runner
         [SerializeField] private RunnerController runner;
         [SerializeField] private RunInputRouter inputRouter;
         [SerializeField] private RunBoostController boosts;
+        [SerializeField] private RunFlowController flow;
         [SerializeField] private bool startOnPlay=true;
         [SerializeField] private float previewDistanceLimit=0;
 
@@ -52,14 +53,23 @@ namespace StayDry.Runner
             if(boosts!=null)
             {
                 if(boosts.IsOpen)boosts.StartSelected();
-                else if(session.Session.State==RunState.Paused)session.Resume();
+                else if(session.Session.State==RunState.Paused){if(flow!=null)flow.Resume();else session.Resume();}
                 else if(session.Session.State==RunState.Ready||session.Session.State==RunState.Results||session.Session.State==RunState.Lost)boosts.OpenPreparation();
                 return;
             }
-            if(session.Session.State==RunState.Paused){session.Resume();return;}
+            if(session.Session.State==RunState.Paused){if(flow!=null)flow.Resume();else session.Resume();return;}
             session.BeginRun();session.CompleteEntry();
         }
-        public void TogglePause(){if(boosts!=null&&boosts.IsOpen)return;if(session.Session.State==RunState.Paused)session.Resume();else session.Pause();}
+        public void TogglePause()
+        {
+            if(boosts!=null&&boosts.IsOpen)return;
+            if(session.Session.State==RunState.Paused)
+            {
+                if(flow!=null){if(flow.ResumeCountdownActive)flow.CancelResumeCountdown();else flow.Resume();}
+                else session.Resume();
+            }
+            else session.Pause();
+        }
         public void RestartRun(){if(boosts!=null){boosts.OpenPreparation();return;}session.RestartRun();session.CompleteEntry();}
     }
 }

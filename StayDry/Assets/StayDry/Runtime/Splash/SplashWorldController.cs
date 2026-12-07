@@ -20,6 +20,7 @@ namespace StayDry.Splash
         private readonly List<SplashWave> waves=new List<SplashWave>();
         private readonly List<(SplashWave wave,WaveHit hit)> pendingHits=new List<(SplashWave,WaveHit)>();
         private readonly Dictionary<string,GameObject> views=new Dictionary<string,GameObject>();
+        private readonly Dictionary<GameObject,SplashWaveView> viewCache=new Dictionary<GameObject,SplashWaveView>();
         private readonly Dictionary<string,SplashWave> viewWaves=new Dictionary<string,SplashWave>();
         private readonly List<string> expiredViews=new List<string>();
         public int ActiveVisualCount=>views.Count;
@@ -67,26 +68,47 @@ namespace StayDry.Splash
             if(puddles!=null)foreach(var p in puddles)if(p!=null&&p.isActiveAndEnabled&&!dynamicPuddles.ContainsKey(p.Definition.Id))yield return p;
             foreach(var p in dynamicPuddles.Values)if(p!=null&&p.isActiveAndEnabled)yield return p;
         }
+        internal void VisitRunRenderers(Action<Renderer> visit)
+        {
+            foreach(var renderer in GetComponentsInChildren<Renderer>())visit(renderer);
+            foreach(var puddle in AllPuddles())
+                foreach(var renderer in puddle.GetComponentsInChildren<Renderer>())visit(renderer);
+        }
         public void SetStreamingMode(){if(puddles!=null)foreach(var p in puddles)if(p!=null)p.gameObject.SetActive(false);}
         public void SynchronizeRun(){if(session!=null&&(!initialized||RunId!=session.Session.RunId))ResetRun(session.Session.RunId);}
         private void OnEnable()
         {
             if(session==null)return;
-            session.AfterStepped+=OnAfterStep;session.Session.RunStarted+=ResetRun;
+            session.AfterStepped+=OnAfterStep;session.Session.RunStarted+=ResetRun;session.Session.StateChanged+=OnStateChanged;
             if(runner!=null)body=runner.GetComponent<CharacterController>();
+            if(Application.isPlaying&&wavePrefab!=null&&viewPool==null)
+            {
+                viewPool=new StayDry.World.PrefabPool(transform,32);
+                var warmed=new List<GameObject>(6);
+                for(int i=0;i<6;i++)
+                {
+                    if(!viewPool.TryRent(wavePrefab,out var go))break;
+                    var v=go.GetComponent<SplashWaveView>();
+                    if(v!=null){v.Prewarm();viewCache[go]=v;}
+                    warmed.Add(go);
+                }
+                for(int i=0;i<warmed.Count;i++)viewPool.Return(warmed[i]);
+            }
             if(!initialized||RunId!=session.Session.RunId)ResetRun(session.Session.RunId);
         }
-        private void OnDisable(){if(session!=null){session.AfterStepped-=OnAfterStep;session.Session.RunStarted-=ResetRun;}}
-        private void OnDestroy(){ClearViews();viewPool?.Dispose();dynamicPuddles.Clear();activePasses.Clear();}
+        private void OnDisable(){if(session!=null){session.AfterStepped-=OnAfterStep;session.Session.RunStarted-=ResetRun;session.Session.StateChanged-=OnStateChanged;}}
+        private void OnStateChanged(RunState state){if(state==RunState.Ready)ClearForContinue();}
+        private void OnDestroy(){ClearViews();viewCache.Clear();viewPool?.Dispose();dynamicPuddles.Clear();activePasses.Clear();}
         public void ClearForContinue(){waves.Clear();pendingHits.Clear();ClearViews();activePasses.Clear();lastResolvedTime=ActiveSeconds;}
         private void ResetRun(Guid id)
         {
             initialized=true;RunId=id;lastResolvedTime=0;waves.Clear();ClearViews();EmittedCount=HitCount=0;LastRawDamage=LastAppliedDamage=0;
             activePasses.Clear();foreach(var puddle in AllPuddles())puddle.ResetForRun();
         }
-        private void ReleaseView(GameObject go){if(go==null)return;var view=go.GetComponent<SplashWaveView>();if(view!=null)view.ResetForPool();if(viewPool!=null)viewPool.Return(go);else Destroy(go);}
+        private SplashWaveView GetView(GameObject go){if(go==null)return null;if(!viewCache.TryGetValue(go,out var v)){v=go.GetComponent<SplashWaveView>();viewCache[go]=v;}return v;}
+        private void ReleaseView(GameObject go){if(go==null)return;var view=GetView(go);if(view!=null)view.ResetForPool();if(viewPool!=null)viewPool.Return(go);else Destroy(go);}
         private void ClearViews(){foreach(var view in views.Values)ReleaseView(view);views.Clear();viewWaves.Clear();expiredViews.Clear();}
-        public bool SubmitVehicleSweep(Guid run,string passId,VehicleKind kind,int side,double fromZ,double toZ,double fromTime,double toTime,Func<double,double> timeAtPosition=null)
+        public bool SubmitVehicleSweep(Guid run,string passId,VehicleKind kind,int side,double fromZ,double toZ,double fromTime,double toTime,Func<double,double> timeAtPosition=null,int roadLane=-1)
         {
             if(!isActiveAndEnabled||session==null||session.Session.State!=RunState.Running||run!=RunId)return false;
             if(trafficOwner!=null&&!activePasses.Contains(passId))return false;
@@ -94,12 +116,12 @@ namespace StayDry.Splash
             bool emitted=false;
             foreach(var puddle in AllPuddles())
             {
-                if(puddle==null||!puddle.isActiveAndEnabled||!puddle.Definition.TryEmit(passId,kind,side,fromZ,toZ,fromTime,toTime,out var wave,waveSpeed,timeAtPosition))continue;
+                if(puddle==null||!puddle.isActiveAndEnabled||!puddle.Definition.TryEmit(passId,kind,side,fromZ,toZ,fromTime,toTime,out var wave,waveSpeed,timeAtPosition,roadLane))continue;
                 GameObject go=null;
                 if(wavePrefab!=null)
                 {
                     if(viewPool==null)viewPool=new StayDry.World.PrefabPool(transform,32);
-                    if(!viewPool.TryRent(wavePrefab,out go))continue;var view=go.GetComponent<SplashWaveView>();
+                    if(!viewPool.TryRent(wavePrefab,out go))continue;var view=GetView(go);
                     if(view!=null)view.Initialize(wave,this);views.Add(wave.Id,go);viewWaves.Add(wave.Id,wave);
                 }
                 waves.Add(wave);EmittedCount++;emitted=true;if(go!=null)go.SetActive(true);
@@ -125,9 +147,16 @@ namespace StayDry.Splash
             {
                 if(session.Session.State!=RunState.Running)break;
                 double multiplier=umbrella.SplashMultiplierAt(pending.hit.Time,pending.wave.SourceSide);
-                double applied=health.ApplyDamageAt(pending.hit.RawDamage*multiplier,pending.hit.Time);
-                if(applied>0){LastRawDamage=pending.hit.RawDamage;LastAppliedDamage=applied;HitCount++;}
-                ContactResolved?.Invoke(pending.wave,pending.hit,applied,multiplier);
+                double applied=health.ApplyDamageAt(pending.hit.RawDamage*multiplier,pending.hit.Time,deferLoss:true);
+                try
+                {
+                    if(applied>0){LastRawDamage=pending.hit.RawDamage;LastAppliedDamage=applied;HitCount++;}
+                    ContactResolved?.Invoke(pending.wave,pending.hit,applied,multiplier);
+                }
+                finally
+                {
+                    if(applied>0&&health.State.Current<=0)session.Lose();
+                }
             }
             lastResolvedTime=step.ActiveSeconds;
             for(int i=waves.Count-1;i>=0;i--)

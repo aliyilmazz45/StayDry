@@ -9,7 +9,7 @@ namespace StayDry.Traffic
         public bool RampedSpeeds;
         public bool EdgeAligned;
         public bool CompensateWaterFlight;
-        public double FlightLead=>CompensateWaterFlight?Math.Min(.2,StayDry.Splash.SplashRules.WalkHalfWidth/WaveSpeed):0;
+        public double FlightLead=>CompensateWaterFlight?Math.Min(.2,1.0/WaveSpeed):0;
         public double WaveSpeed=4;
         public double PredictPlayerDistance(double now,double duration)=>RampedSpeeds?RunSpeedProfiles.Player.Distance(now,now+duration):PlayerSpeed*duration;
         public double SpeedFor(TrafficPattern pattern)=>TrafficRules.Kind(pattern)==StayDry.Splash.VehicleKind.Motorcycle?MotorcycleSpeed:TrafficRules.Kind(pattern)==StayDry.Splash.VehicleKind.Car?CarSpeed:MinibusSpeed;
@@ -22,11 +22,12 @@ namespace StayDry.Traffic
         public readonly RunSpeedCurve VehicleCurve;
         public readonly double WaveSpeed;
         public readonly double FrontOffset;
+        public int RoadLane=>TrafficRules.RoadLane(Pattern);
         public EncounterPlan(long index,TrafficPattern pattern,double spawnAt,double crossingZ,double vehicleSpeed,double leadSeconds,double quietStart=double.PositiveInfinity,RunSpeedCurve speedCurve=null,double waveSpeed=4,bool edgeAligned=false)
         {
             VehicleCurve=speedCurve;WaveSpeed=waveSpeed;FrontOffset=edgeAligned?TrafficRules.FrontOffset(TrafficRules.Kind(pattern)):0;
             Index=index;Pattern=pattern;SpawnAt=spawnAt;CrossingZ=crossingZ;VehicleSpeed=vehicleSpeed;LeadSeconds=leadSeconds;WaveAt=spawnAt+leadSeconds;StartZ=crossingZ+1.5+FrontOffset+(speedCurve==null?vehicleSpeed*leadSeconds:speedCurve.Distance(spawnAt,WaveAt));QuietStart=quietStart;
-            WaterEndAt=WaveAt+(1.1*((int)TrafficRules.Kind(pattern)+1)+.6)/waveSpeed;
+            WaterEndAt=WaveAt+(StayDry.Splash.SplashRules.WalkwayReach(TrafficRules.Kind(pattern))+.6)/waveSpeed;
             LeaseEndAt=Math.Max(WaterEndAt,spawnAt+(speedCurve==null?(StartZ-crossingZ+6)/vehicleSpeed:speedCurve.DurationForDistance(spawnAt,StartZ-crossingZ+6)));
         }
     }

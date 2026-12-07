@@ -9,8 +9,8 @@ namespace StayDry.Tests
         [TestCase(VehicleKind.Motorcycle,1,-1.1,0)] [TestCase(VehicleKind.Motorcycle,1,0,0)] [TestCase(VehicleKind.Motorcycle,1,1.1,20)]
         [TestCase(VehicleKind.Car,-1,-1.1,20)] [TestCase(VehicleKind.Car,-1,0,10)] [TestCase(VehicleKind.Car,-1,1.1,0)]
         [TestCase(VehicleKind.Car,1,-1.1,0)] [TestCase(VehicleKind.Car,1,0,10)] [TestCase(VehicleKind.Car,1,1.1,20)]
-        [TestCase(VehicleKind.Minibus,-1,-1.1,30)] [TestCase(VehicleKind.Minibus,-1,0,20)] [TestCase(VehicleKind.Minibus,-1,1.1,10)]
-        [TestCase(VehicleKind.Minibus,1,-1.1,10)] [TestCase(VehicleKind.Minibus,1,0,20)] [TestCase(VehicleKind.Minibus,1,1.1,30)]
+        [TestCase(VehicleKind.Minibus,-1,-1.1,30)] [TestCase(VehicleKind.Minibus,-1,0,20)] [TestCase(VehicleKind.Minibus,-1,1.1,0)]
+        [TestCase(VehicleKind.Minibus,1,-1.1,0)] [TestCase(VehicleKind.Minibus,1,0,20)] [TestCase(VehicleKind.Minibus,1,1.1,30)]
         public void ExactVehicleTableAtLaneCenters(VehicleKind kind,int side,double x,double damage){Assert.That(SplashRules.Damage(kind,side,x,.22),Is.EqualTo(damage));}
         [Test] public void CapsuleAtLaneBorderTakesOneConservativeAmountNotSumOrGap(){Assert.That(SplashRules.Damage(VehicleKind.Car,-1,-.55,.22),Is.EqualTo(20));Assert.That(SplashRules.Damage(VehicleKind.Car,-1,.55,.22),Is.EqualTo(10));Assert.That(SplashRules.Damage(VehicleKind.Car,1,.55,.22),Is.EqualTo(20));}
         [Test] public void SweptVehicleCrossingCreatesOneTimedWaveAndRepeatIsRejected(){var p=new Puddle("p",-1,20);Assert.That(p.TryEmit("car1",VehicleKind.Car,-1,40,0,0,2,out var w),Is.True);Assert.That(w.EmittedAt,Is.EqualTo(.925).Within(1e-9));Assert.That(p.TryEmit("car1",VehicleKind.Car,-1,0,40,2,4,out _),Is.False);}
@@ -21,7 +21,7 @@ namespace StayDry.Tests
         [Test] public void LaneTransitionIsEvaluatedAtActualContact(){var w=new SplashWave("w",VehicleKind.Minibus,-1,20,1.5,0);Assert.That(w.TryHit(-1.1,20,1.1,20,0,.8,.22,out var hit),Is.True);Assert.That(hit.RawDamage,Is.EqualTo(SplashRules.Damage(VehicleKind.Minibus,-1,hit.X,.22)));}
         [Test] public void DifferentTimesDoNotInventSpatialIntersection(){var w=new SplashWave("w",VehicleKind.Minibus,-1,20,1.5,0);Assert.That(w.TryHit(0,20,0,30,0,1,.22,out _),Is.False);}
         [Test] public void OutOfReachOutOfLengthAndAfterExpiryAreSafe(){var w=new SplashWave("w",VehicleKind.Car,-1,20,1.5,0);Assert.That(w.TryHit(1.1,20,1.1,20,0,2,.22,out _),Is.False);Assert.That(w.TryHit(0,30,0,30,0,2,.22,out _),Is.False);Assert.That(w.TryHit(0,20,0,20,2,3,.22,out _),Is.False);}
-        [TestCase(-1,1.1)] [TestCase(1,-1.1)] public void MinibusReachesTheFarLane(int side,double x){var w=new SplashWave("w",VehicleKind.Minibus,side,20,1.5,0);Assert.That(w.TryHit(x,20,x,20,0,1,.22,out var hit),Is.True);Assert.That(hit.RawDamage,Is.EqualTo(10));}
+        [TestCase(-1,1.1)] [TestCase(1,-1.1)] public void OuterLaneMinibusLeavesTheFarWalkingLaneSafe(int side,double x){var w=new SplashWave("w",VehicleKind.Minibus,side,20,1.5,0);Assert.That(w.TryHit(x,20,x,20,0,1,.22,out _),Is.False);}
         [Test] public void InvalidDataCannotPoisonWaveOrPuddle(){Assert.Throws<ArgumentOutOfRangeException>(()=>new Puddle("p",0,20));Assert.Throws<ArgumentOutOfRangeException>(()=>new SplashWave("w",VehicleKind.Car,-1,20,1.5,0,0));Assert.Throws<ArgumentOutOfRangeException>(()=>SplashRules.Damage(VehicleKind.Car,-1,double.NaN));var w=new SplashWave("w",VehicleKind.Car,-1,20,1.5,0);Assert.Throws<ArgumentOutOfRangeException>(()=>w.TryHit(0,20,0,20,2,1,.22,out _));}
         [Test] public void EnteringFromSafeLaneInOneLongStepMatchesSmallerSteps()
         {

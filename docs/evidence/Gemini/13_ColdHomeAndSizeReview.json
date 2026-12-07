@@ -1,0 +1,97 @@
+{
+  "settings": {
+    "runningVisualScale": 1.2,
+    "porchVisualScale": 1.1,
+    "runningUmbrellaLift": 0.23,
+    "maximumLaneRoll": 3.0,
+    "maximumLaneYaw": 16.0
+  },
+  "sceneReferences": {
+    "umbrellaVisualPivot": {
+      "fileID": "1148789863",
+      "source": "m_PrefabInstance: {fileID: 6974383780527119606}"
+    },
+    "runVisualOwners.Array.data[0]": {
+      "fileID": "7362608261352712511",
+      "source": "m_PrefabInstance: {fileID: 7362608261352712510}"
+    },
+    "runVisualOwners.Array.data[1]": {
+      "fileID": "8257697587061257532",
+      "source": "m_PrefabInstance: {fileID: 8257697587061257531}"
+    },
+    "runVisualOwners.Array.data[2]": {
+      "fileID": "1374839243",
+      "source": "m_PrefabInstance: {fileID: 1374839242}"
+    }
+  },
+  "homeCameraAnalyticalProjection": [
+    {
+      "aspect": 0.5625,
+      "feetViewport": [
+        0.5,
+        0.2960591174351027,
+        7.164889307180796
+      ],
+      "headViewport": [
+        0.5,
+        0.5347639991160568,
+        6.9229813137210385
+      ]
+    },
+    {
+      "aspect": 0.45,
+      "feetViewport": [
+        0.5,
+        0.2960591174351027,
+        7.164889307180796
+      ],
+      "headViewport": [
+        0.5,
+        0.5347639991160568,
+        6.9229813137210385
+      ]
+    }
+  ],
+  "sourceFbxComparison": {
+    "source": "Blender FBX source animation, before Unity grip IK and generated clothing",
+    "samplesPerScale": 180,
+    "laneHalfWidth": 0.55,
+    "scales": [
+      {
+        "scale": 1.12,
+        "roll": 5,
+        "yaw": 20,
+        "maximumHalfWidth": 0.5029153823852539,
+        "maximumPoseHeight": 1.6140726581215858,
+        "laneMargin": 0.04708461761474614
+      },
+      {
+        "scale": 1.18,
+        "roll": 4,
+        "yaw": 18,
+        "maximumHalfWidth": 0.5060970783233643,
+        "maximumPoseHeight": 1.70092492736876,
+        "laneMargin": 0.04390292167663579
+      },
+      {
+        "scale": 1.2,
+        "roll": 3,
+        "yaw": 16,
+        "maximumHalfWidth": 0.4893435835838318,
+        "maximumPoseHeight": 1.730447169393301,
+        "laneMargin": 0.06065641641616826
+      },
+      {
+        "scale": 1.25,
+        "roll": 2,
+        "yaw": 14,
+        "maximumHalfWidth": 0.4822099506855011,
+        "maximumPoseHeight": 1.8027220349758863,
+        "laneMargin": 0.06779004931449895
+      }
+    ]
+  },
+  "compilation": "Runtime, PlayMode tests, Editor scripts passed with Unity 6000.3.28f1 Roslyn references",
+  "nativeUnityTests": "Blocked by native desktop pipe absence, socket 10013, batch licensing WMI access denied and timeout. No new Test Runner pass claimed.",
+  "coldHomeRegression": "RunnerCameraTests.HomePorchFramesRunnerBetweenWalletAndPlayButton now includes a real RunFlowController with HomeOpen=true and RunBoostController.IsOpen=true, then preparation and return home. Compiled, native run blocked."
+}

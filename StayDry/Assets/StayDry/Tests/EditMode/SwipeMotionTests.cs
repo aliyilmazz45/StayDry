@@ -8,7 +8,7 @@ namespace StayDry.Tests
     {
         [Test] public void RampMotionIntegratesActiveTimeAndStopsAtCap()
         {
-            var m=new RunnerMotion(new RunnerTuning(),true);m.Advance(180,0,0);Assert.That(m.BaselineDistance,Is.EqualTo(RunSpeedProfiles.Player.Distance(0,180)).Within(1e-7));Assert.That(m.ForwardSpeed,Is.EqualTo(4.5));m.Advance(10,0,0);Assert.That(m.BaselineDistance,Is.EqualTo(708.75).Within(1e-7));
+            var m=new RunnerMotion(new RunnerTuning(),true);m.Advance(210,0,0);Assert.That(m.BaselineDistance,Is.EqualTo(RunSpeedProfiles.Player.Distance(0,210)).Within(1e-7));Assert.That(m.ForwardSpeed,Is.EqualTo(RunSpeedProfiles.Player.Maximum));double atCap=m.BaselineDistance;m.Advance(10,0,0);Assert.That(m.BaselineDistance,Is.EqualTo(atCap+RunSpeedProfiles.Player.Maximum*10).Within(1e-7));
         }
         [Test] public void OneSwipeMovesOneLaneAndHoldDoesNotRepeat()
         {

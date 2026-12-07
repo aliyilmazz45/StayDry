@@ -11,11 +11,16 @@ namespace StayDry.Shop
         [SerializeField] private UnityEngine.UI.Button stockTab,appearanceTab,confirmButton;
         [SerializeField] private UnityEngine.UI.Button[] rows;
         [SerializeField] private UnityEngine.UI.Text[] labels;
+        private Rect lastSafe;
+        private int lastW,lastH;
         private void OnEnable(){if(controller!=null)controller.Changed+=Refresh;Refresh();}
         private void OnDisable(){if(controller!=null)controller.Changed-=Refresh;}
         private void Update()
         {
-            if(safeArea==null||card==null||Screen.width<=0||Screen.height<=0)return;var safe=Screen.safeArea;safeArea.anchorMin=new Vector2(safe.xMin/Screen.width,safe.yMin/Screen.height);safeArea.anchorMax=new Vector2(safe.xMax/Screen.width,safe.yMax/Screen.height);safeArea.offsetMin=safeArea.offsetMax=Vector2.zero;
+            if(safeArea==null||card==null||Screen.width<=0||Screen.height<=0)return;
+            var safe=Screen.safeArea;if(safe==lastSafe&&Screen.width==lastW&&Screen.height==lastH)return;
+            lastSafe=safe;lastW=Screen.width;lastH=Screen.height;
+            safeArea.anchorMin=new Vector2(safe.xMin/Screen.width,safe.yMin/Screen.height);safeArea.anchorMax=new Vector2(safe.xMax/Screen.width,safe.yMax/Screen.height);safeArea.offsetMin=safeArea.offsetMax=Vector2.zero;
             float scale=Mathf.Max(.1f,Mathf.Min(1,Mathf.Min((safeArea.rect.width-24)/500,(safeArea.rect.height-24)/790)));card.localScale=Vector3.one*scale;if(purchaseCard!=null)purchaseCard.localScale=Vector3.one*scale;
         }
         private ShopProduct[] Visible()=>ShopCatalog.Products.Where(x=>x.Type==(controller.Tab==ShopTab.Stock?ShopProductType.Stock:ShopProductType.Appearance)).ToArray();

@@ -8,7 +8,7 @@ namespace StayDry.World
         public StreamWindow(long first,long last){First=first;Last=last;}
         public static StreamWindow Around(double anchor,double length,double behind,double ahead)
         {
-            foreach(var v in new[]{anchor,length,behind,ahead})if(double.IsNaN(v)||double.IsInfinity(v))throw new ArgumentOutOfRangeException(nameof(anchor));
+            if(double.IsNaN(anchor)||double.IsInfinity(anchor)||double.IsNaN(length)||double.IsInfinity(length)||double.IsNaN(behind)||double.IsInfinity(behind)||double.IsNaN(ahead)||double.IsInfinity(ahead))throw new ArgumentOutOfRangeException(nameof(anchor));
             if(length<=0||behind<0||ahead<0)throw new ArgumentOutOfRangeException(nameof(length));
             double first=Math.Floor((anchor-behind)/length),last=Math.Floor((anchor+ahead)/length);
             if(first<long.MinValue||last>=long.MaxValue||last-first>=int.MaxValue)throw new ArgumentOutOfRangeException(nameof(anchor));

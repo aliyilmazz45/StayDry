@@ -84,6 +84,7 @@ MonoBehaviour:
   input: {fileID: 0}
   sideProtection: 0.7
   cooldownReduction: 0
+  fixedOverhead: 1
 --- !u!1 &1743797875676847347
 GameObject:
   m_ObjectHideFlags: 0

@@ -12,19 +12,35 @@ namespace StayDry.Presentation
   [SerializeField,Min(0)] private float runCycleMetres;
   [SerializeField] private Vector3 gripHandEuler=new Vector3(0,0,90);
   [SerializeField] private Transform leanRoot;
+  [SerializeField,Min(0)] private float groundOffset;
   /// <summary>Metres travelled per run clip loop; 0 keeps the shared stride rule.</summary>
   public double RunCycleMetres=>runCycleMetres>0?runCycleMetres:CharacterStrideRules.CycleMetres;
   public bool SameClip(CharacterPose a,CharacterPose b)=>clips!=null&&(int)a<clips.Length&&(int)b<clips.Length&&clips[(int)a]!=null&&clips[(int)a]==clips[(int)b];
   /// <summary>Cosmetic lean of the visual only (degrees); never touches gameplay roots.</summary>
   public void SetLean(float roll,float yaw){SetLean(roll,yaw,0);}
-  public void SetLean(float roll,float yaw,float lift){if(leanRoot==null)return;leanRoot.localRotation=Quaternion.Euler(0,yaw,roll);leanRoot.localPosition=new Vector3(0,lift,0);}
+  public void SetLean(float roll,float yaw,float lift){if(leanRoot==null)return;leanRoot.localRotation=Quaternion.Euler(0,yaw,roll);leanRoot.localPosition=new Vector3(0,groundOffset+lift,0);}
   private bool strideCached;private Vector3 pelvisPosition,leftFootPosition,rightFootPosition;private Quaternion leftFootRotation,rightFootRotation;private float pelvisDrop;
   private bool cached;private Vector3 rootPosition,rootScale;private Quaternion rootRotation;
   public Transform Hand=>hand;
   public bool HasGrip=>upperArm!=null&&forearm!=null&&hand!=null;
   public bool HasStride=>pelvis!=null&&leftThigh!=null&&leftShin!=null&&leftFoot!=null&&rightThigh!=null&&rightShin!=null&&rightFoot!=null;
   public double Duration(CharacterPose pose)=>clips==null||(int)pose>=clips.Length||clips[(int)pose]==null?0:clips[(int)pose].length;
-  private void Cache(){if(cached||animationRoot==null)return;cached=true;var t=animationRoot.transform;rootPosition=t.localPosition;rootScale=t.localScale;rootRotation=t.localRotation;CacheStride();foreach(var a in animationRoot.GetComponentsInChildren<Animator>(true)){a.applyRootMotion=false;a.enabled=false;}}
+  private void Cache()
+  {
+   if(cached||animationRoot==null)return;
+   cached=true;
+   var t=animationRoot.transform;
+   rootPosition=t.localPosition;rootScale=t.localScale;rootRotation=t.localRotation;
+   // Generic clips require an Animator when sampled in a Player build.
+   // Its controller stays disabled because the shared run clock owns sampling.
+   var samplingAnimator=animationRoot.GetComponent<Animator>();
+   if(samplingAnimator==null)samplingAnimator=animationRoot.AddComponent<Animator>();
+   samplingAnimator.applyRootMotion=false;
+   samplingAnimator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+   samplingAnimator.enabled=false;
+   CacheStride();
+   foreach(var a in animationRoot.GetComponentsInChildren<Animator>(true)){a.applyRootMotion=false;a.enabled=false;}
+  }
   private void CacheStride()
   {
    if(strideCached||!HasStride)return;strideCached=true;pelvisPosition=pelvis.localPosition;
